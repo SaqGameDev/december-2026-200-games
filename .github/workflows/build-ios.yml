@@ -143,6 +143,13 @@ jobs:
       - name: Archive + export IPA
         run: |
           set -euo pipefail
+          # Godot 4.7.2 iOS template links iOS 26 SDK symbols
+          # (MTLTensorDomain, CADynamicRangeStandard); Xcode 16.4 SDK
+          # lacks them -> select newest Xcode 26 on the runner.
+          ls -d /Applications/Xcode*.app || true
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$XC" ]; then sudo xcode-select -s "$XC"; fi
+          xcodebuild -version
           cd "build/${{ matrix.xyz }}"
           cat > ExportOptions.plist <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
