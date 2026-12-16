@@ -112,7 +112,19 @@ jobs:
           KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
         run: |
           set -euo pipefail
+          # Secrets piped via stdin may carry a trailing newline; strip it.
+          DIST_CERT_PASSWORD=$(printf %s "$DIST_CERT_PASSWORD" | tr -d '\r\n')
+          KEYCHAIN_PASSWORD=$(printf %s "$KEYCHAIN_PASSWORD" | tr -d '\r\n')
           echo "$DIST_CERT_P12_BASE64" | base64 --decode > /tmp/dist.p12
+          # OpenSSL 3 .p12 (PBES2/AES-256/SHA256 MAC) fails macOS security
+          # import with "MAC verification failed". Re-export with the
+          # runner's LibreSSL (legacy algorithms) before importing.
+          openssl pkcs12 -in /tmp/dist.p12 -passin pass:"$DIST_CERT_PASSWORD" \
+            -nodes -out /tmp/dist.pem
+          openssl pkcs12 -export -in /tmp/dist.pem -out /tmp/dist-legacy.p12 \
+            -passout pass:"$DIST_CERT_PASSWORD"
+          mv /tmp/dist-legacy.p12 /tmp/dist.p12
+          rm /tmp/dist.pem
           security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
           security default-keychain -s build.keychain
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
