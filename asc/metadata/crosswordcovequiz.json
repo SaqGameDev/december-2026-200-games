@@ -1,0 +1,38 @@
+{
+ "n": 56,
+ "name": "Crossword Cove Quiz",
+ "xyz": "crosswordcovequiz",
+ "bundle_id": "com.msp.crosswordcovequiz",
+ "sku": "msp-crosswordcovequiz-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Beach crossword Word Puzzle",
+ "keywords": "crossword,word,quiz,beach,offline,wordquiz,beach crossword,no ads",
+ "description": "Crossword Cove Quiz pins a real mini crossword to the beach hut board. Eighteen hand-made grids wait along the cove \u2014 five-by-five puzzles growing to six-by-six, with black squares in most and proper across and down clues, and the clueing gets trickier with every cove you clear.\n\nTap a word to select it, tap again to switch between across and down, then type on the big letter keys. Correct letters and completed words score points. Check marks wrong letters in red for a small penalty, and a hint fills the selected letter at a score cost. Early coves give you a few letters free; later ones give none, and the timer shrinks as you go. Clear the last cove and the tour wraps around with even less time.\n\n\u2022 18 real mini crosswords with across and down clues\n\u2022 Big, readable letter keys made for small phones\n\u2022 Check and hint buttons, free given letters in early coves\n\u2022 Rising clue difficulty, growing grids, shrinking timer\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Mini crosswords on a beach hut board, with trickier clues each cove.",
+ "primary_category": "GAMES",
+ "secondary_category": "WORD",
+ "orientation": "portrait",
+ "price_usd": 20.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/crosswordcovequiz.md"
+}

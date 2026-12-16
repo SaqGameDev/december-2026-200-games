@@ -1,0 +1,38 @@
+{
+ "n": 145,
+ "name": "Rocket Stack Assembly",
+ "xyz": "rocketstackassembly",
+ "bundle_id": "com.msp.rocketstackassembly",
+ "sku": "msp-rocketstackassembly-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Space launch Stacking Arcade",
+ "keywords": "stacker,rocket,space,launch,offline,space launch,no ads",
+ "description": "Rocket Stack Assembly is a one-tap stacking game on the launch pad. A crane slides each rocket stage back and forth over the stack \u2014 tap to drop it. Only a perfectly centred stage seals cleanly and pumps fuel into the tank. Fill the tank and the finished rocket launches for a bonus, then assembly of the next rocket begins.\n\nRough landings lean the stack. A badly stressed joint leaks fuel back out, a stage dropped with too much overhang falls off the pad, and a stack that leans too far topples. You have three hearts, and the pad holds ten stages: reach the limit short of a full tank and the rocket launches at reduced bonus, or is scrubbed if it is nearly dry. Launch every rocket on the manifest to clear the level; higher levels slide faster, shrink the perfect window and ask for more launches.\n\n\u2022 Perfectly centred stages pump fuel\n\u2022 Full tank launches the rocket for bonus\n\u2022 Leaning stacks, leaking joints, topples\n\u2022 Launch manifest across rising levels\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Stack rocket stages. Perfect landings pump fuel.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 2.79,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/rocketstackassembly.md"
+}

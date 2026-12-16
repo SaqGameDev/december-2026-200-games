@@ -1,0 +1,38 @@
+{
+ "n": 130,
+ "name": "Noodle Stall Timing",
+ "xyz": "noodlestalltiming",
+ "bundle_id": "com.msp.noodlestalltiming",
+ "sku": "msp-noodlestalltiming-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Noodle stall Cooking Timing",
+ "keywords": "cooking,noodles,timing,stall,offline,cookingtiming,noodle stall,no ads",
+ "description": "Noodle Stall Timing is a night-market cooking game about two clocks at once: noodles boiling to the exact firmness on each ticket, and three broth pots that must be stirred in rotation before they scorch.\n\nCustomers order SOFT, FIRM or EXTRA noodles in CLEAR, SPICY or MISO broth. Tap an empty basket to drop noodles in, then tap it again while the needle sits in the firmness window a ticket asks for \u2014 dead centre earns the biggest tip, and leaving them in turns them to mush. Meanwhile every broth pot loses freshness: tap a pot to stir it, working round all three, because serving from a scorched pot gets the bowl sent back with a strike. Serve the target before closing time; three strikes end the night, and higher levels boil faster and scorch sooner.\n\n\u2022 Exact-firmness boiling windows on every ticket\n\u2022 Three broth pots to stir in rotation\n\u2022 Scorched broth and walk-away customers as strikes\n\u2022 Lantern-lit stall, steamer baskets and ladles\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Boil to firmness. Stir the broth.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 2.95,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/noodlestalltiming.md"
+}

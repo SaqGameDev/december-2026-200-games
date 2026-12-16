@@ -1,0 +1,38 @@
+{
+ "n": 9,
+ "name": "Meadow Mini Putt",
+ "xyz": "meadowminiputt",
+ "bundle_id": "com.msp.meadowminiputt",
+ "sku": "msp-meadowminiputt-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Meadow Mini Golf",
+ "keywords": "mini golf,putting,golf,offline,golfputt,meadow,no ads",
+ "description": "Meadow Mini Putt is mini golf across 18 sunny meadow holes. Drag back from the ball to aim and set power, then release to putt.\n\nSand bunkers slow your ball right down. Ponds send you back with a penalty stroke. Wooden rails let you bank shots around corners. Sink the ball in as few strokes as you can \u2014 birdies, eagles and holes in one earn big bonuses.\n\n\u2022 18 holes with pars and stroke scoring\n\u2022 Sand, ponds and bank-shot rails\n\u2022 Clear aim guide and power meter\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "18 holes of sunny meadow putting with sand, ponds and bank shots.",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "landscape",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/meadowminiputt.md"
+}

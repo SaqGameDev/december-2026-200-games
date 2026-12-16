@@ -1,0 +1,38 @@
+{
+ "n": 148,
+ "name": "Planet Bubble Orbit",
+ "xyz": "planetbubbleorbit",
+ "bundle_id": "com.msp.planetbubbleorbit",
+ "sku": "msp-planetbubbleorbit-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Space orbit Bubble Shooter",
+ "keywords": "bubble shooter,planet,gravity,orbit,offline,bubbleshooter,space orbit,no ads",
+ "description": "Planet Bubble Orbit is a bubble shooter around a small planet. Bubbles cling in rings around it and the whole cluster slowly rotates \u2014 and the planet's gravity bends every shot toward it, so straight aim misses.\n\nThe dotted preview is a true simulation of your shot: it shows the exact curved path and marks the slot your bubble will stick to. Use the bend to slingshot around the cluster and reach the far side. Match 3 or more of a colour to pop them, and cut-off bubbles drift away for bonus points. Tap the Next bubble to swap it. Pop the quota before your shots run out \u2014 later levels rotate faster, add a sixth colour, and meteors join the orbit. If the outer ring gets overcrowded, the orbit collapses.\n\n\u2022 Gravity curves every trajectory\n\u2022 Dotted preview shows the true path\n\u2022 Rotating bubble rings around a planet\n\u2022 Slingshot shots to the far side\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Gravity bends your shots. Pop orbiting bubbles.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 10.95,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/planetbubbleorbit.md"
+}

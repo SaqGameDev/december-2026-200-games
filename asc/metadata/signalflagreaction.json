@@ -1,0 +1,38 @@
+{
+ "n": 158,
+ "name": "Signal Flag Reaction",
+ "xyz": "signalflagreaction",
+ "bundle_id": "com.msp.signalflagreaction",
+ "sku": "msp-signalflagreaction-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Harbour signals Reaction Game",
+ "keywords": "reaction,signal flags,harbour,reflex,offline,harbour signals,no ads",
+ "description": "Signal Flag Reaction is a harbour flag-matching game. A ship hoists a signal flag \u2014 an original colour-and-pattern design \u2014 and you must tap the identical flag on your panel before the repeat timer runs out. Faster answers and long streaks score more.\n\nLet the timer expire and the signal repeats with your streak broken; let the same signal repeat twice and you lose a heart. Wrong taps burn time off the timer, so look before you tap: decoy flags share colours and patterns with the real one, and they look ever more alike as levels rise. From level 3 some signals hoist two flags that must be tapped in order, top flag first.\n\n\u2022 Read the hoisted flag and find its twin fast\n\u2022 A repeat timer on every signal\n\u2022 Look-alike decoys that grow trickier each level\n\u2022 Two-flag signals to answer in order\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Match the ship's signal flag. Tap its twin before it repeats.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 3.59,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/signalflagreaction.md"
+}

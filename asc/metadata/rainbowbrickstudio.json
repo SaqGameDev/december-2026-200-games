@@ -1,0 +1,38 @@
+{
+ "n": 118,
+ "name": "Rainbow Brick Studio",
+ "xyz": "rainbowbrickstudio",
+ "bundle_id": "com.msp.rainbowbrickstudio",
+ "sku": "msp-rainbowbrickstudio-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Art studio Brick Breaker",
+ "keywords": "brick breaker,rainbow,paint,colour match,offline,brickbreaker,art studio,no ads",
+ "description": "Rainbow Brick Studio is a brick-breaker where colour is the key. Bounce the paint ball off your artist's palette into a wall of glossy coloured bricks \u2014 but a brick only breaks when the ball matches its colour. A mismatched hit just bounces off \u2014 and can splash that brick's paint loose.\n\nCatch falling paint drops to recolour the ball. Broken bricks often drop paint of their own colour, and white paint-pot bricks crack on any hit and drop theirs unless the sky is already full of falling paint, so every colour on the wall can always be reached. If your colour matches nothing left, or no brick has broken for a while, the studio assistant tosses you a fresh drop. Each colour carries its own shape mark, too. Break every brick to finish the painting, with more colours, taller walls and two-coat bricks as levels climb.\n\n\u2022 Bricks break only on a colour match\n\u2022 Catch paint drops to recolour the ball\n\u2022 Paint-pot bricks guarantee every colour\n\u2022 Shape marks on every colour, two-coat bricks\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Match colours to break bricks. Catch paint to recolour.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 3.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/rainbowbrickstudio.md"
+}

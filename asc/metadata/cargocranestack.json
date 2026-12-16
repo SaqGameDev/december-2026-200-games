@@ -1,0 +1,38 @@
+{
+ "n": 67,
+ "name": "Cargo Crane Stack",
+ "xyz": "cargocranestack",
+ "bundle_id": "com.msp.cargocranestack",
+ "sku": "msp-cargocranestack-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Cargo port Stacking Arcade",
+ "keywords": "stacker,crane,cargo,timing,offline,cargo port,no ads",
+ "description": "Cargo Crane Stack is a pendulum stacking game set on a windy dock. Each container hangs from the crane cable and swings \u2014 tap to release it, and it keeps its swing speed as it falls, so you release early and let momentum carry the box onto the stack.\n\nWind gusts push the swing around: watch the flag, the wind meter and the streaks in the air. Light 8t containers sway wide in a gust. Heavy 24t containers barely sway and pay more \u2014 but land one overhanging and the overhang costs double stability. Sloppy set-downs with a real overhang drain the stability meter, perfect landings restore it and build a streak, and a box dropped mostly off the stack goes overboard. Load the ship quota before stability runs out or the whole tower topples into the sea. Higher levels bring bigger quotas, stronger gusts and more heavy boxes.\n\n\u2022 Real pendulum swing \u2014 release timing is everything\n\u2022 Wind gusts you can read from the flag and meter\n\u2022 Light boxes sway, heavy boxes punish overhangs hardest\n\u2022 Stability meter, streaks and a quota to fill\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Swing containers from a crane, beat the wind, load the ship.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 2.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/cargocranestack.md"
+}

@@ -1,0 +1,38 @@
+{
+ "n": 41,
+ "name": "Pancake Stack Panic",
+ "xyz": "pancakestackpanic",
+ "bundle_id": "com.msp.pancakestackpanic",
+ "sku": "msp-pancakestackpanic-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Stacking Arcade",
+ "keywords": "stacking,pancakes,arcade,timing,offline,stacker,breakfast diner,no ads",
+ "description": "Pancake Stack Panic is a one-tap stacker in a breakfast diner, and the syrup is the enemy. Nothing is ever trimmed: every pancake lands full-width, then keeps sliding and wobbling on the syrup, so the whole stack leans further with each layer. Aim your drops against the lean and watch the lean gauge \u2014 creep too far and the stack topples.\n\nEvery fourth piece is a butter pat. Land it near the middle and its grip calms the sliding for a few seconds; land it badly and it slips straight off. Miss the stack completely and you lose a berry \u2014 three splats ends breakfast. Perfect landings build a streak, taller stacks slide faster, and target stacks grow taller, up to 21 layers.\n\n\u2022 Full-width pancakes that keep sliding on syrup \u2014 no trimming\n\u2022 A leaning stack you counter by aiming drops against the lean\n\u2022 Butter pats that grip the stack and damp the slide\n\u2022 Lean gauge, berry lives and perfect-landing streaks\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Stack sliding pancakes, aim against the lean, land butter for grip.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 1.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/pancakestackpanic.md"
+}

@@ -1,0 +1,38 @@
+{
+ "n": 178,
+ "name": "Clockwork Maze Gears",
+ "xyz": "clockworkmazegears",
+ "bundle_id": "com.msp.clockworkmazegears",
+ "sku": "msp-clockworkmazegears-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Clockwork maze Maze Puzzle",
+ "keywords": "maze,clockwork,gears,puzzle,offline,clockwork maze,no ads",
+ "description": "Clockwork Maze Gears is a brass maze whose junction rooms are gears. Every few seconds all the gear rooms turn a quarter-turn together, and their gates reroute the corridors around them in real time. A route that was open a moment ago can shut, and a wall of teeth can swing open into a shortcut.\n\nEvery turn is telegraphed: the teeth shake, ghost arrows mark the openings about to appear, and a countdown bar warns you before the junctions move. Standing inside a gear room when it turns is safe \u2014 wait for the next phase and walk out through the new opening. There is always a way through, but sometimes it is a timing window rather than a corridor. Collect the three loose cogs to unlock the exit door, then reach it before the mainspring runs down.\n\n\u2022 Gear rooms rotate every few seconds, rerouting paths\n\u2022 Telegraphs show which openings appear next\n\u2022 Waiting inside a gear is a real move\n\u2022 Three cogs unlock the exit door each level\n\u2022 More gears and a faster clock on later levels\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "The maze turns itself. Ride the gear rooms to the exit.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 11.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/clockworkmazegears.md"
+}

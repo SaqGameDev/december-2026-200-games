@@ -1,0 +1,38 @@
+{
+ "n": 105,
+ "name": "Ice Maze Skater",
+ "xyz": "icemazeskater",
+ "bundle_id": "com.msp.icemazeskater",
+ "sku": "msp-icemazeskater-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Ice maze Maze Puzzle",
+ "keywords": "maze,ice,skating,puzzle,offline,ice maze,no ads",
+ "description": "Ice Maze Skater is a sliding maze on a frozen rink. Swipe to send the skater gliding across the ice \u2014 but she cannot stop or turn on bare ice. She slides until an ice block stops her, or she reaches a snow patch: snow is the only place she can halt mid-rink and choose a new direction.\n\nCollect every gold star, then slide to the exit arch. Par is the fewest slides the rink can be solved in, worked out exactly, so every rink is guaranteed solvable \u2014 finish inside the move limit, and match par for a bonus. White chevrons show slides that end on snow or at the exit, blue ones end at a block. From level 3, cracked thin ice appears: cross a crack once and it widens, cross it again and you fall through, lose a heart and restart from the start. Later rinks are bigger, with more stars and more cracks.\n\n\u2022 Momentum movement: no stopping or turning on ice\n\u2022 Snow patches are your only mid-rink brakes\n\u2022 Exact par on every rink \u2014 always solvable\n\u2022 Cracked thin ice punishes greedy shortcuts\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Slide on ice. Stop only on snow.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 1.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/icemazeskater.md"
+}

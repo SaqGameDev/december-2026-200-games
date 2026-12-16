@@ -1,0 +1,38 @@
+{
+ "n": 64,
+ "name": "Bakery Merge Counter",
+ "xyz": "bakerymergecounter",
+ "bundle_id": "com.msp.bakerymergecounter",
+ "sku": "msp-bakerymergecounter-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Bakery counter Merge Puzzle",
+ "keywords": "merge,puzzle,bakery,cooking,offline,bakery counter,no ads",
+ "description": "Bakery Merge Counter puts you behind the counter with a queue of customers and a tray of ingredients. Tap the pantry tray to put ingredient tiles on the counter, then drag one tile onto another to merge them.\n\nRecipes run in order: dough first, then butter or a filling, then glaze last. Dough, butter and glaze makes a croissant; berry filling makes a tart, and later levels add a chocolate bun and a four-step berry croissant. Merge in the wrong order and the pastry burns \u2014 the burnt tile blocks its counter cell until you spend one of your limited bin uses on it. Tap a finished pastry to serve a matching order before patience runs out, earn tips for fast service, and hit the serving goal before the shift ends. Three expired orders close the bakery early.\n\n\u2022 Recipe-order merging: dough, filling, glaze last\n\u2022 Wrong-order merges burn and block the counter\n\u2022 Order queue with patience bars and tips\n\u2022 Limited bin uses, earned back by serving\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Merge dough, fillings and glaze in recipe order \u2014 wrong order burns.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/bakerymergecounter.md"
+}

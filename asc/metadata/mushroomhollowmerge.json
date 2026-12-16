@@ -1,0 +1,38 @@
+{
+ "n": 116,
+ "name": "Mushroom Hollow Merge",
+ "xyz": "mushroomhollowmerge",
+ "bundle_id": "com.msp.mushroomhollowmerge",
+ "sku": "msp-mushroomhollowmerge-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Forest hollow Merge Puzzle",
+ "keywords": "merge,mushrooms,spores,hollow,offline,forest hollow,no ads",
+ "description": "Mushroom Hollow Merge is a merge puzzle in a spore-dusted hollow. Drag a mushroom onto another of the same tier \u2014 or tap one, then tap its partner \u2014 to grow the next tier up: button becomes cap, then toadstool, amanita, and finally the glowing mooncap. Merge two mooncaps and the hollow blooms, popping every baby button mushroom for bonus points.\n\nEvery merge shakes spores loose, and they seed baby mushrooms in empty cells \u2014 bigger merges shake loose more spores. A slow spore drift also seeds a new baby every few seconds, faster on later levels, so dawdling fills the board all by itself. Merging briskly holds the drift back, while shuffling mushrooms around disturbs the hollow and brings it sooner. Bloom the goal number of times before the hollow fills with no merges left.\n\n\u2022 Five mushroom tiers, from button to mooncap\n\u2022 Merges shake spores loose into empty cells\n\u2022 A spore drift fills the board if you dawdle\n\u2022 Mooncap blooms pop every baby button\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Merge mushrooms in the hollow. Spores seed babies as you play.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 1.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/mushroomhollowmerge.md"
+}

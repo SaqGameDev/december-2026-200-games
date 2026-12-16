@@ -1,0 +1,38 @@
+{
+ "n": 89,
+ "name": "Ember Tile Forge",
+ "xyz": "embertileforge",
+ "bundle_id": "com.msp.embertileforge",
+ "sku": "msp-embertileforge-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Match-3 Puzzle",
+ "keywords": "match3,forge,blacksmith,ingots,offline,blacksmith forge,no ads",
+ "description": "Ember Tile Forge is a match-3 puzzle at a blacksmith's forge. Swap neighbouring ore tiles \u2014 iron, copper, gold, jade and amethyst \u2014 to line up three or more of a kind, and forge the goal number of ingots before your moves run out.\n\nEvery tile carries heat. Tiles that survive beside a match soak up one heat level, and every cascade step heats them again: warm, hot, then glowing red-hot. Match a red-hot tile and it forges into an ingot worth big points. But push your luck too far and a red-hot tile that soaks up one heat too many cracks and locks \u2014 it cannot be swapped or matched until a neighbouring match cools it free, or a few turns pass. Heat the right tiles, strike while they glow, and never let the forge overheat. Later levels ask for more ingots and start with cracked tiles already on the board.\n\n\u2022 Heat levels on every tile, rising with each cascade\n\u2022 Red-hot matches forge ingots toward the level goal\n\u2022 Overheated tiles crack and lock until cooled\n\u2022 Five ore types with growing ingot goals per level\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Heat ore tiles red-hot and match them to forge ingots!",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 10.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/embertileforge.md"
+}

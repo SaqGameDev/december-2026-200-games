@@ -1,0 +1,38 @@
+{
+ "n": 153,
+ "name": "Winter Penalty Final",
+ "xyz": "winterpenaltyfinal",
+ "bundle_id": "com.msp.winterpenaltyfinal",
+ "sku": "msp-winterpenaltyfinal-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Winter stadium Penalty Kicks",
+ "keywords": "penalty kick,snow,winter,football,offline,penaltykick,winter stadium,no ads",
+ "description": "Winter Penalty Final is a cup-final penalty shootout in deep snow under floodlights. The keeper wears comically oversized gloves, and his glove reach \u2014 shown as a red ellipse covering most of the goal \u2014 shrinks the corners you can beat. Only a well-placed corner struck with real power gets past those mitts; a weak shot is swallowed even in the corner.\n\nDrag on the goal to place your shot, then press and hold the run-up pad. Snow slows the run-up, so power builds slowly as you trudge through it \u2014 but push past the sweet zone and your footing drains. Hold too long and you slip, scuffing the shot weakly toward the middle. Firmer strikes shrink his glove reach, and green corner markers show when a corner is beatable. Score 4 goals from 6 kicks, with deeper snow and bigger gloves every level.\n\n\u2022 Oversized gloves with visible reach\n\u2022 Snow run-up with a real slip risk\n\u2022 Sweet-zone releases pay bonus points\n\u2022 Falling snow, floodlights and a scarfed crowd\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Snow, giant gloves, six kicks. Mind your footing.",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "landscape",
+ "price_usd": 3.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/winterpenaltyfinal.md"
+}

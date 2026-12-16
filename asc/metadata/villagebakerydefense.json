@@ -1,0 +1,38 @@
+{
+ "n": 72,
+ "name": "Village Bakery Defense",
+ "xyz": "villagebakerydefense",
+ "bundle_id": "com.msp.villagebakerydefense",
+ "sku": "msp-villagebakerydefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Village bakery Tower Defense",
+ "keywords": "tower defense,bakery,raccoon,strategy,offline,towerdefense,village bakery,no ads",
+ "description": "Village Bakery Defense is tower defense on the village lanes. Raccoons trot down three cobbled lanes to the bakery, grab a loaf off the shelf and flee back the way they came \u2014 stop a loaf carrier and the loaf is saved, let it escape and it is gone for good.\n\nFlour cannons on garden plots lob blinding puffs that stop and slow a whole group. Rolling-pin barricades sit right on the lanes and physically block them: raccoons detour down another lane if one is open, or stop and chew through the pins if it is not. Jam slicks make a lane cell sticky until they wear out. Earn flour sacks for every raccoon stopped, upgrade your defences, and survive every wave \u2014 including the Big Bandit \u2014 with loaves to spare.\n\n\u2022 Raccoons steal loaves and flee; recover them mid-escape\n\u2022 Barricades reroute lanes or get chewed through\n\u2022 Blinding flour-cannon puffs and sticky jam slicks\n\u2022 Flour-sack economy, upgrades and sell-back\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Flour cannons and rolling pins stop loaf-stealing raccoons.",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 2.95,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/villagebakerydefense.md"
+}

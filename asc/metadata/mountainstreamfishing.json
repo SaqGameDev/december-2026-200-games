@@ -1,0 +1,38 @@
+{
+ "n": 155,
+ "name": "Mountain Stream Fishing",
+ "xyz": "mountainstreamfishing",
+ "bundle_id": "com.msp.mountainstreamfishing",
+ "sku": "msp-mountainstreamfishing-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Mountain stream Fishing Arcade",
+ "keywords": "fishing,trout,mountain stream,casting,offline,no ads",
+ "description": "Mountain Stream Fishing is a casting game on a clear mountain stream. Trout hold in dark, shadowed pools \u2014 and your lure casts a moving shadow as it flies. Sweep that shadow across a pool and the trout scatter and hide for several seconds.\n\nDrag to aim and release to cast. White dots trace the lure, dark dots trace its shadow on the water, and a pool ringed in red will be spooked by that shadow. Land on the near edge of a calm pool, keep the shadow off every pool, then wait through two nibbles and tap on the real bite. Tap early and the pool scares. Brook, rainbow, brown and golden trout fill the quota, and clean casts build a bonus streak.\n\n\u2022 Shadow-casting mechanic: plan every arc\n\u2022 Five shadowed pools with visible trout\n\u2022 Spooked pools count down until fish return\n\u2022 Nibble-and-plunge bite timing\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Mind the lure shadow. Trout spook fast.",
+ "primary_category": "GAMES",
+ "secondary_category": "SIMULATION",
+ "orientation": "landscape",
+ "price_usd": 3.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/mountainstreamfishing.md"
+}

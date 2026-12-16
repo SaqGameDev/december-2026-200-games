@@ -1,0 +1,38 @@
+{
+ "n": 189,
+ "name": "Farmstead Fence Defense",
+ "xyz": "farmsteadfencedefense",
+ "bundle_id": "com.msp.farmsteadfencedefense",
+ "sku": "msp-farmsteadfencedefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Farmstead Tower Defense",
+ "keywords": "tower defense,farm,foxes,fences,offline,towerdefense,farmstead,no ads",
+ "description": "Farmstead Fence Defense is a tower defense on a farm grid. Foxes slip out of the woods and pathfind across the field to the henhouse, and your towers are the layout itself: fences block them, gates funnel them, and defender dogs bark them away for wood.\n\nThe layout is part of every wave. Fences can be built, repaired and sold mid-wave, and every change re-routes the foxes at once \u2014 paw prints show the route they will take. A fully fenced farm is no soft-lock: foxes chew through the weakest fence, so watch fence health and rebuild where they are gnawing. Foxes make for a gate and squeeze through slowly, so park a dog where the gate lets them out. Swift cubs, bold foxes and old sly foxes test your fences over eight waves and beyond, with ten hens to keep safe.\n\n\u2022 Build, repair and sell fences mid-wave\n\u2022 Gates funnel foxes past your defender dogs\n\u2022 Foxes chew through a fully fenced farm\n\u2022 Paw prints preview the fox route\n\u2022 Cubs, foxes and old sly foxes over 8+ waves\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Rebuild fences mid-wave. Foxes funnel through gates.",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/farmsteadfencedefense.md"
+}

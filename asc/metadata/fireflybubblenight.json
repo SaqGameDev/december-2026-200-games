@@ -1,0 +1,38 @@
+{
+ "n": 44,
+ "name": "Firefly Bubble Night",
+ "xyz": "fireflybubblenight",
+ "bundle_id": "com.msp.fireflybubblenight",
+ "sku": "msp-fireflybubblenight-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Firefly night Bubble Shooter",
+ "keywords": "bubble shooter,fireflies,night,aim,offline,bubbleshooter,firefly night,no ads",
+ "description": "Firefly Bubble Night is a bubble shooter played in the dark. The upper rows hang as black silhouettes with their colours hidden, so your first shots are partly blind.\n\nDrag to aim, release to shoot, and match three or more of a colour to pop them. Every pop releases fireflies, and they fly up to light the hidden bubbles around where they land \u2014 revealing those colours until the darkness creeps back. Bigger pops send more fireflies, hanging bubbles drop for bonus points, and a lucky blind pop into the dark pays extra. But darkness creeps back down a row every few shots and the cluster slowly descends, so keep popping to stay ahead of the night. Clear the board or reach the score target before bubbles cross the danger line.\n\n\u2022 Hidden colours revealed by fireflies you release\n\u2022 Blind pops, hanging drops and a bounce-preview aim guide\n\u2022 Darkness that creeps back down as you play\n\u2022 Lantern-jar shooter with next-bubble preview\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Pop bubbles to release fireflies that light the dark.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 1.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/fireflybubblenight.md"
+}

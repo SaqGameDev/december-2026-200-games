@@ -1,0 +1,38 @@
+{
+ "n": 100,
+ "name": "Garden Gnome Putt",
+ "xyz": "gardengnomeputt",
+ "bundle_id": "com.msp.gardengnomeputt",
+ "sku": "msp-gardengnomeputt-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Garden Mini Golf",
+ "keywords": "mini golf,gnome,garden,putting,offline,golfputt,no ads",
+ "description": "Garden Gnome Putt is mini golf with gatekeepers. Garden gnomes stand on the green and their arms sweep round like windmills, blocking and deflecting any putt that arrives at the wrong moment. Drag back to aim, watch the ring under each gnome, and release when it turns green \u2014 that is your gap.\n\nNine garden holes add more gnomes turning faster, flowerbeds that grab the ball and kill its roll, and hedges to bank shots around trouble. Sink each hole in as few strokes as you can: birdies, eagles and the occasional hole in one earn the big points, and every hole has a par to beat.\n\n\u2022 Gnomes rotate as moving gates on every hole\n\u2022 Timing windows shown by the ring under each gnome\n\u2022 Flowerbeds that slow the ball, hedges to bank off\n\u2022 Nine holes with par scoring and bonus points\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Time putts through swinging gnome arms on a garden green.",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "landscape",
+ "price_usd": 1.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/gardengnomeputt.md"
+}

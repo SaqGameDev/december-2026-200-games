@@ -1,0 +1,38 @@
+{
+ "n": 111,
+ "name": "River Stone Hopper",
+ "xyz": "riverstonehopper",
+ "bundle_id": "com.msp.riverstonehopper",
+ "sku": "msp-riverstonehopper-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Platform Adventure",
+ "keywords": "platformer,river,frog,hopping,offline,river stones,no ads",
+ "description": "River Stone Hopper is a river-crossing platformer where most stones sink under you. Sinking stones start going down the moment you land on them \u2014 a ring above the stone shows how long you have left, and cracked stones sink almost twice as fast. The current also drags the stone you stand on downstream, so you cannot stop to plan your next hop.\n\nStones with a frog sitting on them are bounce pads: land on the frog and it launches you high across the wide gaps. Catch dragonflies for points, rest on driftwood-log checkpoints, and reach the far-bank flag of all eight rivers. Falling in costs one of your three hearts, and each new river sinks faster with a stronger current.\n\n\u2022 Sinking stones \u2014 keep moving or get wet\n\u2022 Frog stones launch you across wide gaps\n\u2022 Cracked stones sink twice as fast\n\u2022 Eight rivers, dragonflies, log checkpoints\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Stones sink under you. Frogs bounce you.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 1.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/riverstonehopper.md"
+}

@@ -1,0 +1,38 @@
+# Desert Oasis Gems — Google Play listing draft
+
+- Package: `com.msp.desertoasisgems`
+- Price: **$1.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
+- Category: Games > Puzzle
+- Tags: match3, desert, oasis, gems, offline
+- Orientation: portrait
+- Ads: **No** · In-app purchases: **No** · Contains ads declaration: No
+
+## Short description (<=80 chars)
+Dig gems from rising sand. Collect oasis gems to win.
+
+## Full description
+Desert Oasis Gems is a match-3 puzzle where the desert itself is the opponent. Swap neighbouring gems to line up three or more of a kind, and hunt the glowing oasis gems hidden under the sand.
+
+The bottom row starts buried and the row above dusted, and after every third move the sand rises, adding a layer to the lowest exposed gem in every column. Dusted gems still play, but buried gems cannot swap or match. Matches next to buried sand dig it away and reveal the gem underneath, and matches of four or more dig diagonally too. Dig an oasis gem out, then match it before the sand buries it again to collect it.
+
+• Match-3 digging against rising sand
+• Buried gems, dusted warnings, diagonal digs
+• Glowing oasis gems to excavate and collect
+• Cascades, reshuffles and deeper drifts per level
+• No ads, no in-app purchases, no tracking — fully offline
+
+Pay once, play forever. Your progress saves on your device.
+
+## Store assets
+- Icon: `icon_512.png` (512x512)
+- Feature graphic: `feature_1024x500.png` (1024x500)
+- Screenshots: `screenshot_*.png` (captured from the actual game)
+
+## Play Console declarations (draft answers)
+- Data safety: **No data collected, no data shared.** No analytics, no ads SDKs, no network use.
+- Privacy policy URL: **TODO (user)** — required by Play even with no data collection; do not invent.
+- Target audience: 13+ (avoid Families policy obligations).
+- Content rating (IARC questionnaire inputs): no violence beyond cartoon game action, no sexual content, no gambling, no user-generated content, no location sharing, no digital purchases.
+- Permissions in build: `android.permission.VIBRATE` only (haptics). No INTERNET permission.
+- App access: all functionality available without login.
+- Government/financial/health declarations: not applicable.

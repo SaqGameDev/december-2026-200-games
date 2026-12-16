@@ -1,0 +1,38 @@
+{
+ "n": 1,
+ "name": "Gemfall Atelier",
+ "xyz": "gemfallatelier",
+ "bundle_id": "com.msp.gemfallatelier",
+ "sku": "msp-gemfallatelier-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Gem workshop Match-3 Puzzle",
+ "keywords": "match 3,puzzle,gems,offline,match3,gem workshop,no ads",
+ "description": "Gemfall Atelier is a match-3 puzzle game with a jeweller's twist. Every level is a customer order: collect the requested gem colour and reach the score target before your moves run out.\n\nSwap neighbouring gems to line up three or more. Match four or more to forge a star gem that clears a whole row and column when matched. Cascades multiply your score, so set up chain reactions for big orders.\n\n\u2022 Order-based levels that keep rising in difficulty\n\u2022 Star gems, cascades and score targets\n\u2022 Colour-and-shape gems that stay readable on small screens\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Match gems and fill each atelier order before your moves run out.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.59,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/gemfallatelier.md"
+}

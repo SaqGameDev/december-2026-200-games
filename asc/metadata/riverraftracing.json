@@ -1,0 +1,38 @@
+{
+ "n": 112,
+ "name": "River Raft Racing",
+ "xyz": "riverraftracing",
+ "bundle_id": "com.msp.riverraftracing",
+ "sku": "msp-riverraftracing-ios",
+ "primary_locale": "en-US",
+ "subtitle": "River rafting Lane Racing",
+ "keywords": "racing,rafting,rapids,river,offline,racingdodge,river rafting,no ads",
+ "description": "River Raft Racing is a white-water race with no steering wheel \u2014 you paddle. Tap the left side to paddle on the left and the raft turns right; tap the right side to turn left. Every stroke pushes you faster, alternating left-right strokes build a rhythm boost, and repeated strokes on one side turn you harder.\n\nWhirlpools grab the raft, spin it round and drag it toward the centre. While you spin, your strokes push you in the direction you face, so time them with the spin to sling yourself out for bonus points. Thread the orange buoy gates for points and extra time, shave past rocks for near-miss bonuses, and reach the finish banner before the race clock runs out. Three rock hits break the raft up.\n\n\u2022 Paddle-steering: left tap turns right\n\u2022 Alternating strokes build a rhythm boost\n\u2022 Whirlpools spin you \u2014 paddle out with the spin\n\u2022 Buoy gates, near misses, race clock, hull damage\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Paddle-steer the rapids. Dodge the rocks.",
+ "primary_category": "GAMES",
+ "secondary_category": "RACING",
+ "orientation": "portrait",
+ "price_usd": 3.29,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/riverraftracing.md"
+}

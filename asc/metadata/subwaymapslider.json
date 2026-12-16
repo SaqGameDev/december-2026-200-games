@@ -1,0 +1,38 @@
+{
+ "n": 147,
+ "name": "Subway Map Slider",
+ "xyz": "subwaymapslider",
+ "bundle_id": "com.msp.subwaymapslider",
+ "sku": "msp-subwaymapslider-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Subway map Sliding Puzzle",
+ "keywords": "sliding puzzle,subway,metro map,trains,offline,slidingpuzzle,subway map,no ads",
+ "description": "Subway Map Slider is a sliding puzzle on a city metro map. Every station tile carries coloured line segments \u2014 crimson, harbour blue and park green \u2014 and tiles where two lines cross are interchange stations with a double ring. Slide tiles into the empty slot to rebuild the network.\n\nThere is no picture to copy and station order does not matter: you win the moment each of the three lines runs continuously between its two lettered terminals, by any route you can build. The stretch of a line already linked to a terminal glows, so you can see how far each line reaches. Every map is built solved, then scrambled with legal slides, so reconnecting all three lines is always possible. Bigger maps and a second empty slot arrive on later levels. Undo is unlimited at 5 points a use, Hint lights the next slide, and beating par earns a bonus \u2014 finish before your moves run out.\n\n\u2022 Three lines to reconnect at once\n\u2022 Interchange tiles where lines cross\n\u2022 Any continuous route wins, order is free\n\u2022 Live glow shows each line's reach\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Slide station tiles. Reconnect three lines.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 22.0,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/subwaymapslider.md"
+}

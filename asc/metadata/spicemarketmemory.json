@@ -1,0 +1,38 @@
+{
+ "n": 68,
+ "name": "Spice Market Memory",
+ "xyz": "spicemarketmemory",
+ "bundle_id": "com.msp.spicemarketmemory",
+ "sku": "msp-spicemarketmemory-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Spice market Memory Pairs",
+ "keywords": "memory,pairs,spices,market,offline,memorypairs,spice market,no ads",
+ "description": "Spice Market Memory is a pairs game for sharp eyes. Every spice sack on the stall looks the same \u2014 same burlap, same shape, only a faint tinted band at the neck hints at the spice family. Flip a sack and its scent glyph flashes big with its name, then shrinks while the name fades away. You have to remember the glyph itself.\n\nBeware the twin spices: star anise and fennel, cardamom and bay leaf, coriander and cumin, chili and saffron share a neck band and a silhouette, and telling them apart is the whole game. Sorting a twin pair earns a bonus; confusing the twins earns only a mismatch. Stuck? Hold a face-down sack to sniff it \u2014 you peek at its glyph while you hold, but each sniff costs 25 points and sniffs are limited. Match every pair before the market clock runs out, build match streaks, and carry spare sniffs into bonus points. Boards grow from twelve sacks to thirty and the clock tightens as levels rise.\n\n\u2022 Near-identical sacks \u2014 only the scent glyph tells them apart\n\u2022 Twin spices with shared bands and silhouettes\n\u2022 Hold to sniff-peek, at a score cost\n\u2022 Market clock, streaks and growing boards\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Identical sacks, scent glyphs, twin spices \u2014 match from memory.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/spicemarketmemory.md"
+}

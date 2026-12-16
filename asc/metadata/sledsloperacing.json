@@ -1,0 +1,38 @@
+{
+ "n": 86,
+ "name": "Sled Slope Racing",
+ "xyz": "sledsloperacing",
+ "bundle_id": "com.msp.sledsloperacing",
+ "sku": "msp-sledsloperacing-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Sled slope Lane Racing",
+ "keywords": "sled,racing,snow,ice,offline,racingdodge,sled slope,no ads",
+ "description": "Sled Slope Racing is a downhill sled game between the pine trees. Drag to steer \u2014 the sled carries momentum, so start your turns early \u2014 and reach the finish banner with the score target beaten.\n\nGlossy ice patches are the fast line: crossing one boosts your speed hard and pays bonus points, but the steering locks while you slide and the sled holds its line until you are back on snow, so line up before you commit. Thread the flag gates for points, dead centre for extra points, and shave past trees and snowmen for near-miss bonuses. One crash ends the run. Later slopes run faster, pack the trees tighter, and raise both the distance and score targets.\n\n\u2022 Momentum steering on a pine-lined snow slope\n\u2022 Ice patches that boost speed but lock steering\n\u2022 Flag gates, dead-centre bonuses, near-miss bonuses\n\u2022 Distance and score targets on every slope\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Ice boosts your speed but locks the steering. Thread the gates!",
+ "primary_category": "GAMES",
+ "secondary_category": "RACING",
+ "orientation": "portrait",
+ "price_usd": 1.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/sledsloperacing.md"
+}

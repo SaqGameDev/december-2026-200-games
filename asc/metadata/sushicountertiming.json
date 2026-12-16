@@ -1,0 +1,38 @@
+{
+ "n": 52,
+ "name": "Sushi Counter Timing",
+ "xyz": "sushicountertiming",
+ "bundle_id": "com.msp.sushicountertiming",
+ "sku": "msp-sushicountertiming-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Sushi counter Cooking Timing",
+ "keywords": "sushi,cooking,timing,restaurant,offline,cookingtiming,sushi counter,no ads",
+ "description": "Sushi Counter Timing seats you behind the counter with a queue of customers ordering nigiri, maki rolls and sashimi. The front ticket is the dish in your hands.\n\nFirst, slice: the knife sweeps back and forth over the fillet and you tap to chop on the white guide lines. Dead-centre cuts are perfect, off-centre cuts are ragged and shrink the tip. Then finish the dish \u2014 hold and release in the green to roll maki tight or shape nigiri rice, or tap the garnish dot dead centre for sashimi. Too loose falls apart, too hard squashes it flat. Serve before each patience bar empties, chain perfect cuts into a streak, and hit the order target before the shift ends.\n\n\u2022 Knife-sweep slicing judged against guide lines\n\u2022 Three dishes, two finishing skills to master\n\u2022 Tips that reward clean cuts and fast service\n\u2022 A steady three-order queue, shrinking patience, faster knife each level\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Slice on the guide lines, roll it tight, serve before patience ends.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 2.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/sushicountertiming.md"
+}

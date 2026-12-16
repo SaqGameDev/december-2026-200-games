@@ -1,0 +1,38 @@
+{
+ "n": 24,
+ "name": "Cosmic Lane Bowling",
+ "xyz": "cosmiclanebowling",
+ "bundle_id": "com.msp.cosmiclanebowling",
+ "sku": "msp-cosmiclanebowling-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Cosmic bowling Bowling Arcade",
+ "keywords": "bowling,pins,neon,arcade,offline,cosmic bowling,no ads",
+ "description": "Cosmic Lane Bowling is glow-lane bowling under a starfield. Tap to position the ball, swipe up with sideways spin, and send it curving down the lane, and watch the pins chain into each other.\n\nEvery frame, one pin lights up. Knock the lit pin down first and the frame's pin points double \u2014 so the perfect line is not always the pocket. Strikes, spares and gutters all count, and the target score rises as you level up.\n\n\u2022 A lit pin that can double your pin points\n\u2022 Aim, spin and curve on every ball\n\u2022 Chain-reaction pin physics\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Neon bowling with a twist. Hit the lit pin first to double pin points.",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "portrait",
+ "price_usd": 2.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/cosmiclanebowling.md"
+}

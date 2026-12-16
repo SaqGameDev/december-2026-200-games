@@ -1,0 +1,38 @@
+{
+ "n": 175,
+ "name": "Library Archive Defense",
+ "xyz": "libraryarchivedefense",
+ "bundle_id": "com.msp.libraryarchivedefense",
+ "sku": "msp-libraryarchivedefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Library Tower Defense",
+ "keywords": "tower defense,library,silverfish,books,offline,towerdefense,no ads",
+ "description": "Library Archive Defense is a tower defense between the shelf aisles. Silverfish, booklice, carpet beetles and clothes moths crawl down three aisles toward the rare-books vault, and your towers are reading lamps: pests inside a lamp's pool of light burn and slow down, but a lamp that burns too long overheats and cuts out. Switch hot lamps off to rest them before they fail.\n\nBookmark traps laid on an aisle stick the first pests that cross them fast, and bookends block an aisle until they are chewed through. Moths fly over traps and bookends but are dazzled by lamplight, while carpet beetles shrug off half the light and must be trapped and blocked. Upgrade lamps for a wider, hotter pool, sell what you no longer need, and survive every wave with the rare books intact.\n\n\u2022 Reading-lamp towers with heat to manage\n\u2022 Bookmark traps and chewable bookend blocks\n\u2022 Silverfish, booklice, beetles and moths\n\u2022 Three shelf aisles and a rare-books vault\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Guard the rare books. Lamp light and bookmark traps stop silverfish.",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 2.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/libraryarchivedefense.md"
+}

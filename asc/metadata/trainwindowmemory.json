@@ -1,0 +1,38 @@
+{
+ "n": 120,
+ "name": "Train Window Memory",
+ "xyz": "trainwindowmemory",
+ "bundle_id": "com.msp.trainwindowmemory",
+ "sku": "msp-trainwindowmemory-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Train journey Memory Pairs",
+ "keywords": "memory,train,pairs,journey,offline,memorypairs,train journey,no ads",
+ "description": "Train Window Memory is a memory-pairs game aboard a moving train. Picture cards scroll past the carriage window like scenery: each card enters face-up for a brief glimpse, then flips face-down as it travels. Remember what you saw and where it is heading.\n\nTap a card to flip it up, then tap its mate to collect the pair. A flipped card turns back down after a few seconds, and a wrong pair flips back too. If a card leaves the window unmatched you lose a heart, and its mate becomes a lost single you can tap to claim. Mates are never dealt more than five cards apart, so every pair can be matched in time. Collect the quota of pairs before the journey ends; the train runs faster and glimpses get shorter on higher levels.\n\n\u2022 Scrolling memory pairs past a carriage window\n\u2022 Brief glimpses, then face-down cards on the move\n\u2022 Lost singles to claim when a mate slips away\n\u2022 Route map, curtains and passing telegraph poles\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Match pairs from the train. Mind the window.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "landscape",
+ "price_usd": 1.59,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/trainwindowmemory.md"
+}

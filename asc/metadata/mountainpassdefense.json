@@ -1,0 +1,38 @@
+{
+ "n": 150,
+ "name": "Mountain Pass Defense",
+ "xyz": "mountainpassdefense",
+ "bundle_id": "com.msp.mountainpassdefense",
+ "sku": "msp-mountainpassdefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Mountain pass Tower Defense",
+ "keywords": "tower defense,mountain,cable car,strategy,offline,towerdefense,mountain pass,no ads",
+ "description": "Mountain Pass Defense is a tower defense on a switchback mountain pass. Raiders, swift climbers, armoured ram carts and shield-bearers climb the road to the summit gate; build slingers, rockfall towers and avalanche horns on stone pads to stop every wave.\n\nRockfall towers are your strongest weapon, but every shot spends a boulder from the stockpile \u2014 and boulders only arrive by cable car from the valley. The car loads over time: dispatch it early for a small load sooner, or wait for a full one, and upgrade it for bigger, faster deliveries. Between deliveries your free slingers and slowing horns must hold the road, and shield-bearers shrug off stones, so save boulders for them.\n\n\u2022 Cable-car boulder supply you dispatch yourself\n\u2022 Three towers, upgrades and selling\n\u2022 Switchback pass with four raider types\n\u2022 Longer, harder sieges every level\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Hold the pass, haul the boulders. Rockfall needs supply.",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 3.9,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/mountainpassdefense.md"
+}

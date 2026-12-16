@@ -1,0 +1,38 @@
+{
+ "n": 142,
+ "name": "Tea House Merge",
+ "xyz": "teahousemerge",
+ "bundle_id": "com.msp.teahousemerge",
+ "sku": "msp-teahousemerge-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Tea house Merge Puzzle",
+ "keywords": "merge,tea house,puzzle,guests,offline,no ads",
+ "description": "Tea House Merge puts you behind the counter of a busy tea house. Guests take seats through your shift, each ordering a tea, from plain to mint, honey and mint-honey as levels rise with a patience meter draining. Tap the pantry tray to put ingredient tiles on the counter, then drag one tile onto another \u2014 or tap a tile, then tap its partner \u2014 to merge them.\n\nTea brews in sequence: leaves + water makes a brew, mint or honey flavours it while it steeps, and only once the steam ring fills can you merge in a cup and tap the finished tea to serve. Out-of-order merges are refused with a hint, never burnt \u2014 but a brew left steeping too long turns bitter and earns half. The most impatient guest is ringed in red, so start their tea first and keep brews steeping ahead of orders. Serve the goal before closing time; three guests leaving unserved closes the house.\n\n\u2022 Sequence merging: leaves, water, steep, cup\n\u2022 Guests arrive with patience meters\n\u2022 Steeping timer \u2014 bitter if you wait too long\n\u2022 Most impatient guest ringed in red\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Brew in sequence. Serve guests before patience runs out.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.79,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/teahousemerge.md"
+}

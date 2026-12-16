@@ -1,0 +1,38 @@
+{
+ "n": 136,
+ "name": "Orchard Harvest Idle",
+ "xyz": "orchardharvestidle",
+ "bundle_id": "com.msp.orchardharvestidle",
+ "sku": "msp-orchardharvestidle-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Apple orchard Idle Clicker",
+ "keywords": "idle,orchard,apples,cider,offline,idleclicker,apple orchard,no ads",
+ "description": "Orchard Harvest Idle is a cosy orchard clicker. Tap the trees to pick apples, then choose: sell them raw for coins right away, or let cider presses convert them into cider worth more per apple \u2014 pressing takes time, so every harvest is a timing decision.\n\nThe year runs summer, autumn, winter and spring, and the seasons move yield and prices. Autumn is a glut: trees drip with apples but raw fruit sells for almost nothing, so press it. Winter picking is thin, yet stored cider sells at a scarce-season premium. Spring blossom yields little at middling prices.\n\n\u2022 Tap-picking, planted rows and cider presses\n\u2022 Sell raw now or press for winter premium\n\u2022 Four seasons with moving yields and prices\n\u2022 Ladders, baskets and a market stall to upgrade\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Pick apples. Press cider. Time the seasons.",
+ "primary_category": "GAMES",
+ "secondary_category": "SIMULATION",
+ "orientation": "portrait",
+ "price_usd": 3.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/orchardharvestidle.md"
+}

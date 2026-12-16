@@ -1,0 +1,38 @@
+{
+ "n": 124,
+ "name": "Coral Reef Defense",
+ "xyz": "coralreefdefense",
+ "bundle_id": "com.msp.coralreefdefense",
+ "sku": "msp-coralreefdefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Coral reef Tower Defense",
+ "keywords": "tower defense,coral,reef,ocean,offline,towerdefense,coral reef,no ads",
+ "description": "Coral Reef Defense is a tower defense under the sea. Crown-of-thorns starfish drift in from the open sea toward the reef heart, and your anemone, urchin and pearl-clam towers must stop every wave.\n\nThe current is the twist: it changes direction every wave and can swing mid-wave. It pushes starfish up or down as they cross, bends urchin spikes in flight, and stretches anemone tentacles down-current \u2014 so read the current arrow and build against the drift. Anemones sting fast and slow starfish, urchins launch splashing spikes, and pearl clams earn pearls each wave. Spend pearls on new towers, upgrade any tower to level 3, or sell it back when the current turns your layout wrong. Swift juveniles and giant armored starfish join later waves.\n\n\u2022 Shifting currents push enemies and bend your fire\n\u2022 Anemone, urchin and pearl-clam towers\n\u2022 Upgrades, selling and a pearl economy\n\u2022 Waves of crown-of-thorns starfish to hold back\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Starfish ride the current. Read it.",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 4.29,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/coralreefdefense.md"
+}

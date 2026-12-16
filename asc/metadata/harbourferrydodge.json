@@ -1,0 +1,38 @@
+{
+ "n": 149,
+ "name": "Harbour Ferry Dodge",
+ "xyz": "harbourferrydodge",
+ "bundle_id": "com.msp.harbourferrydodge",
+ "sku": "msp-harbourferrydodge-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Harbour Arcade Dodger",
+ "keywords": "ferry,harbour,dodge,boats,offline,dodger,no ads",
+ "description": "Harbour Ferry Dodge is a dodger across a busy harbour. Drag to steer your passenger ferry between cargo ships to the far pier, or hold the arrow buttons. Steering further right throttles up for faster distance \u2014 and a stronger wake.\n\nYour wake is the hazard you make yourself: the wash spreading from the hull pushes small buoys sideways and ahead, they bounce off quays, ships and each other into new positions, and hitting a buoy your wake moved still costs a hull heart. Moved buoys turn amber with a drift arrow, so you can read where your own wash sent them.\n\n\u2022 Wake physics shoves buoys into new hazards\n\u2022 Oncoming and overtaken cargo ships\n\u2022 Near-miss bonuses and lifebuoy repairs\n\u2022 Busier, faster crossings every level\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Steer the ferry, mind your wake. Dodge the cargo ships.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 14.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/harbourferrydodge.md"
+}

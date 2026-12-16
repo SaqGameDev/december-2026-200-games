@@ -1,0 +1,1202 @@
+[
+ {
+  "n": 1,
+  "name": "Gemfall Atelier",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 2,
+  "name": "Serpent Lanterns",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 3,
+  "name": "Brickhaven Bounce",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 4,
+  "name": "Memory Orchard",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 5,
+  "name": "Towerbloom Stack",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 6,
+  "name": "Coral Bubble Reef",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 7,
+  "name": "Starlane Dodger",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 8,
+  "name": "Dawn Archery Range",
+  "android_price": 1.99,
+  "ios_price": 2.99
+ },
+ {
+  "n": 9,
+  "name": "Meadow Mini Putt",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 10,
+  "name": "Merge Blossom Farm",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 11,
+  "name": "Tidepool Treasures",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ },
+ {
+  "n": 12,
+  "name": "Alchemist Merge Lab",
+  "android_price": 2.99,
+  "ios_price": 24.0
+ },
+ {
+  "n": 13,
+  "name": "River Eel Run",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 14,
+  "name": "Volcano Brick Quarry",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 15,
+  "name": "Lighthouse Stack Keeper",
+  "android_price": 0.99,
+  "ios_price": 1.49
+ },
+ {
+  "n": 16,
+  "name": "Seashell Memory Shore",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 17,
+  "name": "Harbour Slide Puzzle",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 18,
+  "name": "Potion Bubble Cauldron",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ },
+ {
+  "n": 19,
+  "name": "Rainy Rooftop Runner",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 20,
+  "name": "Orchard Pest Defense",
+  "android_price": 2.99,
+  "ios_price": 4.79
+ },
+ {
+  "n": 21,
+  "name": "Forest Canopy Archery",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 22,
+  "name": "Rooftop Putt Tour",
+  "android_price": 1.99,
+  "ios_price": 2.9
+ },
+ {
+  "n": 23,
+  "name": "Stadium Penalty Hero",
+  "android_price": 0.99,
+  "ios_price": 1.49
+ },
+ {
+  "n": 24,
+  "name": "Cosmic Lane Bowling",
+  "android_price": 0.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 25,
+  "name": "Quiet Lake Fishing",
+  "android_price": 0.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 26,
+  "name": "Sizzling Skillet Timing",
+  "android_price": 0.99,
+  "ios_price": 1.95
+ },
+ {
+  "n": 27,
+  "name": "Hedge Maze Escape",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 28,
+  "name": "Traffic Light Reaction",
+  "android_price": 0.99,
+  "ios_price": 1.95
+ },
+ {
+  "n": 29,
+  "name": "Drum Circle Rhythm",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 30,
+  "name": "Orchard Word Harvest",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 31,
+  "name": "Garden Plot Logic",
+  "android_price": 1.99,
+  "ios_price": 2.9
+ },
+ {
+  "n": 32,
+  "name": "Lemonade Stand Idle",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 33,
+  "name": "Mushroom Cap Hopper",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 34,
+  "name": "Canal Boat Racing",
+  "android_price": 1.99,
+  "ios_price": 2.99
+ },
+ {
+  "n": 35,
+  "name": "Fruit Market Sorting",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 36,
+  "name": "River Path Drawing",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 37,
+  "name": "Lantern Festival Match",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 38,
+  "name": "Coral Colony Merge",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 39,
+  "name": "Orchard Worm Trail",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 40,
+  "name": "Iceberg Brick Breaker",
+  "android_price": 0.99,
+  "ios_price": 1.95
+ },
+ {
+  "n": 41,
+  "name": "Pancake Stack Panic",
+  "android_price": 0.99,
+  "ios_price": 1.49
+ },
+ {
+  "n": 42,
+  "name": "Constellation Memory Pairs",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 43,
+  "name": "Stained Glass Slider",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 44,
+  "name": "Firefly Bubble Night",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 45,
+  "name": "Canyon Glider Dodge",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 46,
+  "name": "Lighthouse Keeper Defense",
+  "android_price": 2.99,
+  "ios_price": 3.95
+ },
+ {
+  "n": 47,
+  "name": "Balloon Archery Fair",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 48,
+  "name": "Desert Dune Putt",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 49,
+  "name": "Beach Penalty Shootout",
+  "android_price": 0.99,
+  "ios_price": 1.95
+ },
+ {
+  "n": 50,
+  "name": "Beach Bowling Pins",
+  "android_price": 0.99,
+  "ios_price": 1.59
+ },
+ {
+  "n": 51,
+  "name": "Ice Hole Fishing",
+  "android_price": 0.99,
+  "ios_price": 1.9
+ },
+ {
+  "n": 52,
+  "name": "Sushi Counter Timing",
+  "android_price": 1.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 53,
+  "name": "Cave Crystal Maze",
+  "android_price": 1.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 54,
+  "name": "Colour Word Reaction",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 55,
+  "name": "Rainfall Rhythm Tap",
+  "android_price": 0.99,
+  "ios_price": 1.49
+ },
+ {
+  "n": 56,
+  "name": "Crossword Cove Quiz",
+  "android_price": 2.99,
+  "ios_price": 20.99
+ },
+ {
+  "n": 57,
+  "name": "Harbour Mine Logic",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 58,
+  "name": "Beehive Honey Idle",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 59,
+  "name": "Rooftop Cat Platformer",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ },
+ {
+  "n": 60,
+  "name": "Scooter City Racing",
+  "android_price": 0.99,
+  "ios_price": 1.9
+ },
+ {
+  "n": 61,
+  "name": "Mail Room Sorting",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 62,
+  "name": "Train Track Drawing",
+  "android_price": 2.99,
+  "ios_price": 22.0
+ },
+ {
+  "n": 63,
+  "name": "Frostberry Pantry",
+  "android_price": 1.99,
+  "ios_price": 2.9
+ },
+ {
+  "n": 64,
+  "name": "Bakery Merge Counter",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 65,
+  "name": "Metro Tube Snake",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 66,
+  "name": "Honeycomb Brick Hive",
+  "android_price": 1.99,
+  "ios_price": 2.95
+ },
+ {
+  "n": 67,
+  "name": "Cargo Crane Stack",
+  "android_price": 1.99,
+  "ios_price": 2.99
+ },
+ {
+  "n": 68,
+  "name": "Spice Market Memory",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 69,
+  "name": "Mountain Trail Slider",
+  "android_price": 2.99,
+  "ios_price": 13.95
+ },
+ {
+  "n": 70,
+  "name": "Soda Bubble Factory",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 71,
+  "name": "Market Cart Dodger",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 72,
+  "name": "Village Bakery Defense",
+  "android_price": 1.99,
+  "ios_price": 2.95
+ },
+ {
+  "n": 73,
+  "name": "Cliffside Archery Trial",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 74,
+  "name": "Ice Lake Putt",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 75,
+  "name": "Rainy Night Penalties",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 76,
+  "name": "Castle Bowling Hall",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 77,
+  "name": "River Rapids Fishing",
+  "android_price": 1.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 78,
+  "name": "Bakery Oven Timing",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 79,
+  "name": "Market Alley Maze",
+  "android_price": 1.99,
+  "ios_price": 2.95
+ },
+ {
+  "n": 80,
+  "name": "Whack Garden Moles",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 81,
+  "name": "Train Track Rhythm",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 82,
+  "name": "Anagram Bakery Quiz",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 83,
+  "name": "Treasure Grid Logic",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 84,
+  "name": "Bakery Empire Idle",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 85,
+  "name": "Cave Lantern Platformer",
+  "android_price": 2.99,
+  "ios_price": 11.49
+ },
+ {
+  "n": 86,
+  "name": "Sled Slope Racing",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 87,
+  "name": "Recycling Yard Sorting",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 88,
+  "name": "Garden Hose Path",
+  "android_price": 0.99,
+  "ios_price": 1.9
+ },
+ {
+  "n": 89,
+  "name": "Ember Tile Forge",
+  "android_price": 2.99,
+  "ios_price": 10.99
+ },
+ {
+  "n": 90,
+  "name": "Starforge Merge Yard",
+  "android_price": 2.99,
+  "ios_price": 21.95
+ },
+ {
+  "n": 91,
+  "name": "Desert Viper Dunes",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 92,
+  "name": "Castle Wall Breaker",
+  "android_price": 2.99,
+  "ios_price": 4.69
+ },
+ {
+  "n": 93,
+  "name": "Ice Tower Stack",
+  "android_price": 0.99,
+  "ios_price": 1.89
+ },
+ {
+  "n": 94,
+  "name": "Fossil Memory Dig",
+  "android_price": 1.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 95,
+  "name": "Clock Tower Slider",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 96,
+  "name": "Snowglobe Bubble Pop",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 97,
+  "name": "Avalanche Slope Dodge",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 98,
+  "name": "Glacier Outpost Defense",
+  "android_price": 2.99,
+  "ios_price": 3.79
+ },
+ {
+  "n": 99,
+  "name": "Lantern Archery Night",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 100,
+  "name": "Garden Gnome Putt",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 101,
+  "name": "Schoolyard Penalty Cup",
+  "android_price": 1.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 102,
+  "name": "Ice Lane Bowling",
+  "android_price": 0.99,
+  "ios_price": 1.89
+ },
+ {
+  "n": 103,
+  "name": "Harbour Night Fishing",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 104,
+  "name": "Campfire Cooking Timing",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 105,
+  "name": "Ice Maze Skater",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 106,
+  "name": "Lightning Reflex Storm",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 107,
+  "name": "Kitchen Rhythm Band",
+  "android_price": 0.99,
+  "ios_price": 1.59
+ },
+ {
+  "n": 108,
+  "name": "Synonym Safari Quiz",
+  "android_price": 1.99,
+  "ios_price": 13.95
+ },
+ {
+  "n": 109,
+  "name": "Star Chart Logic",
+  "android_price": 2.99,
+  "ios_price": 20.95
+ },
+ {
+  "n": 110,
+  "name": "Lighthouse Lamp Idle",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 111,
+  "name": "River Stone Hopper",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 112,
+  "name": "River Raft Racing",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 113,
+  "name": "Bakery Shelf Sorting",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 114,
+  "name": "Star Constellation Path",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 115,
+  "name": "Rainforest Canopy Tiles",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 116,
+  "name": "Mushroom Hollow Merge",
+  "android_price": 0.99,
+  "ios_price": 1.49
+ },
+ {
+  "n": 117,
+  "name": "Library Bookworm Maze",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 118,
+  "name": "Rainbow Brick Studio",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 119,
+  "name": "Bookshelf Stack Story",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 120,
+  "name": "Train Window Memory",
+  "android_price": 0.99,
+  "ios_price": 1.59
+ },
+ {
+  "n": 121,
+  "name": "Garden Path Slider",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 122,
+  "name": "Beehive Bubble Honey",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 123,
+  "name": "Firefly Forest Dodge",
+  "android_price": 0.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 124,
+  "name": "Coral Reef Defense",
+  "android_price": 2.99,
+  "ios_price": 4.29
+ },
+ {
+  "n": 125,
+  "name": "Orchard Archery Harvest",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 126,
+  "name": "Harbour Pier Putt",
+  "android_price": 1.99,
+  "ios_price": 2.99
+ },
+ {
+  "n": 127,
+  "name": "Desert Oasis Penalties",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 128,
+  "name": "Farmyard Bowling League",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 129,
+  "name": "Mangrove Fishing Trip",
+  "android_price": 1.99,
+  "ios_price": 2.95
+ },
+ {
+  "n": 130,
+  "name": "Noodle Stall Timing",
+  "android_price": 1.99,
+  "ios_price": 2.95
+ },
+ {
+  "n": 131,
+  "name": "Library Stacks Maze",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 132,
+  "name": "Fruit Slice Reaction",
+  "android_price": 0.99,
+  "ios_price": 2.39
+ },
+ {
+  "n": 133,
+  "name": "Harbour Bell Rhythm",
+  "android_price": 1.99,
+  "ios_price": 2.59
+ },
+ {
+  "n": 134,
+  "name": "Rhyme Time Quiz",
+  "android_price": 0.99,
+  "ios_price": 1.95
+ },
+ {
+  "n": 135,
+  "name": "Bakery Tray Logic",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 136,
+  "name": "Orchard Harvest Idle",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 137,
+  "name": "Clock Tower Platformer",
+  "android_price": 2.99,
+  "ios_price": 10.95
+ },
+ {
+  "n": 138,
+  "name": "Desert Buggy Racing",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 139,
+  "name": "Harbour Catch Sorting",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 140,
+  "name": "Canal Lock Path",
+  "android_price": 2.99,
+  "ios_price": 10.99
+ },
+ {
+  "n": 141,
+  "name": "Clockwork Gear Match",
+  "android_price": 2.99,
+  "ios_price": 12.0
+ },
+ {
+  "n": 142,
+  "name": "Tea House Merge",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 143,
+  "name": "Aurora Serpent Sky",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 144,
+  "name": "Subway Brick Tunnel",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 145,
+  "name": "Rocket Stack Assembly",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 146,
+  "name": "Lantern Memory Garden",
+  "android_price": 0.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 147,
+  "name": "Subway Map Slider",
+  "android_price": 2.99,
+  "ios_price": 22.0
+ },
+ {
+  "n": 148,
+  "name": "Planet Bubble Orbit",
+  "android_price": 2.99,
+  "ios_price": 10.95
+ },
+ {
+  "n": 149,
+  "name": "Harbour Ferry Dodge",
+  "android_price": 1.99,
+  "ios_price": 14.49
+ },
+ {
+  "n": 150,
+  "name": "Mountain Pass Defense",
+  "android_price": 2.99,
+  "ios_price": 3.9
+ },
+ {
+  "n": 151,
+  "name": "Castle Archery Tournament",
+  "android_price": 2.99,
+  "ios_price": 14.95
+ },
+ {
+  "n": 152,
+  "name": "Volcano Rim Putt",
+  "android_price": 2.99,
+  "ios_price": 23.9
+ },
+ {
+  "n": 153,
+  "name": "Winter Penalty Final",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 154,
+  "name": "Rooftop Bowling Club",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ },
+ {
+  "n": 155,
+  "name": "Mountain Stream Fishing",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 156,
+  "name": "Barbecue Grill Timing",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 157,
+  "name": "Coral Maze Diver",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 158,
+  "name": "Signal Flag Reaction",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 159,
+  "name": "Stargazing Rhythm Tap",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 160,
+  "name": "Spelling Bee Garden",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 161,
+  "name": "Ice Field Logic",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 162,
+  "name": "Pottery Kiln Idle",
+  "android_price": 1.99,
+  "ios_price": 2.99
+ },
+ {
+  "n": 163,
+  "name": "Snowball Slope Platformer",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 164,
+  "name": "Market Rickshaw Racing",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 165,
+  "name": "Library Cart Sorting",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ },
+ {
+  "n": 166,
+  "name": "Bee Flight Path",
+  "android_price": 0.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 167,
+  "name": "Desert Oasis Gems",
+  "android_price": 1.99,
+  "ios_price": 2.99
+ },
+ {
+  "n": 168,
+  "name": "Glacier Merge Camp",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 169,
+  "name": "Garden Hose Havoc",
+  "android_price": 0.99,
+  "ios_price": 1.95
+ },
+ {
+  "n": 170,
+  "name": "Pumpkin Patch Bounce",
+  "android_price": 0.99,
+  "ios_price": 1.49
+ },
+ {
+  "n": 171,
+  "name": "Bakery Memory Tray",
+  "android_price": 1.99,
+  "ios_price": 10.95
+ },
+ {
+  "n": 172,
+  "name": "Ice Rink Slider",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 173,
+  "name": "Bath Bubble Ducklings",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 174,
+  "name": "Desert Mirage Runner",
+  "android_price": 0.99,
+  "ios_price": 1.89
+ },
+ {
+  "n": 175,
+  "name": "Library Archive Defense",
+  "android_price": 1.99,
+  "ios_price": 2.49
+ },
+ {
+  "n": 176,
+  "name": "Pond Duckling Fishing",
+  "android_price": 0.99,
+  "ios_price": 1.9
+ },
+ {
+  "n": 177,
+  "name": "Tea Ceremony Timing",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 178,
+  "name": "Clockwork Maze Gears",
+  "android_price": 2.99,
+  "ios_price": 11.99
+ },
+ {
+  "n": 179,
+  "name": "Firefly Catch Reaction",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 180,
+  "name": "Market Drum Rhythm",
+  "android_price": 0.99,
+  "ios_price": 1.79
+ },
+ {
+  "n": 181,
+  "name": "Word Ladder Climb",
+  "android_price": 2.99,
+  "ios_price": 14.99
+ },
+ {
+  "n": 182,
+  "name": "Mushroom Ring Logic",
+  "android_price": 1.99,
+  "ios_price": 3.49
+ },
+ {
+  "n": 183,
+  "name": "Vine Canopy Platformer",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ },
+ {
+  "n": 184,
+  "name": "Ice Road Racing",
+  "android_price": 1.99,
+  "ios_price": 3.29
+ },
+ {
+  "n": 185,
+  "name": "Toy Box Sorting",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 186,
+  "name": "Lantern Trail Path",
+  "android_price": 1.99,
+  "ios_price": 2.79
+ },
+ {
+  "n": 187,
+  "name": "Mooncake Bakery Match",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 188,
+  "name": "Toy Workshop Merge",
+  "android_price": 1.99,
+  "ios_price": 2.9
+ },
+ {
+  "n": 189,
+  "name": "Farmstead Fence Defense",
+  "android_price": 1.99,
+  "ios_price": 2.69
+ },
+ {
+  "n": 190,
+  "name": "Autumn Forest Maze",
+  "android_price": 0.99,
+  "ios_price": 1.69
+ },
+ {
+  "n": 191,
+  "name": "Hidden Word Hunt",
+  "android_price": 1.99,
+  "ios_price": 3.59
+ },
+ {
+  "n": 192,
+  "name": "Harbour Crane Platformer",
+  "android_price": 1.99,
+  "ios_price": 2.95
+ },
+ {
+  "n": 193,
+  "name": "Harbour Jetski Racing",
+  "android_price": 0.99,
+  "ios_price": 2.29
+ },
+ {
+  "n": 194,
+  "name": "Aurora Crystal Match",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 195,
+  "name": "Dragon Hoard Merge",
+  "android_price": 2.99,
+  "ios_price": 12.99
+ },
+ {
+  "n": 196,
+  "name": "Harbour Buoy Defense",
+  "android_price": 2.99,
+  "ios_price": 14.49
+ },
+ {
+  "n": 197,
+  "name": "Desert Ruins Maze",
+  "android_price": 1.99,
+  "ios_price": 3.39
+ },
+ {
+  "n": 198,
+  "name": "Category Word Rush",
+  "android_price": 0.99,
+  "ios_price": 1.99
+ },
+ {
+  "n": 199,
+  "name": "Desert Ruin Platformer",
+  "android_price": 2.99,
+  "ios_price": 23.0
+ },
+ {
+  "n": 200,
+  "name": "Firefly Hollow Platformer",
+  "android_price": 1.99,
+  "ios_price": 2.89
+ }
+]

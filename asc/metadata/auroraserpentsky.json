@@ -1,0 +1,38 @@
+{
+ "n": 143,
+ "name": "Aurora Serpent Sky",
+ "xyz": "auroraserpentsky",
+ "bundle_id": "com.msp.auroraserpentsky",
+ "sku": "msp-auroraserpentsky-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Arctic sky Snake Arcade",
+ "keywords": "snake,aurora,colour matching,arcade,offline,arctic sky,no ads",
+ "description": "Aurora Serpent Sky is a landscape snake game under the northern lights. Three aurora bands \u2014 emerald, violet and rose \u2014 cross the Arctic sky, and flying through a band changes the serpent to that colour.\n\nOnly stars of your current colour can be eaten; they glow with a white ring, while other stars stay dim. Fly through a wrong-colour star and it burns two tail segments, so change colour first. There are always three stars of every colour in the sky, and each star also carries a shape mark so colour is never the only clue. Eat the goal number of stars before dawn breaks \u2014 walls and your own tail end the flight. Swipe or tap to steer. Higher levels bring a faster serpent, a shorter night and more stars to gather.\n\n\u2022 Aurora bands recolour the serpent\n\u2022 Only matching-colour stars can be eaten\n\u2022 Wrong stars burn your tail\n\u2022 Beat the dawn across rising levels\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Cross aurora bands. Eat only matching stars.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 1.79,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/auroraserpentsky.md"
+}

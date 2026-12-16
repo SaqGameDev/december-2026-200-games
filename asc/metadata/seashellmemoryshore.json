@@ -1,0 +1,38 @@
+{
+ "n": 16,
+ "name": "Seashell Memory Shore",
+ "xyz": "seashellmemoryshore",
+ "bundle_id": "com.msp.seashellmemoryshore",
+ "sku": "msp-seashellmemoryshore-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Seashore Memory Pairs",
+ "keywords": "memory,matching pairs,seashells,brain,offline,memorypairs,seashore,no ads",
+ "description": "Seashell Memory Shore is a flip-and-match pairs game on a sunny beach. You get a short preview peek when each level starts \u2014 memorise the shells, then clear the whole shore before time runs out.\n\nThe tide fights back. Every so often a wave sweeps the board and flips one revealed-but-unmatched shell back over, breaking your streak; if nothing is revealed, foam covers the whole board instead. Watch the wave meter and finish your pair before it lands.\n\nConsecutive matches build a streak multiplier, and the golden shell pair pays a big bonus. Boards grow and waves come faster as levels rise.\n\n\u2022 Wave mechanic that decays your memory\n\u2022 Streak multipliers and a golden pair\n\u2022 Preview peek that rewards sharp memory\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Match the shells before the tide flips one back over.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 1.99,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/seashellmemoryshore.md"
+}

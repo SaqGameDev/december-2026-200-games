@@ -1,0 +1,38 @@
+{
+ "n": 192,
+ "name": "Harbour Crane Platformer",
+ "xyz": "harbourcraneplatformer",
+ "bundle_id": "com.msp.harbourcraneplatformer",
+ "sku": "msp-harbourcraneplatformer-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Platform Adventure",
+ "keywords": "platformer,harbour,crane,containers,offline,harbour cranes,no ads",
+ "description": "Harbour Crane Platformer crosses a working harbour at dawn, and the only way over the water is to ride the machinery. Stand on a hook platform and its trolley carries you along the crane jib. Stand on a shipping container and the crane hoists or lowers it on its cables, or ferries it sideways across the bay.\n\nEvery ride runs on the harbour schedule, not yours: board as the load swings in, ride it across, and time your jump to the next dock or container stack before it swings back. Golden cargo tags reward the brave line, flagged lamps are checkpoints, the water costs one of three hearts, and the ship sails when the shift timer runs out. Later shifts run faster cranes over longer crossings.\n\n\u2022 Ride hook trolleys along the crane jibs\n\u2022 Containers hoisted, lowered and ferried as platforms\n\u2022 Cargo tags, checkpoint lamps and a ship to catch\n\u2022 Dawn harbour art with gulls, ships and glittering water\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Ride the crane hooks. Cross the harbour at dawn.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 2.95,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/harbourcraneplatformer.md"
+}

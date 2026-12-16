@@ -1,0 +1,38 @@
+{
+ "n": 65,
+ "name": "Metro Tube Snake",
+ "xyz": "metrotubesnake",
+ "bundle_id": "com.msp.metrotubesnake",
+ "sku": "msp-metrotubesnake-ios",
+ "primary_locale": "en-US",
+ "subtitle": "City metro Snake Arcade",
+ "keywords": "snake,train,metro,arcade,offline,city metro,no ads",
+ "description": "Metro Tube Snake turns the classic snake into a city metro train. Steer around the map and drive through waiting passenger groups to pick them up \u2014 every group adds carriages and fills seats.\n\nThe station sign shows how many cars the platform needs. Arrive shorter than that and the doors stay shut: loop away, collect more passengers and come back longer. Deliver everyone at an open station to score, but two carriages uncouple after every stop, so the next platform needs fresh growth. Beat the timetable on each level while dodging tunnel blocks, the edge of the map and your own carriages. Higher levels ask for longer trains, add tunnel blocks and tighten the timetable.\n\n\u2022 Passenger pickups that grow your train car by car\n\u2022 Length-gated station doors with a clear cars-needed badge\n\u2022 Timetable pressure on a wide metro map\n\u2022 Swipe or tap steering, readable on small phones\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Grow your metro train with passengers to open the station doors.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/metrotubesnake.md"
+}

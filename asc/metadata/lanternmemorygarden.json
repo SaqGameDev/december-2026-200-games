@@ -1,0 +1,38 @@
+{
+ "n": 146,
+ "name": "Lantern Memory Garden",
+ "xyz": "lanternmemorygarden",
+ "bundle_id": "com.msp.lanternmemorygarden",
+ "sku": "msp-lanternmemorygarden-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Lantern garden Memory Pairs",
+ "keywords": "memory,pairs,lanterns,garden,offline,memorypairs,lantern garden,no ads",
+ "description": "Lantern Memory Garden is a memory pairs game in a night garden. Tap two garden tiles to flip them over: if the lanterns match, the pair stays lit for the rest of the round; if they do not, they flip back and you remember where they were.\n\nLit lanterns spill light onto the tiles beside them. A face-down tile next to a lit lantern shows the dark silhouette of the lantern hidden there \u2014 the shape only, not its colour or name. Every match lights more of the garden, so the board gets easier to read as you go, and matching a pair you read by silhouette earns a lantern-light bonus. Light every pair before your moves run out; higher levels grow the garden, with lantern shapes from round and star to crescent, fish and butterfly.\n\n\u2022 Matched lantern pairs stay lit\n\u2022 Lit neighbours show their silhouettes\n\u2022 Shape only \u2014 colour and name stay hidden\n\u2022 Move limit across growing garden boards\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Match lantern pairs. Lit pairs reveal silhouettes.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/lanternmemorygarden.md"
+}

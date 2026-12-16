@@ -1,0 +1,38 @@
+{
+ "n": 36,
+ "name": "River Path Drawing",
+ "xyz": "riverpathdrawing",
+ "bundle_id": "com.msp.riverpathdrawing",
+ "sku": "msp-riverpathdrawing-ios",
+ "primary_locale": "en-US",
+ "subtitle": "River channel Path Drawing",
+ "keywords": "path drawing,river,puzzle,strategy,offline,pathdrawing,river channel,no ads",
+ "description": "River Path Drawing is a calm, clever drawing puzzle. Drag from the spring to carve a river channel across the dry valley, cell by cell, all the way to the lake \u2014 then press FLOW and watch the water run.\n\nEvery flow spends water from your reservoir: one unit per channel cell, and cracked earth in your channel drains four extra. Rocks cannot be crossed. Your river must pass through every star flower gate to win, and flowing past gems collects them for bonus points.\n\nUndo, clear and redraw as much as you like before flowing \u2014 but waste too many flows and the reservoir runs dry. Boards grow, cracks multiply and the water budget tightens as levels rise, and every valley is guaranteed solvable.\n\n\u2022 Draw-your-own-river gameplay with animated flow\n\u2022 Flower gates, collectable gems and draining cracks\n\u2022 Water budgeting rewards short, clean channels\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Draw a river from spring to lake and wake the dry valley.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.79,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/riverpathdrawing.md"
+}

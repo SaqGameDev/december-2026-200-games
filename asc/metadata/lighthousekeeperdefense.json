@@ -1,0 +1,38 @@
+{
+ "n": 46,
+ "name": "Lighthouse Keeper Defense",
+ "xyz": "lighthousekeeperdefense",
+ "bundle_id": "com.msp.lighthousekeeperdefense",
+ "sku": "msp-lighthousekeeperdefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Lighthouse coast Tower Defense",
+ "keywords": "tower defense,lighthouse,strategy,waves,offline,towerdefense,lighthouse coast,no ads",
+ "description": "Lighthouse Keeper Defense is an active tower defense game on a foggy coast, and the main tower is in your hands. Drag to sweep the great beam across the sea lanes: fog wraiths, storm gulls and shadow boats caught in it burn and slow. But the lamp heats up while it scorches \u2014 park the beam on one lane and it overheats and goes dark, so keep sweeping, because moving through empty sea cools it fastest.\n\nSpend salvage from every kill on side lamps that fight on their own: the steady lamp auto-fires bolts, the flare mortar lobs splashing flares, and the bell buoy pulses to slow everything near it. Every lamp upgrades twice and sells back. Shadow boats shrug off most lamp fire, so your beam hurts them most, and every fifth wave brings a fog leviathan. Survive all the waves of each level before the lamp oil runs dry.\n\n\u2022 A player-aimed beam with heat management\n\u2022 Three placeable, upgradeable side lamps\n\u2022 Fog wraiths, storm gulls, shadow boats, a leviathan\n\u2022 Waves, salvage economy and lamp-oil lives\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Aim the great beam, place side lamps, hold back the fog.",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 3.95,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/lighthousekeeperdefense.md"
+}

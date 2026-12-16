@@ -1,0 +1,38 @@
+# Harbour Jetski Racing — Google Play listing draft
+
+- Package: `com.msp.harbourjetskiracing`
+- Price: **$0.99** (paid, one-time; tier by content depth — Short endless sessions, simple scope.)
+- Category: Games > Racing
+- Tags: jetski, harbour, racing, slalom, offline
+- Orientation: landscape
+- Ads: **No** · In-app purchases: **No** · Contains ads declaration: No
+
+## Short description (<=80 chars)
+Slalom the buoy gates. Launch wakes over breakwaters.
+
+## Full description
+Harbour Jetski Racing slaloms you down a working harbour channel, threading buoy gates that alternate high and low so you keep swinging across the water. Drag to steer, hold BOOST for speed, and build a gate combo on the way to the finish buoy.
+
+Harbour boats leave rolling wake ramps behind them. Hit a wake crest while boosting and the ski launches clean over the rock breakwaters blocking the racing line — a shortcut bonus that keeps your line to the next gate. Miss the wake and you must detour through the narrow gap in each breakwater. Clipping a buoy or hitting the rocks costs one of three hull hearts.
+
+• Alternating buoy-gate slalom with combos
+• Boost boat wakes to launch over breakwaters
+• Yachts, fishing boats and tugs in the channel
+• Cranes, containers and harbour lights
+• No ads, no in-app purchases, no tracking — fully offline
+
+Pay once, play forever. Your progress saves on your device.
+
+## Store assets
+- Icon: `icon_512.png` (512x512)
+- Feature graphic: `feature_1024x500.png` (1024x500)
+- Screenshots: `screenshot_*.png` (captured from the actual game)
+
+## Play Console declarations (draft answers)
+- Data safety: **No data collected, no data shared.** No analytics, no ads SDKs, no network use.
+- Privacy policy URL: **TODO (user)** — required by Play even with no data collection; do not invent.
+- Target audience: 13+ (avoid Families policy obligations).
+- Content rating (IARC questionnaire inputs): no violence beyond cartoon game action, no sexual content, no gambling, no user-generated content, no location sharing, no digital purchases.
+- Permissions in build: `android.permission.VIBRATE` only (haptics). No INTERNET permission.
+- App access: all functionality available without login.
+- Government/financial/health declarations: not applicable.

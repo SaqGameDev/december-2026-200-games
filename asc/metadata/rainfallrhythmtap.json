@@ -1,0 +1,38 @@
+{
+ "n": 55,
+ "name": "Rainfall Rhythm Tap",
+ "xyz": "rainfallrhythmtap",
+ "bundle_id": "com.msp.rainfallrhythmtap",
+ "sku": "msp-rainfallrhythmtap-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Rainy rooftops Rhythm Tap",
+ "keywords": "rhythm,rain,music,timing,offline,rhythmtap,rainy rooftops,no ads",
+ "description": "Rainfall Rhythm Tap turns a night shower into a song. Raindrops fall as notes toward four glowing splash pads on the rooftops below \u2014 tap each lane at the moment its drop lands in the ring, and the pad answers with its own melody note.\n\nLandings are judged Perfect or Good, and chained hits build a combo multiplier worth up to x4. A drop that splashes past untapped breaks your combo and drains the calm meter, and tapping an empty lane costs a little calm too. Survive to the end of the shower-song to clear the level.\n\n\u2022 Four rooftop lanes, each with its own melody pitch\n\u2022 Perfect/Good/Miss judgement with combo multipliers\n\u2022 A calm meter that misses drain and clean hits refill\n\u2022 Faster, denser rain at higher levels, with half-beat drops and two-drop chords\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Tap falling raindrop notes on four rooftop splash pads, on the beat.",
+ "primary_category": "GAMES",
+ "secondary_category": "MUSIC",
+ "orientation": "portrait",
+ "price_usd": 1.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/rainfallrhythmtap.md"
+}

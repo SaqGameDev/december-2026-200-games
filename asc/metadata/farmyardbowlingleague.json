@@ -1,0 +1,38 @@
+{
+ "n": 128,
+ "name": "Farmyard Bowling League",
+ "xyz": "farmyardbowlingleague",
+ "bundle_id": "com.msp.farmyardbowlingleague",
+ "sku": "msp-farmyardbowlingleague-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Farmyard Bowling Arcade",
+ "keywords": "bowling,farm,chicken,hay,offline,farmyard,no ads",
+ "description": "Farmyard Bowling League is league bowling down a packed-earth farm lane. There are no gutters \u2014 hay bales line the lane, so a stray ball bounces back into play, slower and off line. The pins are heavy milk churns: hit the pocket with pace and they clank over onto each other, while a gentle ball leaves the corners standing.\n\nA chicken wanders the lane on many throws. She crosses, pauses to peck, and turns back. Clip her and your pumpkin ball deflects while she flutters off squawking; slip past close for a dodge bonus. The dotted preview shows where she will be when your ball reaches her, so time the throw or bend it around her with hook. Six league frames, two balls each: strike +40, spare +25, and a target score that rises every level as the chicken gets quicker.\n\n\u2022 Hay-bale bumpers instead of gutters\n\u2022 Heavy milk-churn pins that topple in chains\n\u2022 A wandering chicken as a moving obstacle\n\u2022 Pumpkin ball, red barn and six league frames\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Bowl past the chicken. Mind the milk churns!",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "portrait",
+ "price_usd": 2.79,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/farmyardbowlingleague.md"
+}

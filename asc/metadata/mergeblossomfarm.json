@@ -1,0 +1,38 @@
+{
+ "n": 10,
+ "name": "Merge Blossom Farm",
+ "xyz": "mergeblossomfarm",
+ "bundle_id": "com.msp.mergeblossomfarm",
+ "sku": "msp-mergeblossomfarm-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Blossom farm Merge Puzzle",
+ "keywords": "merge,puzzle,garden,2048 style,offline,blossom farm,no ads",
+ "description": "Merge Blossom Farm is a slide-and-merge garden puzzle. Swipe in any direction to slide every tile; two matching plants merge into the next growth stage \u2014 Seed, Sprout, Bud, Bloom, Blossom and beyond.\n\nReach the goal plant to complete each level. Rain showers double merge points, the watering can removes one tile, and undo rewinds a move. If the farm fills up with no merges left, the season ends.\n\n\u2022 Nine growth stages up to the Ancient Tree\n\u2022 Rain bonuses, watering can and undo tools\n\u2022 Level goals that keep rising\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Slide and merge plants from seed to ancient tree.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 3.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/mergeblossomfarm.md"
+}

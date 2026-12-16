@@ -1,0 +1,38 @@
+{
+ "n": 33,
+ "name": "Mushroom Cap Hopper",
+ "xyz": "mushroomcaphopper",
+ "bundle_id": "com.msp.mushroomcaphopper",
+ "sku": "msp-mushroomcaphopper-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Platform Adventure",
+ "keywords": "platformer,frog,mushrooms,spring,offline,mushroom forest,no ads",
+ "description": "Mushroom Cap Hopper is a springy forest platformer. You are a little frog crossing the woods on giant mushroom caps \u2014 and every cap is a trampoline that charges while you stand on it.\n\nThe longer you stand, the more the cap compresses and the higher it launches you. Hold the left or right half of the screen to shuffle that way, release to spring off, and steer in the air to stick the landing. But hold a full spring too long and the cap puffs its spores and loses charge, so every launch is a timing decision.\n\nCollect glowing spores to meet each level's target, then land on the golden mushroom. Falling costs one of your three hearts. Later levels stretch the cap chains, set caps bobbing and sliding, and raise the spore target.\n\n\u2022 Charge-by-standing spring launches with an aim arc\n\u2022 Glowing spores, golden-mushroom goals, three hearts\n\u2022 Moving caps and longer chains as levels rise\n\u2022 Firefly forest art with a very determined frog\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Stand on a cap to charge its spring, then launch to the next.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "landscape",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/mushroomcaphopper.md"
+}

@@ -1,0 +1,38 @@
+{
+ "n": 127,
+ "name": "Desert Oasis Penalties",
+ "xyz": "desertoasispenalties",
+ "bundle_id": "com.msp.desertoasispenalties",
+ "sku": "msp-desertoasispenalties-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Desert oasis Penalty Kicks",
+ "keywords": "penalty,desert,oasis,soccer,offline,penaltykick,desert oasis,no ads",
+ "description": "Desert Oasis Penalties is a penalty-kick game at a desert oasis under a brutal midday sun. Heat shimmer bends the whole goal view: the frame, net and keeper wobble, and your aim ring shows the real scatter on your shot. The keeper leans honestly toward his dive side, but the shimmer hides it.\n\nWait and the shimmer settles \u2014 scatter shrinks and his lean reads clearly. But the crowd timer runs while you wait: goals pay a time bonus plus a clear-view cool-head bonus, and if the timer empties your kick is forfeited. Drag on the goal to place your shot and release to strike. Score 4 goals from 6 kicks; corners pay most, and higher levels shimmer harder with a shorter crowd timer.\n\n\u2022 Heat shimmer that distorts the goal and your aim\n\u2022 Wait for a clear view, race the crowd timer\n\u2022 Read the keeper lean once the air settles\n\u2022 Palms, oasis pools and a bouncing crowd\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Wait for the shimmer to settle. Beat the crowd timer!",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "landscape",
+ "price_usd": 2.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/desertoasispenalties.md"
+}

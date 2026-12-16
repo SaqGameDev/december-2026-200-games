@@ -1,0 +1,38 @@
+{
+ "n": 193,
+ "name": "Harbour Jetski Racing",
+ "xyz": "harbourjetskiracing",
+ "bundle_id": "com.msp.harbourjetskiracing",
+ "sku": "msp-harbourjetskiracing-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Harbour jet ski Lane Racing",
+ "keywords": "jetski,harbour,racing,slalom,offline,racingdodge,harbour jet ski,no ads",
+ "description": "Harbour Jetski Racing slaloms you down a working harbour channel, threading buoy gates that alternate high and low so you keep swinging across the water. Drag to steer, hold BOOST for speed, and build a gate combo on the way to the finish buoy.\n\nHarbour boats leave rolling wake ramps behind them. Hit a wake crest while boosting and the ski launches clean over the rock breakwaters blocking the racing line \u2014 a shortcut bonus that keeps your line to the next gate. Miss the wake and you must detour through the narrow gap in each breakwater. Clipping a buoy or hitting the rocks costs one of three hull hearts.\n\n\u2022 Alternating buoy-gate slalom with combos\n\u2022 Boost boat wakes to launch over breakwaters\n\u2022 Yachts, fishing boats and tugs in the channel\n\u2022 Cranes, containers and harbour lights\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Slalom the buoy gates. Launch wakes over breakwaters.",
+ "primary_category": "GAMES",
+ "secondary_category": "RACING",
+ "orientation": "landscape",
+ "price_usd": 2.29,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/harbourjetskiracing.md"
+}

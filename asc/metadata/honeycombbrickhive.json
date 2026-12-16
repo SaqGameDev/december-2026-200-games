@@ -1,0 +1,38 @@
+{
+ "n": 66,
+ "name": "Honeycomb Brick Hive",
+ "xyz": "honeycombbrickhive",
+ "bundle_id": "com.msp.honeycombbrickhive",
+ "sku": "msp-honeycombbrickhive-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Bee hive Brick Breaker",
+ "keywords": "brick breaker,bees,honey,paddle,offline,brickbreaker,bee hive,no ads",
+ "description": "Honeycomb Brick Hive is a brick-breaker inside a bee hive. Drag the paddle to bounce the ball into a wall of hexagonal comb bricks and clear every cell to finish the level.\n\nHoney bricks drip when hit. A falling drip that coats your paddle makes it sticky and slow for a few seconds, and a drip that lands on the ball slows the ball down \u2014 dodge the drips, or use a slow ball to line up a careful shot. The bricks outlined in green form a comb ring: clear every ring brick and bonus bees pour out, chipping away at other bricks for you. Dark sturdy bricks take two hits and crack before they break. Higher levels add rows, speed up the ball and fill the comb with more honey.\n\n\u2022 Hexagonal honey bricks with falling, sticky drips\n\u2022 Comb rings that release brick-chipping bonus bees\n\u2022 Sticky-paddle and slow-ball honey effects\n\u2022 Precise paddle control with angled shots\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Break hex honey bricks, dodge drips, release the bonus bees.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 2.95,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/honeycombbrickhive.md"
+}

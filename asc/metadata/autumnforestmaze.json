@@ -1,0 +1,38 @@
+{
+ "n": 190,
+ "name": "Autumn Forest Maze",
+ "xyz": "autumnforestmaze",
+ "bundle_id": "com.msp.autumnforestmaze",
+ "sku": "msp-autumnforestmaze-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Autumn forest Maze Puzzle",
+ "keywords": "maze,autumn,squirrel,acorns,offline,autumn forest,no ads",
+ "description": "Autumn Forest Maze is a squirrel maze under falling leaves. Guide the squirrel through a generated autumn maze, gather the three acorns that open the burrow, and get home before dusk.\n\nYour path leaves a golden breadcrumb trail, but the leaves never stop falling. Leaf piles build up on the squares you have walked and slowly bury the trail until it is erased completely, so the dead ends you explored stop being marked and the way back becomes a memory test. Re-walking a square freshens its trail, and when the wind rises a telegraphed gust blows the leaves off part of your route and gives some of it back. Later levels are bigger mazes with heavier leaf-fall and a trail-buried meter to watch.\n\n\u2022 Falling leaves erase your breadcrumb trail\n\u2022 Leaf piles visibly bury the squares you walked\n\u2022 Wind gusts clear part of the trail\n\u2022 Three acorns open the burrow each level\n\u2022 Bigger mazes, heavier leaf-fall as you climb\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Leaves erase your trail. Gather acorns, find the burrow.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 1.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/autumnforestmaze.md"
+}

@@ -1,0 +1,38 @@
+{
+ "n": 98,
+ "name": "Glacier Outpost Defense",
+ "xyz": "glacieroutpostdefense",
+ "bundle_id": "com.msp.glacieroutpostdefense",
+ "sku": "msp-glacieroutpostdefense-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Glacier outpost Tower Defense",
+ "keywords": "tower defense,glacier,ice,strategy,offline,towerdefense,glacier outpost,no ads",
+ "description": "Glacier Outpost Defense is a tower defense game on a frozen pass. Raiders cross the glacier path to your ice outpost \u2014 build towers on the stone pads and stop every wave before the outpost falls.\n\nYour towers are carved from ice, and the day timer rules them. Odd waves are sunny: the sun melts your towers, cutting their damage, range and ice integrity while they shrink into puddles. Even waves are night: towers refreeze to full strength, and fully frozen towers hit harder. A long wave flips from sun to night when the timer runs out. Frost Spires shoot fast and slow foes, Glacier Cannons splash whole groups, and Aurora Prisms chain ice-lightning at long range. Sun imps hurry in sunshine, night wolves hurry after dark, and a melt golem closes the final wave. Earn ice shards for every raider stopped and upgrade your towers between waves.\n\n\u2022 Sunny waves melt towers, night waves refreeze them\n\u2022 Three ice towers: spire, cannon and aurora prism\n\u2022 Sun imps, night wolves, golems and a final boss\n\u2022 Upgrades, selling and a 2x speed toggle\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Ice towers melt in sunny waves and refreeze at night. Hold on!",
+ "primary_category": "GAMES",
+ "secondary_category": "STRATEGY",
+ "orientation": "landscape",
+ "price_usd": 3.79,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "9+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "mild",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/glacieroutpostdefense.md"
+}

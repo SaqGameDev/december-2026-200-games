@@ -1,0 +1,38 @@
+{
+ "n": 13,
+ "name": "River Eel Run",
+ "xyz": "rivereelrun",
+ "bundle_id": "com.msp.rivereelrun",
+ "sku": "msp-rivereelrun-ios",
+ "primary_locale": "en-US",
+ "subtitle": "River Snake Arcade",
+ "keywords": "snake,arcade,river,offline,no ads",
+ "description": "River Eel Run is a snake game set in a living river. Bright channels are currents: while your head is inside one, the flow builds up and sweeps you one cell sideways. The arrows flash before every push, and if the push would slam you into a bank, rock or your own body, you brace instead.\n\nSwipe or tap to steer and eat fish to grow. A fish caught head-on, swimming against the current, scores double. Every fifth fish is golden and worth 300 \u2014 grab it before it fades. Rocks, reeds, banks and your own tail end the run.\n\n\u2022 Current channels that push you sideways\n\u2022 Double points for hunting against the flow\n\u2022 Golden fish, rising speed and level goals\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Steer the eel, ride the currents, hunt fish against the flow.",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 2.39,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/rivereelrun.md"
+}

@@ -1,0 +1,38 @@
+{
+ "n": 166,
+ "name": "Bee Flight Path",
+ "xyz": "beeflightpath",
+ "bundle_id": "com.msp.beeflightpath",
+ "sku": "msp-beeflightpath-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Bee flight Path Drawing",
+ "keywords": "bee,path drawing,flowers,puzzle,offline,pathdrawing,bee flight,no ads",
+ "description": "Bee Flight Path asks for one perfect flight. The bee leaves the hive and must visit every flower in the meadow in a single unbroken stroke \u2014 step to a neighbouring flower, never revisit one, never hop over the grass. Every meadow is built around a route that works, so there is always a way through; finding it before dusk is the game.\n\nPainted yourself into a corner? Drag back over your own dotted trail or tap UNDO, but each undone step drinks a drop of nectar, and CLEAR costs three. Run dry while trapped and the flight ends. Flowers wilt as dusk falls \u2014 the ring around each bloom shows its freshness \u2014 and a wilted flower pays almost no pollen, so efficient routes earn the most. The golden flower pays a fat bonus.\n\n\u2022 One-stroke routes through every flower\n\u2022 Guaranteed-solvable meadows, growing with levels\n\u2022 Nectar-priced undo, wilting blooms, dusk timer\n\u2022 A dotted golden trail and a very busy bee\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "One flight, every flower. Never visit a flower twice.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/beeflightpath.md"
+}

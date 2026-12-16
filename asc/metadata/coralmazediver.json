@@ -1,0 +1,38 @@
+{
+ "n": 157,
+ "name": "Coral Maze Diver",
+ "xyz": "coralmazediver",
+ "bundle_id": "com.msp.coralmazediver",
+ "sku": "msp-coralmazediver-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Coral maze Maze Puzzle",
+ "keywords": "maze,diving,coral reef,turtle,offline,coral maze,no ads",
+ "description": "Coral Maze Diver is a maze dive through a coral reef on a limited air tank. Swim the channels, collect enough pearls to open the exit grotto, and reach it before your air runs out \u2014 your tank drains faster while you swim, so every detour counts.\n\nBubble vents refill your air, but only while you stop and rest on one. Every vent you breathe from attracts a curious turtle: it swims across the reef and parks itself on that vent, blocking the corridor until it wanders off. It can block a route, never seal the reef \u2014 swim around it, wait it out, or breathe from another vent. Later dives are bigger, with more pearls and faster air drain.\n\n\u2022 Draining air tank you must plan around\n\u2022 Bubble vents that refill air when you rest\n\u2022 A curious turtle that blocks the vent you used\n\u2022 Pearls to collect and a grotto to escape through\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Mind your air and the turtle. Vents refill air; turtles block them.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "landscape",
+ "price_usd": 3.59,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/coralmazediver.md"
+}

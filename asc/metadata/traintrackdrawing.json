@@ -1,0 +1,38 @@
+{
+ "n": 62,
+ "name": "Train Track Drawing",
+ "xyz": "traintrackdrawing",
+ "bundle_id": "com.msp.traintrackdrawing",
+ "sku": "msp-traintrackdrawing-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Train tracks Path Drawing",
+ "keywords": "path drawing,train,railway,network,offline,pathdrawing,train tracks,no ads",
+ "description": "Train Track Drawing is a railway-building puzzle about networks, not single lines. Drag from the depot \u2014 or from any track or station \u2014 to lay track cell by cell, branching lines until every station is connected to the depot. Track costs budget per cell, so the shape of your network is a real decision: a shared main line with short branches is cheap, while separate lines to every station will blow the budget.\n\nThe landscape fights back. Sections over the river need a bridge and cost extra, hills cannot be built on at all, and any track cell sitting on the road needs a signal \u2014 tap the cell to place one \u2014 or the train will stop dead at the crossing. When the network is ready, press RUN TRAIN and watch the little train run your rails, splashing over bridges and delivering to each station in turn. Connecting stations and first deliveries earn points, and leftover budget plus a fast build earn a bonus. Every layout is generated around a guaranteed solution, so a careful engineer can always finish inside budget; later levels add stations, hills and tighter slack.\n\n\u2022 Branching track networks, not one drawn line\n\u2022 Bridges over the river cost extra budget\n\u2022 Road crossings need signals or the train stops\n\u2022 A train that really runs your network delivering\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Draw a rail network, bridge the river, signal the road, run trains.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "landscape",
+ "price_usd": 22.0,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/traintrackdrawing.md"
+}

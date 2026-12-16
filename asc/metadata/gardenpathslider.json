@@ -1,0 +1,38 @@
+{
+ "n": 121,
+ "name": "Garden Path Slider",
+ "xyz": "gardenpathslider",
+ "bundle_id": "com.msp.gardenpathslider",
+ "sku": "msp-gardenpathslider-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Garden pond Sliding Puzzle",
+ "keywords": "sliding puzzle,pond,frog,lily pad,offline,slidingpuzzle,garden pond,no ads",
+ "description": "Garden Path Slider is a sliding-tile puzzle across a garden pond. Numbered stepping stones and lily pads slide into two empty spaces; put every stone on its matching ghost number to rebuild the path. A gold ring means a stone is home.\n\nEvery few slides a frog hops onto an empty space and blocks it solid \u2014 you cannot slide into it. The frog only leaves when you slide a lily pad tile so it lands right beside the frog; then it hops onto the pad, frees the space and earns a bonus. Plan around the frog, because it never chooses a space with a lily pad already beside it.\n\nPonds grow from 3x4 to 4x5 as levels rise, frogs arrive sooner, and every level is scrambled backwards from the solved path so it is always solvable. Undo is free, Hint lights a stone to slide (or the nearest lily pad when a frog is blocking), and beating par earns a bonus. Finish before your moves run out.\n\n\u2022 Sliding stepping stones and lily pads on a pond\n\u2022 Frogs block empty spaces until a lily lands beside them\n\u2022 Growing ponds, par bonuses, undo and hints\n\u2022 Reeds, ripples and pond flowers\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Slide pond stones. Free the frog.",
+ "primary_category": "GAMES",
+ "secondary_category": "PUZZLE",
+ "orientation": "portrait",
+ "price_usd": 2.69,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/gardenpathslider.md"
+}

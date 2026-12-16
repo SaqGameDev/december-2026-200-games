@@ -1,0 +1,38 @@
+{
+ "n": 50,
+ "name": "Beach Bowling Pins",
+ "xyz": "beachbowlingpins",
+ "bundle_id": "com.msp.beachbowlingpins",
+ "sku": "msp-beachbowlingpins-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Beach Bowling Arcade",
+ "keywords": "bowling,beach,coconut,slope,offline,no ads",
+ "description": "Beach Bowling Pins is bowling on packed sand, and the beach is not flat. The lane SLOPES sideways: tide-line arrows point downhill, your ball curves that way for the whole roll, and the slope flips direction every frame. Start uphill, spin against it, and let the beach bring the ball back.\n\nThe pins are COCONUTS \u2014 round, wobbly, and they roll when knocked, so a rolling coconut can chain-topple its neighbours for a strike you never touched. Dark wet-sand patches grab the ball and slow it down; arrive too slowly and it stops in the sand, stray too wide and you are in the dunes. Ten coconuts, two balls per frame, strikes and spares pay bonuses, and the slope steepens as levels rise.\n\n\u2022 Sloping sand lane that curves every ball downhill\n\u2022 Slope flips each frame \u2014 read the tide-line arrows\n\u2022 Rolling coconut pins that chain-topple neighbours\n\u2022 Wet-sand patches that grab and slow the ball\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Bowl on sloping sand \u2014 coconuts roll and chain-topple.",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "portrait",
+ "price_usd": 1.59,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/beachbowlingpins.md"
+}

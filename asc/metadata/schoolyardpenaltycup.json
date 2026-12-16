@@ -1,0 +1,38 @@
+{
+ "n": 101,
+ "name": "Schoolyard Penalty Cup",
+ "xyz": "schoolyardpenaltycup",
+ "bundle_id": "com.msp.schoolyardpenaltycup",
+ "sku": "msp-schoolyardpenaltycup-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Schoolyard Penalty Kicks",
+ "keywords": "penalty,football,schoolyard,keeper,offline,penaltykick,no ads",
+ "description": "Schoolyard Penalty Cup is a tournament ladder of five keepers, and every one of them has a tell. Stan the Statue never moves, so the corners are free and the centre is his. Early Eddie dives before you kick \u2014 wait for him to sprawl, then put it the other way. Guessing Gus usually glances at the side he will dive to \u2014 at higher levels he sometimes fakes it. Watchful Wanda follows your aim, so fake one side and flick to the other. High Hilda guards the top of the goal from a bench: keep it low.\n\nDrag on the goal to place your shot and release to strike, minding the posts. Score two past each keeper before two misses to climb the ladder, earn bonus points every time you read a tell correctly, and lift the cup in front of the whole yard. Higher levels sharpen the keepers' tells and reactions.\n\n\u2022 Five keepers, each with a readable habit to punish\n\u2022 Drag-to-place shooting with post and corner bonuses\n\u2022 A cup ladder to climb, keeper by keeper\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Read the keeper tell. Beat the ladder.",
+ "primary_category": "GAMES",
+ "secondary_category": "SPORTS",
+ "orientation": "landscape",
+ "price_usd": 2.49,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/schoolyardpenaltycup.md"
+}

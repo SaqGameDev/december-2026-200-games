@@ -1,0 +1,38 @@
+{
+ "n": 93,
+ "name": "Ice Tower Stack",
+ "xyz": "icetowerstack",
+ "bundle_id": "com.msp.icetowerstack",
+ "sku": "msp-icetowerstack-ios",
+ "primary_locale": "en-US",
+ "subtitle": "Winter ice Stacking Arcade",
+ "keywords": "stacker,ice,winter,timing,offline,winter ice,no ads",
+ "description": "Ice Tower Stack is a one-tap stacking game on a frozen lake. Tap to drop each sliding ice block onto the tower and reach the target height with the tower still standing.\n\nThe catch is the melt. Ice blocks melt from the bottom up: the lowest blocks thin fastest, so the whole tower keeps sinking as you build higher, and the sunny side melts unevenly, making every layer creep and tilt until the tower leans. Aim your drops against the lean and watch the gauge \u2014 lean too far and it topples. If a block melts right through, it collapses into slush and the tower drops a storey. Land blocks dead centre to earn chill: three perfect drops trigger a cold snap that firms up every block and slows the melt to a crawl for a few seconds. Higher levels melt faster and ask for taller towers.\n\n\u2022 Bottom-up melting: the tower sinks as you build\n\u2022 Uneven melt makes layers creep, tilt and lean\n\u2022 Melted-through blocks collapse into slush\n\u2022 Perfect drops earn chill toward a melt-slowing cold snap\n\u2022 No ads, no in-app purchases, no tracking \u2014 fully offline\n\nPay once, play forever. Your progress saves on your device.",
+ "promotional_text": "Stack ice blocks fast \u2014 the tower melts and leans from the base!",
+ "primary_category": "GAMES",
+ "secondary_category": "ARCADE",
+ "orientation": "portrait",
+ "price_usd": 1.89,
+ "price_note": "Random good-number price (user decision 16 Dec 2026), Apple-valid price point; exact ASC price point resolved via API at set-price time.",
+ "age_rating_expected": "4+",
+ "age_rating_inputs": {
+  "cartoon_or_fantasy_violence": "none",
+  "realistic_violence": "none",
+  "sexual_content": "none",
+  "profanity": "none",
+  "gambling": "none",
+  "unrestricted_web_access": false,
+  "user_generated_content": false,
+  "note": "Apple computes the final rating from these questionnaire answers in ASC / via API ageRatingDeclaration."
+ },
+ "privacy": {
+  "data_collected": "none",
+  "tracking": false,
+  "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
+ },
+ "support_url": "TODO_USER",
+ "marketing_url": "TODO_USER_OPTIONAL",
+ "privacy_policy_url": "TODO_USER",
+ "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
+ "review_notes_file": "asc/review-notes/icetowerstack.md"
+}
