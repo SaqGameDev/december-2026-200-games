@@ -500,11 +500,11 @@ func draw_game(c: Control) -> void:
 		Vector2(W() / 2 - 40, 222), 29, accent2())
 	dtext(c, "Merges %d" % merges_left, Vector2(W() - 120, 122), 29,
 		Color(1, 0.6, 0.55) if merges_left <= 8 else ink())
-	var snap_col := Color(0.16, 0.55, 0.85) if snaps > 0 \
+	var snap_col := Color(0.10, 0.42, 0.72) if snaps > 0 \
 		else Color(0.30, 0.36, 0.48)
 	rrect(c, snap_rect, 24, snap_col, Color(1, 1, 1, 0.55), 3)
-	dtext(c, "Cold Snap x%d" % snaps, snap_rect.get_center(), 24,
-		Color(1, 1, 1) if snaps > 0 else Color(1, 1, 1, 0.55))
+	dtext(c, "Cold Snap x%d" % snaps, snap_rect.get_center(), 25,
+		Color(1, 1, 1) if snaps > 0 else Color(1, 1, 1, 0.80))
 	# the glacier shelf: icy cells under falling snow
 	rrect(c, Rect2(origin - Vector2(14, 14),
 		Vector2(cell * COLS + 28, cell * ROWS + 28)), 28,
@@ -547,7 +547,7 @@ func draw_game(c: Control) -> void:
 					draw_ctr = drag_pos - Vector2(0, cell * 0.10)
 				_draw_block(c, draw_ctr, kind, cell * 0.34 * scale)
 				dtext(c, tier_short[kind], ctr + Vector2(0, cell * 0.34),
-					18, tier_cols[kind].lightened(0.30))
+					22, tier_cols[kind].lightened(0.65), false)
 				# melt clock bar: blue and long is safe, orange is thawing
 				var mfrac := clampf(float(melt[y][x]) / float(_clock_for(kind)),
 					0.0, 1.0)
@@ -593,13 +593,13 @@ func draw_game(c: Control) -> void:
 	for tier in range(1, TOP_TIER + 1):
 		var lx := W() / 2.0 + (float(tier) - 3.5) * 104.0
 		_draw_block(c, Vector2(lx, ladder_y), tier, 34.0)
-		dtext(c, tier_short[tier], Vector2(lx, ladder_y + 52.0), 20,
-			tier_cols[tier].lightened(0.30))
+		dtext(c, tier_short[tier], Vector2(lx, ladder_y + 52.0), 22,
+			tier_cols[tier].lightened(0.45), false)
 		if tier < TOP_TIER:
 			dtext(c, "›", Vector2(lx + 52.0, ladder_y), 32,
 				Color(1, 1, 1, 0.55))
 	var line := msg if msg_t > 0.0 else "Merge before the thaw ticks"
-	dtext(c, line, Vector2(W() / 2, below + 262.0), 25,
+	dtext(c, line, Vector2(W() / 2, below + 262.0), 27,
 		Color(1, 1, 1, 0.92), false)
 
 func selftest_step(i: int) -> void:

@@ -60,7 +60,7 @@ func game_config() -> Dictionary:
 		"title": "Spice Market Memory",
 		"subtitle": "Every sack looks the same. Sniff closer.",
 		"howto": "Tap two sacks to flip them. All the sacks look alike — only a faint tinted band at the neck hints at the spice family. When a sack flips, its scent glyph flashes big with its name, then shrinks and the name fades. Remember the glyph, not the sack.\n\nBeware twin spices: star anise and fennel, cardamom and bay leaf, coriander and cumin share a band and a silhouette. Sorting a twin pair earns a bonus.\n\nHold a face-down sack to sniff it: you peek at its glyph while you hold, but each sniff costs 25 points and sniffs are limited. Match every pair before the market clock runs out. Boards grow and the clock tightens as levels rise.",
-		"hint": "Hold a sack to sniff its scent",
+		"hint": "Tap pairs — hold to sniff",
 		"motif": "spicemarket",
 		"has_levels": true,
 		"bg_top": Color(0.29, 0.12, 0.08), "bg_bot": Color(0.16, 0.06, 0.04),

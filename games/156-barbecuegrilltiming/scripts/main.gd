@@ -548,16 +548,16 @@ func draw_game(c: Control) -> void:
 		var rect := _supply_rect(kind)
 		var is_sel := selected == kind
 		rrect(c, rect, 26,
-			accent() if is_sel else Color(0, 0, 0, 0.50),
+			accent().darkened(0.32) if is_sel else Color(0, 0, 0, 0.50),
 			Color(1, 1, 1, 0.85) if is_sel else Color(0, 0, 0, 0), 3)
 		var ghost := {"kind": kind, "cook": [5.0, 5.0], "down": 0}
 		_draw_food(c, rect.position + Vector2(58, 32), ghost, 0.42)
 		dtext(c, "BURGER" if kind == KIND_BURGER else "CORN",
 			rect.position + Vector2(158, 32), 27,
-			Color.WHITE if is_sel else Color(1, 1, 1, 0.85))
+			Color.WHITE)
 	# order tickets down the right side
 	rrect(c, Rect2(872, 92, 384, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "TICKETS", Vector2(1064, 116), 26, accent2())
+	dtext(c, "TICKETS", Vector2(1064, 116), 28, accent2())
 	for i in orders.size():
 		var o: Dictionary = orders[i]
 		var rect := _order_rect(i)
@@ -585,20 +585,21 @@ func draw_game(c: Control) -> void:
 	var strike_txt := ""
 	for i in 3:
 		strike_txt += "X " if i < strikes else "- "
-	dtext(c, "Served %d/%d   Strikes %s" % [served, target_served,
-		strike_txt], Vector2(1064, 584), 26, Color.WHITE)
+	dtext(c, "Served %d/%d" % [served, target_served],
+		Vector2(1064, 570), 27, Color.WHITE)
+	dtext(c, "Strikes %s" % strike_txt, Vector2(1064, 600), 25, Color.WHITE)
 	# status pills under the HUD, left of the tickets
 	rrect(c, Rect2(24, 92, 380, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "Combo x%d" % maxi(combo, 1), Vector2(214, 116), 26,
+	dtext(c, "Combo x%d" % maxi(combo, 1), Vector2(214, 116), 28,
 		accent2())
 	rrect(c, Rect2(420, 92, 420, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "Watch for sizzle smoke!", Vector2(630, 116), 25,
+	dtext(c, "Watch for sizzle smoke!", Vector2(630, 116), 27,
 		Color.WHITE)
 	if msg_t > 0.0 and msg != "":
-		var mw := minf(700.0, 80.0 + float(msg.length()) * 14.0)
+		var mw := minf(700.0, 80.0 + float(msg.length()) * 15.0)
 		rrect(c, Rect2(467.0 - mw / 2.0, 144, mw, 42), 20,
 			Color(0, 0, 0, 0.55))
-		dtext(c, msg, Vector2(467, 165), 25, Color.WHITE)
+		dtext(c, msg, Vector2(467, 165), 27, Color.WHITE)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func _draw_slot(c: Control, i: int) -> void:
@@ -608,11 +609,10 @@ func _draw_slot(c: Control, i: int) -> void:
 		c.draw_arc(centre + Vector2(0, -18), 52.0, 0, TAU, 36,
 			Color(1, 1, 1, 0.40), 4.0, true)
 		dtext(c, "+", centre + Vector2(0, -18), 44,
-			Color(1, 1, 1, 0.55))
+			Color(1, 1, 1, 0.75))
 		rrect(c, Rect2(centre.x - 78, centre.y + 48, 156, 40), 18,
-			Color(0, 0, 0, 0.45))
-		dtext(c, "TAP: ADD", centre + Vector2(0, 68), 22,
-			Color(1, 1, 1, 0.85))
+			Color(0, 0, 0, 0.58))
+		dtext(c, "TAP: ADD", centre + Vector2(0, 68), 24, Color.WHITE)
 		return
 	var kind := int(s["kind"])
 	var cook: Array = s["cook"]
@@ -646,7 +646,7 @@ func _draw_slot(c: Control, i: int) -> void:
 			c.draw_circle(Vector2(dx, dy), 5.0, Color(1.0, 0.78, 0.35))
 		rrect(c, Rect2(centre.x - 92, centre.y - 132, 184, 44), 20,
 			Color(0, 0, 0, 0.58))
-		dtext(c, "SIZZLE!", centre + Vector2(0, -110), 26,
+		dtext(c, "SIZZLE!", centre + Vector2(0, -110), 28,
 			Color(1.0, 0.72, 0.35))
 	_draw_food(c, centre + Vector2(0, -18), s, 1.0)
 	# side A / side B cook bars with the wanted window shaded
@@ -677,28 +677,28 @@ func _draw_slot(c: Control, i: int) -> void:
 		rrect(c, Rect2(bar.position.x + 4, bar.position.y + 4,
 			(bar.size.x - 8.0) * frac, 14), 7, fcol)
 		dtext(c, "A" if side == 0 else "B",
-			Vector2(bar.position.x - 16.0, bar.position.y + 11.0), 20,
-			accent2() if side == down else Color(1, 1, 1, 0.7))
+			Vector2(bar.position.x - 18.0, bar.position.y + 11.0), 23,
+			accent2() if side == down else Color(1, 1, 1, 0.92))
 	# action badge
 	var badge := ""
 	var badge_col := Color.WHITE
 	if _is_burnt(s):
 		badge = "BURNT! BIN IT"
-		badge_col = Color(1.0, 0.52, 0.42)
+		badge_col = Color(1.0, 0.64, 0.54)
 	elif flare > 0.0:
 		badge = "FLIP NOW!"
-		badge_col = Color(1.0, 0.60, 0.36)
+		badge_col = Color(1.0, 0.72, 0.46)
 	elif _servable_order(s) >= 0:
 		badge = "SERVE!"
 		badge_col = accent2()
 	elif want_win.x >= 0.0 and float(cook[down]) >= want_win.x \
 			and float(cook[1 - down]) < want_win.x:
 		badge = "FLIP!"
-		badge_col = accent()
+		badge_col = Color(1.0, 0.64, 0.34)
 	if badge != "" and sin(clock * 7.0) > -0.35:
-		rrect(c, Rect2(centre.x - 92, centre.y - 132, 184, 44), 20,
+		rrect(c, Rect2(centre.x - 118, centre.y - 132, 236, 44), 20,
 			Color(0, 0, 0, 0.58))
-		dtext(c, badge, centre + Vector2(0, -110), 25, badge_col)
+		dtext(c, badge, centre + Vector2(0, -110), 27, badge_col)
 
 func selftest_step(_i: int) -> void:
 	if ended or clock < bot_next:

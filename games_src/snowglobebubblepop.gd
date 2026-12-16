@@ -579,7 +579,7 @@ func draw_game(c: Control) -> void:
 			freeze_in = minf(freeze_in, freeze_after - float(b0["age"]))
 	dtext(c, "Frozen %d  •  Shakes ×%d  •  Next freeze %ds" %
 		[_frozen_count(), shakes_left, int(ceil(maxf(0.0, freeze_in)))],
-		Vector2(W() / 2.0, bar.position.y + 56.0), 25, accent2(), false)
+		Vector2(W() / 2.0, bar.position.y + 56.0), 26, accent2(), false)
 	# Globe interior: winter sky, moon, cabin, pines, snow mound.
 	c.draw_circle(gc + Vector2(0, 8), gr, Color(0, 0, 0, 0.38))
 	c.draw_circle(gc, gr, Color(0.16, 0.28, 0.52))
@@ -632,9 +632,9 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(dx, danger_y), Vector2(minf(dx + 26.0, gc.x + 248.0), danger_y),
 			Color(1.0, 0.42, 0.36, 0.9), 4.0, true)
 		dx += 42.0
-	var danger_pill := Rect2(gc.x + 118.0, danger_y - 21.0, 124.0, 42.0)
-	rrect(c, danger_pill, 21, Color(0, 0, 0, 0.62), Color(1.0, 0.50, 0.44), 2)
-	dtext(c, "DANGER", danger_pill.get_center(), 24, Color(1.0, 0.62, 0.55))
+	var danger_pill := Rect2(gc.x + 110.0, danger_y - 21.0, 140.0, 42.0)
+	rrect(c, danger_pill, 21, Color(0, 0, 0, 0.78), Color(1.0, 0.50, 0.44), 2)
+	dtext(c, "DANGER", danger_pill.get_center(), 26, Color(1.0, 0.62, 0.55))
 	# Bubbles.
 	for k in grid.keys():
 		var q: Vector2i = k
@@ -701,8 +701,8 @@ func draw_game(c: Control) -> void:
 		c.draw_arc(sh, cell * 0.47, 0, TAU, 32, Color(1, 1, 1, 0.35), 3.0, true)
 	if flying.is_empty():
 		_draw_bubble(c, sh, current, cell * 0.47, ST_NORMAL, 0.0)
-		dtext(c, bubble_names[current], sh + Vector2(0, -cell * 0.82), 25,
-			bubble_cols[current].lightened(0.30))
+		dtext(c, bubble_names[current], sh + Vector2(0, -cell * 0.82), 27,
+			bubble_cols[current].lightened(0.45))
 	# Next bubble + shots left, bottom left.
 	var next_pos := Vector2(104.0, 1012.0)
 	rrect(c, Rect2(next_pos + Vector2(-48, -48), Vector2(96, 106)), 22,
@@ -717,7 +717,7 @@ func draw_game(c: Control) -> void:
 	# Shake button, bottom right, with cooldown sweep.
 	var can_shake: bool = shakes_left > 0 and shake_cooldown <= 0.0
 	rrect(c, shake_rect, 24,
-		Color(0.16, 0.48, 0.62) if can_shake else Color(0.24, 0.26, 0.40),
+		Color(0.12, 0.40, 0.54) if can_shake else Color(0.24, 0.26, 0.40),
 		Color(1, 1, 1, 0.55), 2)
 	if shake_cooldown > 0.0:
 		var frac: float = clampf(1.0 - shake_cooldown / 4.0, 0.0, 1.0)
@@ -728,10 +728,10 @@ func draw_game(c: Control) -> void:
 		shake_rect.get_center() + Vector2(0, -13), 34,
 		Color(1, 1, 1, 1.0 if can_shake else 0.60))
 	dtext(c, "thaws one frozen", shake_rect.get_center() + Vector2(0, 24),
-		20, Color(1, 1, 1, 0.80), false)
+		22, Color(1, 1, 1, 0.95), false)
 	# Legend under the base.
 	dtext(c, "Frozen = two hits   •   Cracked refreezes if ignored",
-		Vector2(W() / 2.0, 1144.0), 25, Color(0.80, 0.92, 1.0), false)
+		Vector2(W() / 2.0, 1144.0), 26, Color(0.80, 0.92, 1.0), false)
 
 func selftest_step(i: int) -> void:
 	# Shake early to show the thaw, then shoot the best cluster,
@@ -916,4 +916,4 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 	var sg_plaque := Rect2(center + Vector2(-52, 106), Vector2(104, 28))
 	rrect(c, sg_plaque, 9, Color(0.85, 0.70, 0.35),
 		Color(0.55, 0.42, 0.20), 2)
-	dtext(c, "SHAKE!", sg_plaque.get_center(), 21, Color(0.30, 0.20, 0.08))
+	dtext(c, "SHAKE!", sg_plaque.get_center(), 23, Color(0.30, 0.20, 0.08))

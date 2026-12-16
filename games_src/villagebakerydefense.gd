@@ -264,7 +264,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Village Bakery Defense",
 		"subtitle": "Flour cannons and rolling pins vs. raccoons.",
-		"howto": "Raccoons trot down the village lanes to the bakery, grab a loaf and flee. Stop a loaf carrier and the loaf goes back on the shelf — let it escape and the loaf is gone.\n\nTap a card, then tap a spot: flour cannons go on garden plots and lob blinding puffs that slow a whole group; rolling-pin barricades sit on the lanes and block them, so raccoons detour down another lane or stop to chew through; jam slicks make a lane cell sticky.\n\nEarn flour sacks for every raccoon stopped. Tap a defence to upgrade or sell it. Survive every wave with loaves to spare.",
+		"howto": "Raccoons trot down the village lanes to the bakery, grab a loaf and flee. Stop a loaf carrier to save the loaf; let it escape and it is gone.\n\nTap a card, then tap a spot: flour cannons on garden plots lob blinding puffs; rolling-pin barricades sit on the lanes and block them, so raccoons detour down another lane or stop to chew through; jam slicks make a lane cell sticky.\n\nBuild, then tap Start Wave. Earn flour per raccoon stopped; tap a defence to upgrade or sell. Lose all 10 loaves and the bakery falls.",
 		"hint": "Tap a card, then tap a spot",
 		"motif": "villagebakery",
 		"has_levels": true,
@@ -1169,7 +1169,7 @@ func _draw_bakery(c: Control) -> void:
 	c.draw_circle(Vector2(bx + 56, top + 242), 5.0, Color(0.98, 0.82, 0.35))
 	rrect(c, Rect2(bx - 34, top + 58, 124, 40), 12, Color(0.55, 0.38, 0.22),
 		Color(0.38, 0.26, 0.14), 3)
-	dtext(c, "BAKERY %d" % loaves, Vector2(bx + 24, top + 78), 20,
+	dtext(c, "BAKERY %d" % loaves, Vector2(bx + 28, top + 78), 18,
 		Color(1.0, 0.94, 0.80))
 
 func _draw_loaf(c: Control, p: Vector2, sc: float) -> void:
@@ -1392,7 +1392,7 @@ func draw_panel(c: Control) -> void:
 		_draw_card_icon(c, rect2.position + Vector2(48, 52), type,
 			1.0 if afford else 0.45)
 		var text_col: Color = ink_dark if afford else Color(0.55, 0.52, 0.46)
-		dtext_left(c, str(st2["name"]), rect2.position + Vector2(84, 22), 19, text_col)
+		dtext_left(c, str(st2["name"]), rect2.position + Vector2(82, 22), 17, text_col)
 		dtext_left(c, str(st2["role"]), rect2.position + Vector2(88, 46), 16,
 			Color(0.42, 0.37, 0.27) if afford else text_col)
 		var where: String = "Garden plot" if type == "cannon" else "Lane cell"

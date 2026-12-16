@@ -463,8 +463,8 @@ func _draw_scarecrow(c: Control, rect: Rect2, lean: int, hp: int) -> void:
 		PackedColorArray([Color(0.92, 0.72, 0.34)]))
 	# lean arrow chip under the scarecrow
 	var ap := ctr + Vector2(0, rect.size.y * 0.60)
-	c.draw_circle(ap, 11.0, Color(0.16, 0.10, 0.22, 0.88))
-	dtext(c, "↗" if lean > 0 else "↖", ap, 19, Color(1.0, 0.85, 0.45))
+	c.draw_circle(ap, 15.0, Color(0.16, 0.10, 0.22, 0.88))
+	dtext(c, "↗" if lean > 0 else "↖", ap, 26, Color(1.0, 0.85, 0.45))
 
 func draw_game(c: Control) -> void:
 	# dusk sky, moon, distant fence and soil rows
@@ -710,8 +710,8 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		ppb_head + Vector2(14, -36), ppb_head + Vector2(-6, -38)]),
 		PackedColorArray([Color(0.92, 0.72, 0.34)]))
 	var ppb_chip: Vector2 = ppb_sc + Vector2(2, 74)
-	c.draw_circle(ppb_chip, 14.0, Color(0.16, 0.10, 0.22, 0.9))
-	dtext(c, "↗", ppb_chip, 23, Color(1.0, 0.85, 0.45))
+	c.draw_circle(ppb_chip, 16.0, Color(0.16, 0.10, 0.22, 0.9))
+	dtext(c, "↗", ppb_chip, 27, Color(1.0, 0.85, 0.45))
 	# pumpkins: whole, cracked-and-rolling, whole
 	var ppb_pumps: Array = [
 		[Vector2(2, 88), 40.0, false],

@@ -202,7 +202,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Ice Lake Putt",
 		"subtitle": "Nine holes on a frozen lake. Brake with snow.",
-		"howto": "Drag back from the ball to aim and set power, then release to putt. The dotted guide honestly simulates the first part of the slide — after that, the ice decides.\n\nFrozen-lake ice is nearly frictionless: a putt hit at normal golf power slides far past the cup and lips out. Feather it, or use the snow as your brakes — snow patches stop the ball quickly, and curved snow banks make perfect backstops behind the cup.\n\nCracks in the ice deflect a rolling ball sideways, and open ice-fishing holes swallow it for a penalty stroke. Sink each of the 9 holes in as few strokes as you can.",
+		"howto": "Drag back from the ball to aim and set power, then release to putt. The dotted guide honestly simulates the first part of the slide — after that, the ice decides.\n\nFrozen-lake ice is nearly frictionless: a putt hit at normal golf power slides far past the cup and lips out. Feather it, or brake with snow: patches stop the ball, banks are backstops.\n\nCracks in the ice deflect a rolling ball sideways, and open ice-fishing holes swallow it for a penalty stroke. Sink each hole in as few strokes as you can — at 5 over par the ball is picked up. Levels start you at that hole; play through to hole 9.",
 		"hint": "Ice slides — brake with snow banks",
 		"motif": "icelakeputt",
 		"has_levels": true,
@@ -626,7 +626,7 @@ func _sink() -> void:
 func _next_hole() -> void:
 	if hole >= 9:
 		_round_finish()
-		game_over(true, "Round complete: %d strokes over 9 ice holes." % total_strokes)
+		game_over(true, "Round complete: %d strokes over %d ice holes." % [total_strokes, 10 - _round_start])
 		return
 	hole += 1
 	level = hole
@@ -635,7 +635,7 @@ func _next_hole() -> void:
 	_round_save()
 
 func hud_text() -> String:
-	return "H%d Par%d St%d" % [hole, par, strokes]
+	return "Hole %d  Par %d  Strokes %d" % [hole, par, strokes]
 
 # ---------------------------------------------------------------- drawing
 func _ellipse_pts(p: Vector2, rx: float, ry: float, n: int = 36) -> PackedVector2Array:
@@ -701,7 +701,7 @@ func draw_game(c: Control) -> void:
 			var d := sr.randf_range(0.15, 0.88)
 			c.draw_circle(p + Vector2(cos(a) * rx * d, sin(a) * ry * d), 3.2,
 				Color(0.82, 0.90, 0.97))
-		dtext(c, "SNOW", p, 20, Color(0.45, 0.62, 0.78, 0.95))
+		dtext(c, "SNOW", p, 24, Color(0.20, 0.40, 0.60))
 	# snow banks: thick soft walls with a shaded base
 	for bk in banks:
 		var a: Vector2 = bk["a"]
@@ -739,7 +739,7 @@ func draw_game(c: Control) -> void:
 	c.draw_line(cup, cup + Vector2(0, -106), Color(1, 1, 1), 5.0, true)
 	c.draw_polygon(PackedVector2Array([cup + Vector2(0, -106), cup + Vector2(60, -91 + wave),
 		cup + Vector2(0, -74)]), PackedColorArray([accent()]))
-	dtext(c, str(hole), cup + Vector2(25, -91), 26, Color.WHITE)
+	dtext(c, str(hole), cup + Vector2(25, -91), 27, Color.WHITE)
 	# aim guide: honest simulation of the first 2.4 s of the slide,
 	# dots spaced by time so their spread shows the speed
 	if aiming and ball_v.length() <= 4.0 and not sunk and holed_t <= 0.0:
@@ -773,8 +773,8 @@ func draw_game(c: Control) -> void:
 		c.draw_arc(ball, BALL_R - 3.5, -0.5, 2.2, 16, accent(), 4.5, true)
 		c.draw_circle(ball + Vector2(-5, -5), 4.4, Color(0.90, 0.94, 0.98))
 		if ball_v.length() <= 4.0 and _in_snow(ball):
-			rrect(c, Rect2(ball.x - 86, ball.y - 76, 172, 40), 20, Color(0, 0, 0, 0.5))
-			dtext(c, "IN THE SNOW!", ball + Vector2(0, -56), 25, Color(1, 0.92, 0.75))
+			rrect(c, Rect2(ball.x - 114, ball.y - 76, 228, 40), 20, Color(0, 0, 0, 0.58))
+			dtext(c, "IN THE SNOW!", ball + Vector2(0, -56), 26, Color(1, 0.92, 0.75))
 	if msg_t > 0.0 and msg != "":
 		rrect(c, Rect2(w / 2 - 330, 80, 660, 54), 27, Color(0, 0, 0, 0.5))
 		dtext(c, msg, Vector2(w / 2, 107), 33, Color(1, 0.97, 0.88))
@@ -859,8 +859,8 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		ilp_snow.append(center + Vector2(-78.0 + cos(ilp_a) * 42.0,
 			84.0 + sin(ilp_a) * 17.0))
 	c.draw_polygon(ilp_snow, PackedColorArray([Color(0.99, 1.0, 1.0)]))
-	dtext(c, "SNOW", center + Vector2(-78, 84), 17,
-		Color(0.45, 0.62, 0.78))
+	dtext(c, "SNOW", center + Vector2(-78, 84), 20,
+		Color(0.20, 0.40, 0.60))
 	# ice-fishing hole with bucket
 	c.draw_circle(center + Vector2(-34, -14), 24, Color(0.88, 0.94, 0.99))
 	c.draw_circle(center + Vector2(-34, -14), 19, Color(0.08, 0.22, 0.38))
@@ -888,7 +888,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 	c.draw_polygon(PackedVector2Array([ilp_cup + Vector2(0, -82),
 		ilp_cup + Vector2(48, -69 + ilp_wave),
 		ilp_cup + Vector2(0, -56)]), PackedColorArray([accent()]))
-	dtext(c, "9", ilp_cup + Vector2(20, -69), 22, Color.WHITE)
+	dtext(c, "9", ilp_cup + Vector2(20, -69), 24, Color.WHITE)
 	# dotted slide trail, dots spreading as the ball speeds up
 	for ilp_d in 8:
 		var ilp_t: float = float(ilp_d) / 7.0

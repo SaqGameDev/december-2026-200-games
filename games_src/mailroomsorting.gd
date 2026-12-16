@@ -38,9 +38,9 @@ var msg: String = ""
 var msg_t: float = 0.0
 var bot_t: int = 0
 
-var code_cols: Array[Color] = [Color(0.85, 0.22, 0.20), Color(0.16, 0.42, 0.85),
-	Color(0.18, 0.68, 0.34), Color(0.55, 0.30, 0.80), Color(0.95, 0.55, 0.12),
-	Color(0.10, 0.65, 0.68)]
+var code_cols: Array[Color] = [Color(0.72, 0.16, 0.14), Color(0.12, 0.34, 0.72),
+	Color(0.10, 0.52, 0.24), Color(0.46, 0.24, 0.68), Color(0.72, 0.34, 0.05),
+	Color(0.06, 0.50, 0.53)]
 
 func game_config() -> Dictionary:
 	return {
@@ -404,16 +404,18 @@ func _draw_envelope(c: Control, center: Vector2, code: int, express: bool, sc: f
 			Vector2(center.x + w * (0.10 - 0.14 * float(k)), ly),
 			Color(0.55, 0.52, 0.58, 0.8), 4.0, true)
 	# postcode stamp
-	var stamp := Rect2(rect.position + Vector2(w - 46.0 * sc, 7.0 * sc),
-		Vector2(38.0 * sc, 34.0 * sc))
+	var stamp := Rect2(rect.position + Vector2(w - 48.0 * sc, 6.0 * sc),
+		Vector2(42.0 * sc, 36.0 * sc))
 	rrect(c, stamp, 4, code_cols[code], Color.WHITE, 2)
-	dtext(c, CODES[code], stamp.get_center(), int(21.0 * sc), Color.WHITE)
+	dtext(c, CODES[code], stamp.get_center(), int(23.0 * sc), Color.WHITE)
 	# colour stripe along the bottom
 	c.draw_rect(Rect2(rect.position + Vector2(0, h - 11.0 * sc),
 		Vector2(w, 11.0 * sc)), code_cols[code])
 	if express:
-		dtext(c, "EXPRESS", center + Vector2(-w * 0.20, -h * 0.30),
-			int(19.0 * sc), Color(0.80, 0.16, 0.12))
+		rrect(c, Rect2(center + Vector2(-54.0 * sc, h * 0.16),
+			Vector2(108.0 * sc, 30.0 * sc)), 14, Color(0.78, 0.14, 0.10))
+		dtext(c, "EXPRESS", center + Vector2(0, h * 0.16 + 15.0 * sc),
+			int(20.0 * sc), Color.WHITE)
 
 func _draw_parcel(c: Control, center: Vector2, fragile: bool, sc: float) -> void:
 	var w := 112.0 * sc
@@ -427,16 +429,16 @@ func _draw_parcel(c: Control, center: Vector2, fragile: bool, sc: float) -> void
 	c.draw_rect(Rect2(rect.position.x, center.y - 8.0 * sc, w, 16.0 * sc),
 		Color(0.92, 0.80, 0.55, 0.65))
 	# label
-	var label := Rect2(center + Vector2(-w * 0.40, h * 0.14), Vector2(w * 0.52, h * 0.30))
+	var label := Rect2(center + Vector2(-w * 0.44, h * 0.08), Vector2(w * 0.88, h * 0.36))
 	rrect(c, label, 5, Color(1.0, 0.98, 0.92), Color(0.60, 0.48, 0.32), 2)
 	if fragile:
-		dtext(c, "FRAGILE", label.get_center(), int(19.0 * sc), Color(0.82, 0.14, 0.10))
+		dtext(c, "FRAGILE", label.get_center(), int(20.0 * sc), Color(0.82, 0.14, 0.10))
 		# crack lines
 		c.draw_polyline(PackedVector2Array([center + Vector2(w * 0.18, -h * 0.44),
 			center + Vector2(w * 0.30, -h * 0.22), center + Vector2(w * 0.20, -h * 0.04),
 			center + Vector2(w * 0.34, h * 0.16)]), Color(0.40, 0.26, 0.14), 3.0, true)
 	else:
-		dtext(c, "PARCEL", label.get_center(), int(19.0 * sc), Color(0.42, 0.30, 0.16))
+		dtext(c, "PARCEL", label.get_center(), int(20.0 * sc), Color(0.42, 0.30, 0.16))
 	# up arrows
 	for sx in [-0.30, 0.30]:
 		var ax: float = center.x + w * float(sx)
@@ -465,8 +467,10 @@ func _draw_hole(c: Control, i: int) -> void:
 			var y := rect.position.y + 16.0 + float(k) * 30.0
 			c.draw_line(Vector2(rect.position.x + 14, y),
 				Vector2(rect.position.x + rect.size.x - 14, y), wood_dark, 7.0, true)
-		dtext(c, "Lv%d" % (i - 2), rect.get_center() + Vector2(0, 34), 26,
-			Color(1.0, 0.94, 0.82, 0.85))
+		rrect(c, Rect2(rect.get_center() + Vector2(-38, 16), Vector2(76, 36)),
+			18, Color(0.24, 0.15, 0.08, 0.88))
+		dtext(c, "Lv%d" % (i - 2), rect.get_center() + Vector2(0, 34), 28,
+			Color(1.0, 0.94, 0.82))
 		return
 	# dark slot with a stack of sorted letters peeking out
 	var slot := Rect2(rect.position + Vector2(16, 14), Vector2(rect.size.x - 32, 66))
@@ -494,8 +498,10 @@ func _draw_hole(c: Control, i: int) -> void:
 		c.draw_polygon(pts, PackedColorArray([Color(1.0, 0.96, 0.88)]))
 		c.draw_line(jc + Vector2(-58, -16), jc + Vector2(58, 16), Color(0.80, 0.20, 0.16), 6.0, true)
 		c.draw_line(jc + Vector2(46, -34), jc + Vector2(-46, 34), Color(0.80, 0.20, 0.16), 6.0, true)
+		rrect(c, Rect2(rect.get_center() + Vector2(-98, -14), Vector2(196, 40)),
+			20, Color(1.0, 0.96, 0.88))
 		dtext(c, "JAMMED %ds" % int(ceil(float(hole_jam[i]))),
-			rect.get_center() + Vector2(0, 6), 27, Color(0.85, 0.16, 0.12))
+			rect.get_center() + Vector2(0, 6), 28, Color(0.85, 0.16, 0.12))
 
 func _draw_trolley(c: Control) -> void:
 	var rect := _trolley_rect()
@@ -503,18 +509,18 @@ func _draw_trolley(c: Control) -> void:
 	var r := Rect2(rect.position + Vector2(off, 0), rect.size)
 	# departure countdown bar above the trolley (stays put while it is away)
 	var bar := Rect2(rect.position.x, rect.position.y - 52, rect.size.x, 30)
-	rrect(c, bar, 15, Color(0, 0, 0, 0.25))
+	rrect(c, bar, 15, Color(0, 0, 0, 0.58))
 	if departing > 0.0:
 		dtext(c, "Trolley away — back in %ds" % int(ceil(departing)),
-			bar.get_center(), 26, Color.WHITE)
+			bar.get_center(), 27, Color.WHITE)
 	else:
 		var frac := clampf(depart_t / depart_every, 0.0, 1.0)
 		if frac > 0.01:
 			rrect(c, Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)), 15,
-				accent2() if depart_t > 3.0 else Color(0.92, 0.35, 0.22))
+				accent2() if depart_t > 3.0 else Color(0.78, 0.24, 0.16))
 		dtext(c, "Trolley departs in %ds  •  %d/%d parcels" % [
 			int(ceil(depart_t)), trolley_load.size(), trolley_slots],
-			bar.get_center(), 26, Color.WHITE)
+			bar.get_center(), 27, Color.WHITE)
 	# cage body
 	rrect(c, Rect2(r.position + Vector2(0, 10), r.size), 20, Color(0, 0, 0, 0.20))
 	rrect(c, r, 20, Color(0.36, 0.48, 0.56), Color(0.22, 0.32, 0.40), 4)
@@ -535,7 +541,7 @@ func _draw_trolley(c: Control) -> void:
 			_draw_parcel(c, sc, int(trolley_load[s]) == 3, 0.92)
 		else:
 			c.draw_arc(sc, 40.0, 0, TAU, 36, Color(1, 1, 1, 0.35), 4.0, true)
-			dtext(c, "+", sc, 40, Color(1, 1, 1, 0.45))
+			dtext(c, "+", sc, 40, Color(1, 1, 1, 0.72))
 	# base, handle, wheels
 	rrect(c, Rect2(r.position + Vector2(-8, r.size.y - 44), Vector2(r.size.x + 16, 26)),
 		12, Color(0.28, 0.38, 0.46), Color(0.18, 0.26, 0.34), 3)
@@ -554,11 +560,11 @@ func draw_game(c: Control) -> void:
 	var w := W()
 	# quota progress + strikes
 	var bar := Rect2(40, 112, w - 80, 32)
-	rrect(c, bar, 16, Color(0, 0, 0, 0.22))
+	rrect(c, bar, 16, Color(0, 0, 0, 0.58))
 	var frac := clampf(float(sorted_count) / float(maxi(goal, 1)), 0.0, 1.0)
 	if frac > 0.0:
 		rrect(c, Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)), 16, accent2())
-	dtext(c, "Sorted %d / %d" % [sorted_count, goal], bar.get_center(), 27, Color.WHITE)
+	dtext(c, "Sorted %d / %d" % [sorted_count, goal], bar.get_center(), 28, Color.WHITE)
 	for i in 3:
 		var sp := Vector2(w / 2.0 + (i - 1) * 56.0, 168)
 		dtext(c, "✕" if i < strikes else "○", sp, 34,
@@ -568,7 +574,7 @@ func draw_game(c: Control) -> void:
 		_draw_hole(c, i)
 	# message / legend line (kept short so it never clips)
 	var line := msg if msg_t > 0.0 else "Parcels → trolley, letters → holes"
-	dtext(c, line, Vector2(w / 2, H() * 0.425), 27,
+	dtext(c, line, Vector2(w / 2, H() * 0.425), 28,
 		Color(0.75, 0.14, 0.10) if msg_t > 0.0 else ink(), msg_t > 0.0)
 	# in-tray
 	var tray := Rect2(18, _tray_y() + 52, w - 36, 54)
@@ -578,7 +584,7 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(x, tray.position.y + 10), Vector2(x + 24, tray.position.y + 44),
 			Color(1, 1, 1, 0.18), 7.0, true)
 		x += 58.0
-	dtext(c, "IN-TRAY", Vector2(86, _tray_y() - 74), 26, ink())
+	dtext(c, "IN-TRAY", Vector2(86, _tray_y() - 74), 28, ink())
 	for f in queue:
 		if f == drag_item:
 			continue
@@ -592,7 +598,7 @@ func draw_game(c: Control) -> void:
 		var fake := {"kind": int(fl["kind"]), "code": int(fl["code"])}
 		_draw_item(c, fake, p, 1.0 - t * 0.30)
 	_draw_trolley(c)
-	dtext(c, "Fragile parcels: tap, don't drag", Vector2(w / 2, H() - 144), 26, ink(), false)
+	dtext(c, "Fragile parcels: tap, don't drag", Vector2(w / 2, H() - 144), 28, ink(), false)
 
 func _draw_tray_item(c: Control, f: Dictionary, center: Vector2, sc: float) -> void:
 	if f == selected:
@@ -653,9 +659,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 	# pigeonhole shelf, big envelope, fragile parcel, parcel trolley
 	rrect(c, Rect2(center + Vector2(-106, -112), Vector2(212, 148)), 12,
 		Color(0.62, 0.44, 0.27), Color(0.45, 0.31, 0.18), 4)
-	var mr_cols: Array[Color] = [Color(0.85, 0.22, 0.20), Color(0.16, 0.42, 0.85),
-		Color(0.18, 0.68, 0.34), Color(0.55, 0.30, 0.80),
-		Color(0.95, 0.55, 0.12), Color(0.10, 0.65, 0.68)]
+	var mr_cols: Array[Color] = [Color(0.72, 0.16, 0.14), Color(0.12, 0.34, 0.72),
+		Color(0.10, 0.52, 0.24), Color(0.46, 0.24, 0.68),
+		Color(0.72, 0.34, 0.05), Color(0.06, 0.50, 0.53)]
 	var mr_codes := ["AB", "CD", "EF", "GH", "JK", "LM"]
 	for mr_i in 6:
 		var mr_hole := Rect2(center + Vector2(-96 + (mr_i % 3) * 66,
@@ -666,9 +672,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 				Color(1.0, 0.99, 0.94), Color(0.72, 0.62, 0.50), 2)
 			c.draw_rect(Rect2(mr_hole.position + Vector2(9, 20), Vector2(40, 7)),
 				mr_cols[mr_i])
-		rrect(c, Rect2(mr_hole.position + Vector2(4, 42), Vector2(50, 16)), 6,
+		rrect(c, Rect2(mr_hole.position + Vector2(3, 38), Vector2(52, 20)), 6,
 			mr_cols[mr_i])
-		dtext(c, mr_codes[mr_i], mr_hole.position + Vector2(29, 50), 15, Color.WHITE)
+		dtext(c, mr_codes[mr_i], mr_hole.position + Vector2(29, 48), 18, Color.WHITE)
 	# big express envelope, front left, gently bobbing
 	var mr_env := Rect2(center + Vector2(-122, 14 + sin(time_alive * 2.6) * 4.0),
 		Vector2(108, 74))
@@ -680,10 +686,11 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		mr_env.position + Vector2(104, 4)]), Color(0.78, 0.68, 0.55), 3.0, true)
 	rrect(c, Rect2(mr_env.position + Vector2(68, 7), Vector2(34, 30)), 4,
 		accent(), Color.WHITE, 2)
-	dtext(c, "AB", mr_env.position + Vector2(85, 22), 19, Color.WHITE)
+	dtext(c, "AB", mr_env.position + Vector2(85, 22), 21, Color.WHITE)
 	c.draw_rect(Rect2(mr_env.position + Vector2(0, 63), Vector2(108, 11)), accent())
-	dtext(c, "EXPRESS", mr_env.position + Vector2(38, 24), 17,
-		Color(0.80, 0.16, 0.12))
+	rrect(c, Rect2(mr_env.position + Vector2(2, 40), Vector2(104, 28)), 14,
+		Color(0.78, 0.14, 0.10))
+	dtext(c, "EXPRESS", mr_env.position + Vector2(54, 54), 19, Color.WHITE)
 	# fragile parcel, front right
 	var mr_par := Rect2(center + Vector2(26, 22), Vector2(92, 72))
 	rrect(c, Rect2(mr_par.position + Vector2(3, 6), mr_par.size), 9,
@@ -693,9 +700,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		Color(0.92, 0.80, 0.55))
 	c.draw_rect(Rect2(mr_par.position.x, mr_par.get_center().y - 7, 92, 14),
 		Color(0.92, 0.80, 0.55))
-	rrect(c, Rect2(mr_par.position + Vector2(8, 42), Vector2(58, 22)), 5,
+	rrect(c, Rect2(mr_par.position + Vector2(4, 38), Vector2(84, 26)), 5,
 		Color(1.0, 0.98, 0.92), Color(0.60, 0.48, 0.32), 2)
-	dtext(c, "FRAGILE", mr_par.position + Vector2(37, 53), 15,
+	dtext(c, "FRAGILE", mr_par.position + Vector2(46, 51), 17,
 		Color(0.82, 0.14, 0.10))
 	# parcel trolley along the bottom
 	var mr_tr := Rect2(center + Vector2(-84, 96), Vector2(168, 30))

@@ -844,27 +844,27 @@ func draw_raft(c: Control) -> void:
 
 func draw_progress(c: Control) -> void:
 	var w: float = W()
-	rrect(c, Rect2(w * 0.5 - 252.0, 112.0, 504.0, 124.0), 24,
+	rrect(c, Rect2(w * 0.5 - 296.0, 112.0, 592.0, 124.0), 24,
 		Color(0.05, 0.30, 0.40, 0.84), Color(1, 1, 1, 0.55), 2)
 	var dfrac: float = clampf(dist / dist_target, 0.0, 1.0)
-	dtext(c, "DIST", Vector2(w * 0.5 - 196.0, 136.0), 24, Color.WHITE)
-	var bar := Rect2(w * 0.5 - 152.0, 126.0, 300.0, 18.0)
+	dtext(c, "DIST", Vector2(w * 0.5 - 238.0, 136.0), 26, Color.WHITE)
+	var bar := Rect2(w * 0.5 - 160.0, 126.0, 240.0, 18.0)
 	rrect(c, bar, 9, Color(0, 0, 0, 0.55))
 	if dfrac > 0.015:
 		rrect(c, Rect2(bar.position + Vector2(2, 2),
 			Vector2((bar.size.x - 4.0) * dfrac, 14.0)), 7, accent2())
 	dtext(c, "%d/%dm" % [int(dist / 10.0), int(dist_target / 10.0)],
-		Vector2(w * 0.5 + 196.0, 136.0), 24, Color.WHITE)
+		Vector2(w * 0.5 + 185.0, 136.0), 26, Color.WHITE)
 	var sfrac: float = clampf(float(score) / float(maxi(score_target, 1)), 0.0, 1.0)
-	dtext(c, "SCORE", Vector2(w * 0.5 - 196.0, 172.0), 24, Color.WHITE)
-	var bar2 := Rect2(w * 0.5 - 152.0, 162.0, 300.0, 18.0)
+	dtext(c, "SCORE", Vector2(w * 0.5 - 238.0, 172.0), 26, Color.WHITE)
+	var bar2 := Rect2(w * 0.5 - 160.0, 162.0, 240.0, 18.0)
 	rrect(c, bar2, 9, Color(0, 0, 0, 0.55))
 	if sfrac > 0.015:
 		rrect(c, Rect2(bar2.position + Vector2(2, 2),
 			Vector2((bar2.size.x - 4.0) * sfrac, 14.0)), 7,
 			Color(0.40, 0.92, 0.50) if score >= score_target else accent())
 	dtext(c, "%d/%d" % [score, score_target],
-		Vector2(w * 0.5 + 196.0, 172.0), 24, Color.WHITE)
+		Vector2(w * 0.5 + 185.0, 172.0), 26, Color.WHITE)
 	# race clock + speed as a third row inside the progress pill
 	# (the first-play hint pill owns the bottom centre)
 	var tcol: Color = Color.WHITE if time_left > 6.0 or finish_d > 0.0 \
@@ -894,8 +894,8 @@ func draw_paddle_buttons(c: Control) -> void:
 		c.draw_polygon(ellipse_pts(blade_p + Vector2(side * 6.0, 8.0), 15.0, 21.0),
 			PackedColorArray([Color.WHITE]))
 		c.draw_circle(top_p, 8.0, Color.WHITE)
-	dtext(c, "PADDLE", lr.get_center() + Vector2(0, 44), 26, Color.WHITE)
-	dtext(c, "PADDLE", rr.get_center() + Vector2(0, 44), 26, Color.WHITE)
+	dtext(c, "PADDLE", lr.get_center() + Vector2(0, 44), 28, Color.WHITE)
+	dtext(c, "PADDLE", rr.get_center() + Vector2(0, 44), 28, Color.WHITE)
 
 # ---------------------------------------------------------------- bot
 # Picks the safest line like a human racer, then paddles toward

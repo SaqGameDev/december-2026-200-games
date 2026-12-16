@@ -645,7 +645,7 @@ func draw_game(c: Control) -> void:
 	if not run.is_empty():
 		var dir_name := "Across" if str(run["dir"]) == "A" else "Down"
 		dtext(c, "%d %s  (%d letters)" % [int(run["num"]), dir_name, int(run["len"])],
-			Vector2(w / 2, 126), 27, accent2().lightened(0.45))
+			Vector2(w / 2, 126), 28, accent2().lightened(0.62))
 		var lines := _wrap(str(run["clue"]), 40)
 		for i in mini(lines.size(), 2):
 			dtext(c, str(lines[i]), Vector2(w / 2, 162 + i * 34), 30, ink())
@@ -685,7 +685,7 @@ func draw_game(c: Control) -> void:
 				5 if is_sel else 2)
 			if numbers.has(_key(r, cc)):
 				dtext(c, str(int(numbers[_key(r, cc)])),
-					rect.position + Vector2(15, 16), 21, Color(0.35, 0.30, 0.25))
+					rect.position + Vector2(16, 17), 23, Color(0.28, 0.23, 0.18))
 			var v := str(player[r][cc])
 			if v != "":
 				var colr := Color(0.16, 0.20, 0.34)
@@ -696,13 +696,13 @@ func draw_game(c: Control) -> void:
 				dtext(c, v, rect.get_center() + Vector2(0, 2), int(cs * 0.58), colr)
 	# action buttons
 	var hb := _hint_rect()
-	rrect(c, hb, 22, accent2(), Color(1, 1, 1, 0.6), 2)
+	rrect(c, hb, 22, Color(0.06, 0.48, 0.54), Color(1, 1, 1, 0.6), 2)
 	dtext(c, "✦ Hint -%d" % hint_cost, hb.get_center(), 31, Color.WHITE)
 	var cb := _check_rect()
-	rrect(c, cb, 22, Color(0.30, 0.62, 0.38), Color(1, 1, 1, 0.6), 2)
+	rrect(c, cb, 22, Color(0.18, 0.48, 0.27), Color(1, 1, 1, 0.6), 2)
 	dtext(c, "✓ Check", cb.get_center(), 33, Color.WHITE)
 	var nb := _next_rect()
-	rrect(c, nb, 22, Color(0.45, 0.50, 0.72), Color(1, 1, 1, 0.6), 2)
+	rrect(c, nb, 22, Color(0.36, 0.41, 0.64), Color(1, 1, 1, 0.6), 2)
 	dtext(c, "Next clue ▸", nb.get_center(), 31, Color.WHITE)
 	# letter keyboard: big keys filling the width
 	for row in key_rows.size():
@@ -718,7 +718,7 @@ func draw_game(c: Control) -> void:
 			dtext(c, "⌫" if ch == "<" else ch, kr.get_center(), 34, Color(0.16, 0.20, 0.34))
 	# progress + message over the sand
 	dtext(c, "Letters %d/%d   •   Words %d/%d" % [_filled_count(), _cell_count(),
-		_words_complete(), runs.size()], Vector2(w / 2, 1062), 29,
+		_words_complete(), runs.size()], Vector2(w / 2, 1062), 30,
 		Color(0.30, 0.22, 0.12))
 	rrect(c, Rect2(90, 1084, w - 180, 18), 9, Color(0, 0, 0, 0.22))
 	var frac := clampf(time_left / maxf(time_total, 1.0), 0.0, 1.0)
@@ -726,8 +726,8 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(90, 1084, (w - 180) * frac, 18), 9,
 			Color(1.0, 0.42, 0.38) if time_left < 45.0 else accent2())
 	if msg != "" and msg_t > 0.0:
-		rrect(c, Rect2(36, 1116, w - 72, 52), 24, Color(0, 0, 0, 0.38))
-		dtext(c, msg, Vector2(w / 2, 1142), 29, Color.WHITE)
+		rrect(c, Rect2(36, 1116, w - 72, 52), 24, Color(0, 0, 0, 0.58))
+		dtext(c, msg, Vector2(w / 2, 1142), 30 if msg.length() <= 40 else 26, Color.WHITE)
 	# beach dressing: umbrella, starfish, shells on the sand
 	var umb := Vector2(84, 1254)
 	c.draw_line(umb, umb + Vector2(12, -52), Color(0.55, 0.38, 0.22), 7.0, true)
@@ -748,7 +748,7 @@ func draw_game(c: Control) -> void:
 		c.draw_arc(sp, 17, PI, TAU, 18, Color(0.85, 0.55, 0.55), 3.0, true)
 		c.draw_arc(sp, 10, PI, TAU, 14, Color(0.85, 0.55, 0.55), 3.0, true)
 	dtext(c, "Cove %d / %d" % [puzzle_idx + 1, puzzles.size()],
-		Vector2(w / 2, h - 18), 24, Color(0.35, 0.26, 0.14, 0.9), false)
+		Vector2(w / 2, h - 20), 26, Color(0.35, 0.26, 0.14), false)
 
 func selftest_step(i: int) -> void:
 	# fill one correct letter every 7 steps via real cell + key taps
@@ -791,8 +791,8 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 	# clue numbers on the first row
 	for xw_c in 3:
 		dtext(c, str(xw_c + 1),
-			xw_o + Vector2(float(xw_c + 1) * xw_cs + 9, 11), 16,
-			Color(0.35, 0.30, 0.25))
+			xw_o + Vector2(float(xw_c + 1) * xw_cs + 10, 12), 19,
+			Color(0.28, 0.23, 0.18))
 	# beach umbrella leaning on the board, starfish and shells below
 	var xw_umb := center + Vector2(-132, 128)
 	c.draw_line(xw_umb, xw_umb + Vector2(14, -58), Color(0.55, 0.38, 0.22), 6.0, true)

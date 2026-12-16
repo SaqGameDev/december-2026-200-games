@@ -72,7 +72,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Anagram Bakery Quiz",
 		"subtitle": "Unscramble the ingredients. Beat the oven.",
-		"howto": "Each recipe card names a bake and clues one missing ingredient — but its letters arrive scrambled on tiles. Tap the tiles in the right order to spell the ingredient and fill the card.\n\nTap a filled slot to take the last letter back, or CLEAR to empty the card. Stuck? HINT reveals the next letter in place, but costs 30 points. A wrong full spelling burns 5 seconds off the oven timer, so think before the last tile.\n\nFill every card before the oven timer runs out. Higher levels deal more cards with longer ingredients and less time per bake.",
+		"howto": "Each recipe card names a bake and clues one missing ingredient — but its letters arrive scrambled on tiles. Tap the tiles in the right order to spell the ingredient and fill the card.\n\nTap a filled slot to take the last letter back, or CLEAR to empty it (hint letters stay). Stuck? HINT reveals the next letter in place, but costs 30 points. A wrong full spelling burns 5 seconds off the oven timer, so think before the last tile.\n\nFill every card before the oven timer runs out. Higher levels deal more cards with longer ingredients and less time per bake.",
 		"hint": "Tap tiles to spell the ingredient",
 		"motif": "anagrambakery",
 		"has_levels": true,

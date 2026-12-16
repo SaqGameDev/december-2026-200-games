@@ -58,7 +58,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Rainy Night Penalties",
 		"subtitle": "Skid it low. He slips.",
-		"howto": "FLICK from the ball toward your corner — flick direction is placement, flick length is power. The preview dots show where the skid starts.\n\nThe wet ball SKIDS. Strike it in the green skid band and it races low past the keeper, whose dive SLIPS short on low shots. Central or high shots he smothers with those big wet gloves. Too soft and the ball dies in front of him; too hard and it skids wide off the slick turf.\n\nPUDDLES aquaplane the ball sideways mid-flight — bend one round him for a bonus. Sometimes he stays LOW and guards the corners: watch his crouch, then go top bins instead.\n\n6 kicks: score the target number of goals to win. One short? Sudden death.",
+		"howto": "FLICK from the ball toward your corner — flick direction is placement, flick length is power. The preview dots show where the skid starts.\n\nThe wet ball SKIDS. Strike it in the green skid band and it races low past the keeper, whose dive SLIPS short on low shots. Central or high shots he smothers with those big wet gloves. Too soft and the ball dies in front of him; too hard and it skids wide off the slick turf.\n\nPUDDLES aquaplane the ball sideways mid-flight — bend one round him for a bonus. Sometimes he stays LOW and guards the corners: watch his crouch, then go top bins instead.\n\n6 kicks: score 4 goals to win (5 from level 4). One short? Sudden death.",
 		"hint": "Flick up: low corners slip him",
 		"motif": "rainpenalty",
 		"has_levels": true,
@@ -222,7 +222,9 @@ func _shoot() -> void:
 	var low := shot_pos.y > 372.0
 	var central := absf(shot_pos.x - 640.0) < 98.0
 	slipped = low and power >= SWEET_LO and keeper_side != 0 and not low_guard
-	var reach := 76.0 + float(level) * 4.0
+	# Patch9 fresh-eyes: cap keeper reach growth (was unbounded; every
+	# other difficulty term already caps by L10).
+	var reach := 76.0 + float(mini(level, 10)) * 4.0
 	if central:
 		reach += 48.0               # smothered by the big wet gloves
 	elif shot_pos.y < 300.0:
@@ -236,7 +238,7 @@ func _shoot() -> void:
 	elif power < 0.30:
 		reach += 42.0
 	if slipped:
-		reach = 56.0 + float(level) * 3.0
+		reach = 56.0 + float(mini(level, 10)) * 3.0
 	if not inside:
 		outcome = 0
 	elif shot_pos.distance_to(_glove_point(shot_pos)) <= reach:

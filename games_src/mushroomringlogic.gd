@@ -40,11 +40,11 @@ var highlight_t: float = 0.0
 var bot_actions: int = 0
 
 const CLUE_COLS: Array = [
-	Color(0.45, 0.62, 0.48), Color(0.10, 0.48, 0.80),
-	Color(0.08, 0.62, 0.42), Color(0.78, 0.58, 0.05),
-	Color(0.90, 0.48, 0.10), Color(0.86, 0.24, 0.18),
-	Color(0.74, 0.16, 0.34), Color(0.56, 0.20, 0.62),
-	Color(0.32, 0.20, 0.66),
+	Color(0.30, 0.48, 0.34), Color(0.07, 0.38, 0.68),
+	Color(0.05, 0.48, 0.32), Color(0.54, 0.37, 0.01),
+	Color(0.68, 0.32, 0.04), Color(0.78, 0.18, 0.13),
+	Color(0.68, 0.12, 0.30), Color(0.50, 0.16, 0.56),
+	Color(0.28, 0.16, 0.60),
 ]
 const CREAM := Color(0.98, 0.96, 0.88)
 const INK := Color(0.10, 0.26, 0.20)
@@ -510,10 +510,10 @@ func _draw_shroom(c: Control, id: int) -> void:
 		# spore-count badge on the opened cap
 		var clue: int = _clue(id)
 		var badge: Vector2 = ctr + Vector2(0, -r * 0.28)
-		c.draw_circle(badge, r * 0.52, CREAM)
-		c.draw_arc(badge, r * 0.52, 0, TAU, 30,
+		c.draw_circle(badge, r * 0.58, CREAM)
+		c.draw_arc(badge, r * 0.58, 0, TAU, 30,
 			CLUE_COLS[mini(clue, 8)], 4.0, true)
-		dtext(c, str(clue), badge, int(r * 0.78),
+		dtext(c, str(clue), badge, int(r * 0.86),
 			CLUE_COLS[mini(clue, 8)])
 	elif show_poison:
 		# crossed eyes on the exposed poison cap
@@ -601,10 +601,10 @@ func draw_game(c: Control) -> void:
 			accent())
 	c.draw_circle(lc, 9.0, CREAM)
 	dtext(c, "Clue counts ring sides + spoke rings",
-		Vector2(w / 2.0 + 24.0, legend.get_center().y - 14.0), 25,
+		Vector2(w / 2.0 + 24.0, legend.get_center().y - 14.0), 26,
 		Color(0.94, 1.0, 0.95))
 	dtext(c, "same spoke and one sector each side",
-		Vector2(w / 2.0 + 24.0, legend.get_center().y + 15.0), 23,
+		Vector2(w / 2.0 + 24.0, legend.get_center().y + 15.0), 24,
 		Color(0.80, 0.95, 0.85), false)
 	_draw_meadow(c)
 	# neighbour highlight threads under the caps
@@ -636,14 +636,14 @@ func draw_game(c: Control) -> void:
 	var mode_text: Array = ["REVEAL mode — tap a mushroom",
 		"FLAG mode — mark suspected poison",
 		"TEST mode — spore tests left: %d" % tests]
-	dtext(c, str(mode_text[mode]), Vector2(w / 2.0, mode_y), 26,
+	dtext(c, str(mode_text[mode]), Vector2(w / 2.0, mode_y), 27,
 		Color(0.94, 1.0, 0.95))
 	for i in 3:
 		_draw_btn(c, i)
 	rrect(c, Rect2(w / 2.0 - 270.0, H() - 160.0, 540.0, 44.0), 22,
 		Color(0.05, 0.20, 0.15, 0.82), Color(1, 1, 1, 0.20), 2)
 	dtext(c, "Tap a clue: see its neighbours",
-		Vector2(w / 2.0, H() - 138.0), 25,
+		Vector2(w / 2.0, H() - 138.0), 26,
 		Color(0.90, 0.98, 0.92, 0.97), false)
 
 func _draw_meadow(c: Control) -> void:
@@ -714,7 +714,7 @@ func _draw_btn(c: Control, i: int) -> void:
 	var active: bool = mode == i
 	var base: Color = Color(0.08, 0.28, 0.21, 0.95)
 	if active:
-		base = [Color(0.14, 0.58, 0.42), Color(0.82, 0.34, 0.28),
+		base = [Color(0.09, 0.46, 0.33), Color(0.74, 0.26, 0.21),
 			Color(0.42, 0.32, 0.72)][i]
 	rrect(c, rect, 24, base, Color(1, 1, 1, 0.75 if active else 0.35),
 		3 if active else 2)
@@ -746,7 +746,7 @@ func _draw_btn(c: Control, i: int) -> void:
 		c.draw_circle(fp + Vector2(7, -14), 3.2,
 			Color(0.72, 0.45, 1.0))
 		dtext(c, "TEST x%d" % tests, ctr + Vector2(36.0, 0), 31,
-			Color.WHITE if tests > 0 else Color(1, 1, 1, 0.55))
+			Color.WHITE if tests > 0 else Color(1, 1, 1, 0.75))
 
 # ---------------------------------------------------------------- bot
 func selftest_step(i: int) -> void:
@@ -886,12 +886,12 @@ func draw_motif_art(c: Control, center: Vector2, bob: float) -> void:
 			# revealed spore-count badge
 			var mrl_bp: Vector2 = mrl_ctr \
 				+ Vector2(0, -mrl_r * 0.30)
-			c.draw_circle(mrl_bp, 13.0,
+			c.draw_circle(mrl_bp, 15.0,
 				Color(0.98, 0.96, 0.88))
-			c.draw_arc(mrl_bp, 13.0, 0, TAU, 24,
-				Color(0.90, 0.48, 0.10), 3.5, true)
-			dtext(c, "3", mrl_bp, 21,
-				Color(0.90, 0.48, 0.10))
+			c.draw_arc(mrl_bp, 15.0, 0, TAU, 24,
+				Color(0.68, 0.32, 0.04), 3.5, true)
+			dtext(c, "3", mrl_bp, 23,
+				Color(0.68, 0.32, 0.04))
 	# clearing stones, sprout and fireflies
 	for mrl_st in 7:
 		var mrl_sta: float = float(mrl_st) * TAU / 7.0 + 0.4

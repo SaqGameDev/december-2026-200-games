@@ -642,9 +642,6 @@ func draw_game(c: Control) -> void:
 					Vector2(cell_px - 7, cell_px - 7)]:
 				c.draw_circle(rect.position + corner, 2.6,
 					Color(0.55, 0.56, 0.60, 0.8))
-			if p == start_cell:
-				dtext(c, "START", _center(p) + Vector2(0, cell_px * 0.30),
-					14, Color(1, 1, 1, 0.70))
 	# gear rooms: big turning gear, open-side pips, telegraph ghosts
 	var telegraph := phase_t <= 1.1
 	for g in gears:
@@ -698,9 +695,6 @@ func draw_game(c: Control) -> void:
 		else:
 			c.draw_arc(sp, cell_px * 0.09, 0, TAU, 18,
 				Color(1, 1, 1, 0.45), 3.0, true)
-	dtext(c, "EXIT" if unlocked else "LOCK",
-		ec + Vector2(0, cell_px * 0.20), 19 if unlocked else 16,
-		Color(0.55, 1.0, 0.62) if unlocked else Color(1, 1, 1, 0.65))
 	# cog pickups
 	for p in cogs.keys():
 		_draw_cog_pickup(c, _center(p), cell_px * 0.92)
@@ -718,6 +712,21 @@ func draw_game(c: Control) -> void:
 			if x == cols - 1:
 				_draw_edge(c, p, 1, tl + Vector2(cell_px, 0),
 					tl + Vector2(cell_px, cell_px))
+	# START / EXIT labels last (after walls), on dark pills wider
+	# than the smallest cell (60.9px), clamped inside the board
+	var start_c := _center(start_cell) + Vector2(0, cell_px * 0.30)
+	start_c.x = clampf(start_c.x, board.position.x + 56.0,
+		board.position.x + board.size.x - 56.0)
+	rrect(c, Rect2(start_c - Vector2(50, 18), Vector2(100, 36)), 18,
+		Color(0.08, 0.09, 0.13, 0.92))
+	dtext(c, "START", start_c, 24, Color.WHITE)
+	var exit_c := ec + Vector2(0, cell_px * 0.20)
+	exit_c.x = clampf(exit_c.x, board.position.x + 50.0,
+		board.position.x + board.size.x - 50.0)
+	rrect(c, Rect2(exit_c - Vector2(44, 18), Vector2(88, 36)), 18,
+		Color(0.08, 0.09, 0.13, 0.92))
+	dtext(c, "EXIT" if unlocked else "LOCK", exit_c, 24,
+		Color(0.55, 1.0, 0.62) if unlocked else Color.WHITE)
 	_draw_player(c, _pos_px(player_pos), cell_px * 0.92)
 	# status strip: gear countdown is the headline
 	var strip_y := board.position.y + board.size.y + 12.0
@@ -729,7 +738,7 @@ func draw_game(c: Control) -> void:
 		status = "WINDING UP — turn imminent!"
 	if msg_t > 0.0 and msg != "" and phase_t > 1.1:
 		status = msg
-	dtext(c, status, Vector2(base_w() / 2.0, strip_y + 23), 25, Color.WHITE)
+	dtext(c, status, Vector2(base_w() / 2.0, strip_y + 23), 27, Color.WHITE)
 	# countdown bar
 	var frac := clampf(phase_t / period, 0.0, 1.0)
 	rrect(c, Rect2(24, strip_y + 52, base_w() - 48, 12), 6,
@@ -929,7 +938,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		else:
 			c.draw_arc(cwm_sp, 6.0, 0, TAU, 16,
 				Color(1, 1, 1, 0.55), 2.5, true)
-	dtext(c, "EXIT", cwm_door + Vector2(0, 14), 17,
+	dtext(c, "EXIT", cwm_door + Vector2(0, 14), 20,
 		Color(0.55, 1.0, 0.62))
 	# little automaton with wind-up key, bottom left start
 	var cwm_p := center + Vector2(-157, 108)

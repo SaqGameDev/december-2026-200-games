@@ -964,8 +964,10 @@ func draw_status(c: Control) -> void:
         rrect(c, Rect2(bar.position,
             Vector2(maxf(26.0, bar.size.x * frac), bar.size.y)),
             13, accent2())
+        rrect(c, Rect2(W() * 0.5 - 76.0, 162.0, 152.0, 26.0), 13,
+            Color(0.03, 0.14, 0.09, 0.82))
         dtext(c, "VINE %d" % int(vine_len),
-            Vector2(W() * 0.5, 175.0), 24, Color.WHITE)
+            Vector2(W() * 0.5, 175.0), 26, Color.WHITE)
 
 func draw_controls(c: Control) -> void:
     var lr: Rect2 = left_rect()
@@ -976,17 +978,17 @@ func draw_controls(c: Control) -> void:
     var dr: Rect2 = down_rect()
     var grab_ready: bool = mode == MODE_SWING \
         or nearest_vine() >= 0
-    rrect(c, lr, 24, accent().darkened(0.12) if held_left
+    rrect(c, lr, 24, Color(0.62, 0.42, 0.08) if held_left
         else panel_col(), Color(1, 1, 1, 0.65), 3)
-    rrect(c, rr, 24, accent().darkened(0.12) if held_right
+    rrect(c, rr, 24, Color(0.62, 0.42, 0.08) if held_right
         else panel_col(), Color(1, 1, 1, 0.65), 3)
-    rrect(c, gr, 24, accent2().darkened(0.10) if grab_ready
+    rrect(c, gr, 24, accent2().darkened(0.38) if grab_ready
         else panel_col(), Color(1, 1, 1, 0.75), 3)
-    rrect(c, cr, 24, Color(0.82, 0.30, 0.20) if mode == MODE_SWING
+    rrect(c, cr, 24, Color(0.74, 0.24, 0.16) if mode == MODE_SWING
         else panel_col(), Color(1, 1, 1, 0.75), 3)
-    rrect(c, ur, 24, accent().darkened(0.12) if held_up
+    rrect(c, ur, 24, Color(0.62, 0.42, 0.08) if held_up
         else panel_col(), Color(1, 1, 1, 0.65), 3)
-    rrect(c, dr, 24, accent().darkened(0.12) if held_down
+    rrect(c, dr, 24, Color(0.62, 0.42, 0.08) if held_down
         else panel_col(), Color(1, 1, 1, 0.65), 3)
     dtext(c, "◀", lr.get_center(), 52, Color.WHITE)
     dtext(c, "▶", rr.get_center(), 52, Color.WHITE)
@@ -995,12 +997,12 @@ func draw_controls(c: Control) -> void:
     dtext(c, "CUT", cr.get_center(), 40, Color.WHITE)
     dtext(c, "▲", ur.get_center() + Vector2(0, -16), 40,
         Color.WHITE)
-    dtext(c, "SHORT", ur.get_center() + Vector2(0, 30), 24,
-        Color(1, 1, 1, 0.9))
+    dtext(c, "SHORT", ur.get_center() + Vector2(0, 30), 26,
+        Color.WHITE)
     dtext(c, "▼", dr.get_center() + Vector2(0, -16), 40,
         Color.WHITE)
-    dtext(c, "LONG", dr.get_center() + Vector2(0, 30), 24,
-        Color(1, 1, 1, 0.9))
+    dtext(c, "LONG", dr.get_center() + Vector2(0, 30), 26,
+        Color.WHITE)
 
 # ---------------------------------------------------------------- bot
 # Plays the swing loop for real: runs the branch, grabs the vine

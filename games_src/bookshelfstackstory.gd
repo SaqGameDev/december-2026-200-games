@@ -40,9 +40,9 @@ const CHIP_RECT := Rect2(512, 106, 168, 76)
 
 var genre_names := ["Mystery", "Romance", "Sci-Fi", "History", "Poetry"]
 var genre_cols: Array[Color] = [
-	Color(0.45, 0.30, 0.72), Color(0.88, 0.36, 0.52),
-	Color(0.16, 0.62, 0.66), Color(0.85, 0.55, 0.20),
-	Color(0.32, 0.66, 0.38)]
+	Color(0.42, 0.27, 0.68), Color(0.70, 0.20, 0.36),
+	Color(0.07, 0.44, 0.49), Color(0.62, 0.34, 0.09),
+	Color(0.16, 0.46, 0.24)]
 var genre_widths := [332.0, 302.0, 352.0, 362.0, 288.0]
 
 func game_config() -> Dictionary:
@@ -416,7 +416,7 @@ func _draw_book(c: Control, cx: float, cy: float, genre: int,
 	_draw_genre_icon(c, Vector2(cx - w / 2.0 + 66.0, cy), genre, 15.0,
 		Color(0.98, 0.94, 0.84))
 	# genre name + title lines, offset by seed so spines differ
-	dtext(c, genre_names[genre], Vector2(cx - 6.0, cy - 1.0), 27,
+	dtext(c, genre_names[genre], Vector2(cx - 6.0, cy - 1.0), 28,
 		Color(0.98, 0.94, 0.84))
 	var line_off := float(seed_v % 5) * 7.0
 	for k in 2:
@@ -533,7 +533,7 @@ func _draw_panel(c: Control) -> void:
 	var w := W()
 	rrect(c, Rect2(28, 98, w - 56, 92), 24, panel_col(),
 		Color(1, 1, 1, 0.22), 2)
-	dtext(c, "LEAN", Vector2(74, 128), 27, ink())
+	dtext(c, "LEAN", Vector2(74, 128), 28, ink())
 	var gx := 116.0
 	var gw := 220.0
 	var gy := 116.0
@@ -554,7 +554,7 @@ func _draw_panel(c: Control) -> void:
 			else Color(1, 1, 1, 0.22)
 		c.draw_polygon(heart_points(hp, 17.0), PackedColorArray([hcol]))
 	# second row: genre run pips + held bookmarks
-	dtext(c, "Run", Vector2(74, 166), 26, ink())
+	dtext(c, "Run", Vector2(74, 166), 27, ink())
 	var run := _run_count()
 	var pips := run % 3
 	var run_col: Color = genre_cols[_top_genre()] if _top_genre() >= 0 \
@@ -566,7 +566,7 @@ func _draw_panel(c: Control) -> void:
 		c.draw_circle(pp, 14.0, pcol)
 		c.draw_arc(pp, 14.0, 0, TAU, 24, Color(1, 1, 1, 0.55), 2.5, true)
 	if _top_genre() >= 0:
-		dtext(c, genre_names[_top_genre()], Vector2(292, 166), 26, ink())
+		dtext(c, genre_names[_top_genre()], Vector2(292, 166), 27, ink())
 	for i in 3:
 		var rp := Vector2(392.0 + float(i) * 40.0, 150.0)
 		var rcol := accent2() if i < bookmarks else Color(1, 1, 1, 0.18)
@@ -577,14 +577,14 @@ func _draw_panel(c: Control) -> void:
 	# next-book preview chip: tap to swap with the sliding book
 	var chip_col := Color(0, 0, 0, 0.45)
 	if swap_flash > 0.0:
-		chip_col = Color(accent2(), 0.45)
+		chip_col = Color(accent2(), 0.28)
 	rrect(c, CHIP_RECT, 18, chip_col, Color(1, 1, 1, 0.55), 2)
 	rrect(c, Rect2(CHIP_RECT.position + Vector2(12, 12), Vector2(88, 34)), 7,
 		genre_cols[next_genre], genre_cols[next_genre].darkened(0.35), 2)
 	_draw_genre_icon(c, CHIP_RECT.position + Vector2(56, 29), next_genre,
 		13.0, Color(0.98, 0.94, 0.84))
-	dtext(c, "NEXT", CHIP_RECT.position + Vector2(134, 30), 22, ink())
-	dtext(c, "tap = swap", CHIP_RECT.position + Vector2(84, 63), 23,
+	dtext(c, "NEXT", CHIP_RECT.position + Vector2(130, 30), 24, ink())
+	dtext(c, "tap = swap", CHIP_RECT.position + Vector2(84, 63), 24,
 		accent2())
 
 func draw_game(c: Control) -> void:
@@ -630,7 +630,9 @@ func draw_game(c: Control) -> void:
 		_draw_book(c, pcx, piece_y + BOOK_H / 2.0, cur_genre, 0.0,
 			drops_made * 3, false)
 		if stabilise_t > 0.0:
-			dtext(c, "BOOKMARKED", Vector2(pcx, piece_y - 28.0), 28, accent2())
+			rrect(c, Rect2(pcx - 130.0, piece_y - 49.0, 260.0, 42.0), 21,
+				Color(0, 0, 0, 0.55))
+			dtext(c, "BOOKMARKED", Vector2(pcx, piece_y - 28.0), 30, accent2())
 	# falling books (rotation resets the shake transform)
 	for f in falling:
 		c.draw_set_transform(Vector2(float(f["cx"]), float(f["y"])),
@@ -678,9 +680,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 					float(bks_row * 7 + bks_b * 3 + bks_side * 11)
 					* 2.39)) * 5.0
 				var bks_cols: Array[Color] = [
-					Color(0.45, 0.30, 0.72), Color(0.88, 0.36, 0.52),
-					Color(0.16, 0.62, 0.66), Color(0.85, 0.55, 0.20),
-					Color(0.32, 0.66, 0.38)]
+					Color(0.42, 0.27, 0.68), Color(0.70, 0.20, 0.36),
+					Color(0.07, 0.44, 0.49), Color(0.62, 0.34, 0.09),
+					Color(0.16, 0.46, 0.24)]
 				rrect(c, Rect2(center + Vector2(bks_bx,
 					bks_ry + 8.0), Vector2(bks_bw, 48)), 3,
 					bks_cols[(bks_row + bks_b + bks_side * 2) % 5]
@@ -703,9 +705,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		[1, 6.0], [1, 0.0]]
 	var bks_names: Array = ["Mystery", "Romance", "Sci-Fi",
 		"History", "Poetry"]
-	var bks_gcols: Array[Color] = [Color(0.45, 0.30, 0.72),
-		Color(0.88, 0.36, 0.52), Color(0.16, 0.62, 0.66),
-		Color(0.85, 0.55, 0.20), Color(0.32, 0.66, 0.38)]
+	var bks_gcols: Array[Color] = [Color(0.42, 0.27, 0.68),
+		Color(0.70, 0.20, 0.36), Color(0.07, 0.44, 0.49),
+		Color(0.62, 0.34, 0.09), Color(0.16, 0.46, 0.24)]
 	var bks_widths: Array = [252.0, 230.0, 268.0, 276.0, 220.0]
 	var bks_y: float = 118.0
 	for bks_i in bks_specs.size():
@@ -724,7 +726,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 			Vector2(bks_cx - bks_w / 2.0 + 16, bks_cy + 13),
 			Color(1.0, 0.85, 0.45, 0.85), 4.0, true)
 		dtext(c, str(bks_names[bks_g]),
-			Vector2(bks_cx - 4, bks_cy - 1), 23,
+			Vector2(bks_cx - 4, bks_cy - 1), 25,
 			Color(0.98, 0.94, 0.84))
 		if bks_i == bks_specs.size() - 1:
 			var bks_rx: float = bks_cx + bks_w * 0.30
@@ -753,7 +755,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		bks_gcols[1], bks_gcols[1].darkened(0.35), 3)
 	c.draw_polygon(heart_points(Vector2(bks_pcx - 82, bks_pcy), 14),
 		PackedColorArray([Color(0.98, 0.94, 0.84)]))
-	dtext(c, "Romance", Vector2(bks_pcx - 4, bks_pcy - 1), 23,
+	dtext(c, "Romance", Vector2(bks_pcx - 4, bks_pcy - 1), 25,
 		Color(0.98, 0.94, 0.84))
 	# shelf plank, rug and sleeping cat
 	rrect(c, Rect2(center + Vector2(-168, 118), Vector2(336, 20)), 7,

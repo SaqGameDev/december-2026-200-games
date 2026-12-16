@@ -330,10 +330,10 @@ func draw_game(c: Control) -> void:
 	var band_y := [WATER_TOP, 360.0, 510.0, h]
 	for i in 3:
 		c.draw_rect(Rect2(-ox(), band_y[i], w + 2.0 * ox(), band_y[i + 1] - band_y[i] + (oy() if i == 2 else 0.0)), bands[i])  # stretch bands to edges
-		rrect(c, Rect2(w - 142, (band_y[i] + band_y[i + 1]) / 2.0 - 19.0, 126, 38),
-			18, Color(0, 0, 0, 0.40))
-		dtext(c, ZONE_NAMES[i], Vector2(w - 79, (band_y[i] + band_y[i + 1]) / 2.0),
-			21, Color(1, 1, 1, 0.92))
+		rrect(c, Rect2(w - 190, (band_y[i] + band_y[i + 1]) / 2.0 - 21.0, 178, 42),
+			21, Color(0, 0, 0, 0.55))
+		dtext(c, ZONE_NAMES[i], Vector2(w - 101, (band_y[i] + band_y[i + 1]) / 2.0),
+			25, Color(1, 1, 1, 0.95))
 	# gentle wave glints
 	for i in 40:
 		var wy := WATER_TOP + 18.0 + fmod(float(i) * 67.9, h - WATER_TOP - 36.0)
@@ -412,14 +412,14 @@ func draw_game(c: Control) -> void:
 		_fish_shape(c, Vector2(60.0 + float(i) * 42.0, 116.0), 16.0,
 			accent() if i < caught else Color(1, 1, 1, 0.35), 1.0, time_alive * 4.0)
 	rrect(c, Rect2(374, 92, 300, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "LAMP", Vector2(424, 116), 23, Color.WHITE)
+	dtext(c, "LAMP", Vector2(424, 116), 26, Color.WHITE)
 	rrect(c, Rect2(472, 104, 184, 24), 12, Color(1, 1, 1, 0.20))
 	var bcol := accent()
 	if battery < 28.0:
 		bcol = Color(0.95, 0.38, 0.32)
 	rrect(c, Rect2(472, 104, 184.0 * clampf(battery / 100.0, 0.0, 1.0), 24), 12, bcol)
 	rrect(c, Rect2(694, 92, 252, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "In light: %d" % gather, Vector2(820, 116), 25,
+	dtext(c, "In light: %d" % gather, Vector2(820, 116), 27,
 		accent2() if gather >= 5 else Color.WHITE)
 	if msg_t > 0.0 and msg != "":
 		var mw := minf(640.0, 60.0 + float(msg.length()) * 15.0)

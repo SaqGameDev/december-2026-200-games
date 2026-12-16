@@ -46,7 +46,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Mountain Trail Slider",
 		"subtitle": "Slide the trail. Reach the summit.",
-		"howto": "Tap a trail tile next to the empty gap to slide it in. Every tile carries a piece of path — straights, corners, T-junctions, crossroads, bridges and dead ends.\n\nThere is no picture to copy. You win the moment one continuous trail runs from base camp at the bottom to the summit flag at the top, by any route you can build.\n\nThe trail already linked to base camp glows gold, so you can see how far your route reaches. Higher peaks are bigger, and grey rock tiles never move. Undo is free, Hint lights the next slide, and beating par earns a bonus.",
+		"howto": "Tap a trail tile next to the empty gap to slide it in. Every tile carries a piece of path — straights, corners, T-junctions, crossroads, bridges and dead ends.\n\nThere is no picture to copy. You win the moment one continuous trail runs from base camp at the bottom to the summit flag at the top, by any route you can build.\n\nThe trail linked to base camp glows gold. Higher peaks are bigger; grey rocks never move. Undo refunds a move (score -5); Hint x3 lights the next slide (score -25).",
 		"hint": "Slide tiles — link camp to summit",
 		"motif": "mountaintrail",
 		"has_levels": true,
@@ -439,7 +439,7 @@ func _after_slide() -> void:
 	else:
 		add_score(5)
 	if moves >= move_limit:
-		game_over(false, "Out of moves — the trail reached %d%% of the peak. Undo is free, try again!" % _trail_pct())
+		game_over(false, "Out of moves — the trail reached %d%% of the peak. Undo refunds moves!" % _trail_pct())
 
 func hud_text() -> String:
 	return "Lv %d Trail %d%%" % [level, _trail_pct()]

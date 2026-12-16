@@ -36,7 +36,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Soda Bubble Factory",
 		"subtitle": "Pop the fizz. Mind the pressure.",
-		"howto": "Drag to aim, release to shoot. Match 3 or more bubbles of a flavour to pop them — cherry, orange, lemon, lime and grape.\n\nThe whole field is fizzy and floats up inside the bottle. Every few shots the fizz pushes it higher, and a shot that pops nothing shakes the bottle, so pressure jumps extra. Popping big groups vents pressure and the field drops back down, and cut-off bubbles float up and burst for bonus points.\n\nReach the score target to seal the cap before the bubbles cross the cap line and the bottle blows!",
+		"howto": "Drag to aim, release to shoot. Match 3 or more bubbles of a flavour to pop them — cherry, orange, lemon, lime and grape.\n\nThe whole field is fizzy and floats up inside the bottle. Every few shots the fizz pushes it higher, and a shot that pops nothing shakes the bottle, so pressure jumps extra. Popping big groups vents pressure and the field drops back down, and cut-off bubbles float up and burst for bonus points.\n\nYou have 30 shots: reach the score target — or clear the bottle — to seal the cap before pressure hits 100% and it blows!",
 		"hint": "Drag to aim — big pops vent fizz",
 		"motif": "sodabottle",
 		"has_levels": true,
@@ -75,7 +75,9 @@ func reset_game() -> void:
 	shake_t = 0.0
 	types = mini(3 + int((level - 1) / 2), 5)
 	var start_rows: int = mini(7 + int((level - 1) / 2), 9)
-	score_target = 3200 + (level - 1) * 500
+	# Patch9 fresh-eyes: old target (3200+500/level, unbounded) exceeded the
+	# theoretical max score (~40 x every bubble that can exist) from L2.
+	score_target = 1900 + mini(level - 1, 4) * 175
 	shots_limit = 30
 	var r := RandomNumberGenerator.new()
 	r.seed = 7070 + level * 104729
@@ -405,7 +407,7 @@ func draw_game(c: Control) -> void:
 	rrect(c, bar, 20, panel_col(), Color(1, 1, 1, 0.30), 2)
 	dtext(c, "Target %d  •  Shots %d" % [score_target, maxi(0, shots_limit - shots)],
 		Vector2(W() / 2.0, bar.position.y + 24.0), 28, ink())
-	var meter := Rect2(bar.position + Vector2(26, 46), Vector2(bar.size.x - 216, 20))
+	var meter := Rect2(bar.position + Vector2(26, 46), Vector2(bar.size.x - 264, 20))
 	rrect(c, meter, 10, Color(0.10, 0.12, 0.26), Color(1, 1, 1, 0.4), 2)
 	var pf: float = clampf(pressure / 100.0, 0.0, 1.0)
 	var pcol: Color = Color(0.35, 0.90, 0.55).lerp(Color(0.98, 0.30, 0.25), pf)
@@ -413,8 +415,8 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(meter.position + Vector2(3, 3),
 			Vector2((meter.size.x - 6.0) * pf, meter.size.y - 6.0)), 8, pcol)
 	dtext(c, "PRESSURE %d%%" % int(round(pressure)),
-		Vector2(bar.position.x + bar.size.x - 96.0, bar.position.y + 56.0),
-		22, pcol)
+		Vector2(bar.position.x + bar.size.x - 108.0, bar.position.y + 56.0),
+		24, pcol.lightened(0.25))
 	# The bottle: neck, shoulders, body, cap.
 	var neck_hw: float = 92.0
 	var cxm: float = W() / 2.0 + wobble
@@ -463,7 +465,9 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(x, cap_y), Vector2(minf(x + 24.0, cxm + neck_hw + 30.0), cap_y),
 			Color(1.0, 0.42, 0.36, 0.9), 4.0, true)
 		x += 40.0
-	dtext(c, "CAP LINE", Vector2(cxm + neck_hw + 86.0, cap_y), 23,
+	rrect(c, Rect2(cxm + neck_hw + 11.0, cap_y - 18.0, 150.0, 36.0), 18,
+		Color(0, 0, 0, 0.55))
+	dtext(c, "CAP LINE", Vector2(cxm + neck_hw + 86.0, cap_y), 26,
 		Color(1.0, 0.58, 0.50))
 	# Bubbles.
 	for k in grid.keys():
@@ -498,8 +502,8 @@ func draw_game(c: Control) -> void:
 	c.draw_circle(sh + dir * 62.0, 13.0, accent())
 	if flying.is_empty():
 		_draw_bubble(c, sh, current, cell * 0.47)
-		dtext(c, flavour_names[current], sh + Vector2(0, -cell * 0.78), 25,
-			bubble_cols[current].lightened(0.25))
+		dtext(c, flavour_names[current], sh + Vector2(0, -cell * 0.78), 27,
+			bubble_cols[current].lightened(0.45))
 	# Next bubble + shots left.
 	var next_pos := Vector2(sh.x + 202.0, sh.y + 40.0)
 	rrect(c, Rect2(next_pos + Vector2(-46, -46), Vector2(92, 104)), 22,
@@ -510,7 +514,7 @@ func draw_game(c: Control) -> void:
 	dtext(c, "Shots", left_pos + Vector2(0, -42), 26, Color(1, 1, 1, 0.88), false)
 	dtext(c, str(maxi(0, shots_limit - shots)), left_pos + Vector2(0, 4), 52,
 		Color(1.0, 0.62, 0.55) if shots_limit - shots <= 5 else ink())
-	dtext(c, "left", left_pos + Vector2(0, 46), 24, Color(1, 1, 1, 0.75), false)
+	dtext(c, "left", left_pos + Vector2(0, 46), 26, Color(1, 1, 1, 0.95), false)
 
 func selftest_step(i: int) -> void:
 	# Bot: every 8 steps, simulate reachable landing cells and shoot

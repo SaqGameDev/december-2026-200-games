@@ -225,7 +225,7 @@ func _cook_color(v: float) -> Color:
 	return stops[stops.size() - 1]
 
 func _meter(c: Control, x: float, y: float, v: float, label: String) -> void:
-	dtext(c, label, Vector2(x + 24.0, y), 19, Color(1, 1, 1, 0.85))
+	dtext(c, label, Vector2(x + 22.0, y), 22, Color.WHITE)
 	var bx := x + 52.0
 	var bw := 118.0
 	rrect(c, Rect2(bx, y - 10.0, bw, 20.0), 10, Color(0, 0, 0, 0.45))
@@ -334,11 +334,11 @@ func draw_game(c: Control) -> void:
 		var sr := _serve_rect(i)
 		var ready := down >= GOLD_LO and down <= GOLD_HI \
 			and float(s["up"]) >= GOLD_LO and float(s["up"]) <= GOLD_HI
-		rrect(c, sr, 24, Color(0.20, 0.68, 0.34) if ready else Color(0.30, 0.34, 0.42),
+		rrect(c, sr, 24, Color(0.12, 0.50, 0.23) if ready else Color(0.30, 0.34, 0.42),
 			accent2() if ready else Color(1, 1, 1, 0.35), 3)
 		dtext(c, "SERVE", sr.get_center() + Vector2(0, -14), 30, Color.WHITE)
 		dtext(c, "golden!" if ready else "tap = turn", sr.get_center() + Vector2(0, 22),
-			21, Color(1, 1, 1, 0.9))
+			23, Color.WHITE)
 	# campfire: stone ring, logs, leaning flames
 	for i in 9:
 		var a := float(i) / 9.0 * TAU
@@ -372,10 +372,10 @@ func draw_game(c: Control) -> void:
 			Color(1.0, 0.76, 0.34, 1.0 - t))
 	# wind banner + served/strikes pills
 	rrect(c, Rect2(24, 92, 330, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "Served %d/%d" % [served, target_served], Vector2(132, 116), 25, Color.WHITE)
+	dtext(c, "Served %d/%d" % [served, target_served], Vector2(132, 116), 27, Color.WHITE)
 	for i in 3:
 		dtext(c, "X", Vector2(252.0 + float(i) * 36.0, 116), 28,
-			Color(1, 0.45, 0.4) if i < strikes else Color(1, 1, 1, 0.35))
+			Color(1, 0.45, 0.4) if i < strikes else Color(1, 1, 1, 0.55))
 	var wind_text := "Calm fire"
 	var wind_col := Color(1, 1, 1, 0.9)
 	if wind_state == 1:
@@ -385,11 +385,11 @@ func draw_game(c: Control) -> void:
 		wind_text = "GUST! COOKING x2 " + ("»»" if wind_dir > 0.0 else "««")
 		wind_col = Color(1, 0.55, 0.42)
 	rrect(c, Rect2(374, 92, 380, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, wind_text, Vector2(564, 116), 25, wind_col)
+	dtext(c, wind_text, Vector2(564, 116), 27, wind_col)
 	if msg_t > 0.0 and msg != "":
-		var mw := minf(620.0, 60.0 + float(msg.length()) * 15.0)
+		var mw := minf(620.0, 60.0 + float(msg.length()) * 16.0)
 		rrect(c, Rect2(24, h - 60, mw, 48), 22, Color(0, 0, 0, 0.55))
-		dtext(c, msg, Vector2(24.0 + mw / 2.0, h - 36), 26, Color.WHITE)
+		dtext(c, msg, Vector2(24.0 + mw / 2.0, h - 36), 27, Color.WHITE)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func selftest_step(_i: int) -> void:

@@ -179,7 +179,7 @@ func _sort_into(f: Dictionary, bin_i: int, _pos: Vector2) -> void:
 		var pts := 50 + mini(combo - 1, 10) * 5
 		add_score(pts, Vector2(target.x, rect.position.y - 26.0), accent())
 		if combo > 0 and combo % 6 == 0:
-			popup(Vector2(720.0 / 2.0, 764.0), "Combo x%d!" % combo, accent2())
+			popup(Vector2(720.0 / 2.0, 764.0), "Combo %d!" % combo, accent2())
 			sfx("success", 1.15)
 		else:
 			sfx("collect", 0.95 + mini(combo, 10) * 0.04)

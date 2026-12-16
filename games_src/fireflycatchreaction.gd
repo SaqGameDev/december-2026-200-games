@@ -387,9 +387,12 @@ func _draw_jar(c: Control) -> void:
 		var tw: float = 0.6 + 0.4 * sin(clock * 4.0 + float(i) * 1.7)
 		c.draw_circle(jar.position + Vector2(dx, dy), 6.5,
 			Color(1.0, 0.88, 0.40, 0.55 + 0.45 * tw))
+	rrect(c, Rect2(jar.get_center().x - 52.0,
+		jar.position.y + jar.size.y + 7.0, 104.0, 34.0), 17,
+		Color(0.03, 0.06, 0.08, 0.78))
 	dtext(c, "JAR %d" % total_caught,
 		Vector2(jar.get_center().x, jar.position.y + jar.size.y + 24.0),
-		21, Color(1.0, 0.92, 0.60, 0.95))
+		25, Color(1.0, 0.92, 0.60))
 
 # Patch Pass 4 viewport: fixed 720x1280 scene centred on tall/tablet
 # screens. draw_game draws at +_scene_off(), press/drag/release subtract
@@ -475,8 +478,11 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(bar.position + Vector2(3, 3),
 			Vector2((bar.size.x - 6.0) * frac, bar.size.y - 6.0)),
 			15, tcol)
+	# dark pill over the fill: white was CR 1.76 on the green fill
+	rrect(c, Rect2(bar.get_center() - Vector2(112, 17), Vector2(224, 34)),
+		17, Color(0, 0, 0, 0.62))
 	dtext(c, "Dusk in %.0fs" % maxf(timer, 0.0), bar.get_center(),
-		22, Color(1, 1, 1, 0.98))
+		26, Color.WHITE)
 	# info pill above the hint strip: combo + scare meter
 	rrect(c, Rect2(w / 2 - 300, 1088, 600, 52), 24,
 		Color(0, 0, 0, 0.45))

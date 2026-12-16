@@ -447,7 +447,8 @@ func draw_game(c: Control) -> void:
 	# goal card
 	rrect(c, Rect2(28, 96, 720.0 - 56, 192), 26, panel_col(), Color(1, 1, 1, 0.22), 2)
 	_draw_bottle(c, Vector2(112, 186), goal_tier, 86.0, 0)
-	dtext(c, tier_names[goal_tier], Vector2(112, 262), 25, tier_cols[goal_tier])
+	dtext(c, tier_names[goal_tier], Vector2(112, 262), 27,
+		tier_cols[goal_tier].lightened(0.20))
 	dtext(c, "Brew a %s" % tier_full[goal_tier], Vector2(720.0 / 2 + 52, 146), 36, ink())
 	dtext(c, "Best: %s  •  Target %d pts" % [tier_names[best_tier], target_score],
 		Vector2(720.0 / 2 + 52, 198), 29, Color(1, 1, 1, 0.88), false)
@@ -481,10 +482,13 @@ func draw_game(c: Control) -> void:
 					Color(1.0, 0.40, 0.35) if timer > 0 else tier_cols[tier],
 					4 if timer > 0 else 3)
 				_draw_bottle(c, ctr - Vector2(0, cell * 0.10 * pop), tier, cell * 0.62 * pop, timer)
-				dtext(c, tier_names[tier], ctr + Vector2(0, cell * 0.38), 23, Color(1, 1, 1, 0.92))
+				# reg 26 fits the 118px tile; 8-char names reg 24
+				dtext(c, tier_names[tier], ctr + Vector2(0, cell * 0.38),
+					26 if tier_names[tier].length() <= 7 else 24,
+					Color.WHITE, false)
 				var pip := Vector2(rect.position.x + 20, rect.position.y + 20)
-				c.draw_circle(pip, 15.0, Color(0, 0, 0, 0.45))
-				dtext(c, str(tier), pip, 21, tier_cols[tier])
+				c.draw_circle(pip, 17.0, Color(0, 0, 0, 0.55))
+				dtext(c, str(tier), pip, 24, tier_cols[tier].lightened(0.35))
 	# tool buttons
 	var labels := ["↩ Undo (%d)" % undo_left, "⚗ Transmute (%d)" % transmute_left,
 		"✦ Vanish (%d)" % vanish_left]

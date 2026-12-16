@@ -40,7 +40,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Train Track Rhythm",
 		"subtitle": "Tap the clickety-clack. Blow the whistle.",
-		"howto": "Your train rolls along an endless line and the rails scroll beneath it. Tap anywhere on the track at the exact moment a glowing rail joint crosses the marker post — joints come in clickety-clack pairs, so tap twice in quick succession, then wait for the next pair.\n\nThe train speeds up as the journey goes on, so the pairs arrive faster and faster. When a station sign rolls past, a whistle note sounds: tap the big WHISTLE button as the sign crosses the marker.\n\nPerfect taps build your combo multiplier. Missed joints and missed whistles shake the passengers and drain composure — empty it and the train derails. Reach the final station to clear the level.",
+		"howto": "Your train rolls along an endless line and the rails scroll beneath it. Tap anywhere on the track at the exact moment a glowing rail joint crosses the marker post — joints come in clickety-clack pairs, so tap twice in quick succession, then wait for the next pair.\n\nThe train speeds up as the journey goes on, so the pairs arrive faster and faster. When a station sign rolls past, a whistle note sounds: tap the big WHISTLE button as the sign crosses the marker.\n\nHits build your combo multiplier; perfect taps score most. Missed notes and off-beat taps drain composure — empty it and the train derails. Reach the final station to clear the level.",
 		"hint": "Tap as each joint crosses the post",
 		"motif": "traintrackrhythm",
 		"has_levels": true,
@@ -340,6 +340,14 @@ func draw_game(c: Control) -> void:
 		c.draw_circle(ppos, float(pd["r"]) + pt * 26.0,
 			Color(1, 1, 1, 0.55 * (1.0 - pt / 1.1)))
 	_draw_train(c)
+	# marker post redrawn over the train: at x=330 the locomotive covered
+	# the original, hiding the exact tap point (Pass 9 fresh-eyes)
+	c.draw_line(Vector2(mx, rail_y + 40), Vector2(mx, rail_y - 118), Color(0.92, 0.30, 0.26), 8.0, true)
+	c.draw_polygon(PackedVector2Array([Vector2(mx, rail_y - 140),
+		Vector2(mx + 44, rail_y - 122), Vector2(mx, rail_y - 104)]),
+		PackedColorArray([Color(0.92, 0.30, 0.26)]))
+	c.draw_arc(Vector2(mx, rail_y + 6), ring_r, 0, TAU, 36,
+		Color(1.0, 0.95, 0.60, 0.45 + marker_flash * 0.55), 5.0, true)
 	# composure + journey progress (below HUD, top-left)
 	var bar := Rect2(28, 118, 380, 26)
 	rrect(c, bar, 12, Color(0.08, 0.12, 0.22, 0.85), Color(1, 1, 1, 0.7), 2)
@@ -362,7 +370,7 @@ func draw_game(c: Control) -> void:
 	if combo >= 3:
 		rrect(c, Rect2(w * 0.5 - 130, 108, 260, 46), 22, Color(0.08, 0.12, 0.22, 0.85),
 			Color(1.0, 0.85, 0.40), 2)
-		dtext(c, "Combo x%d  ·  x%d" % [combo, _multiplier()], Vector2(w * 0.5, 132), 26,
+		dtext(c, "Combo %d  ·  points x%d" % [combo, _multiplier()], Vector2(w * 0.5, 132), 26,
 			Color(1.0, 0.88, 0.45))
 	if judge_t > 0.0:
 		var jp := Vector2(w * 0.5, 196)
@@ -433,8 +441,8 @@ func _draw_whistle_button(c: Control) -> void:
 	c.draw_circle(p, r, col)
 	c.draw_arc(p, r, 0, TAU, 40, Color.WHITE, 4.0, true)
 	c.draw_arc(p, r - 12.0, 0, TAU, 36, Color(0.45, 0.26, 0.05, 0.65), 3.0, true)
-	dtext(c, "♪", p + Vector2(0, -16), 52, Color(0.25, 0.12, 0.02))
-	dtext(c, "WHISTLE", p + Vector2(0, 30), 25, Color(0.25, 0.12, 0.02))
+	dtext(c, "♪", p + Vector2(0, -20), 46, Color(0.25, 0.12, 0.02))
+	dtext(c, "WHISTLE", p + Vector2(0, 24), 21, Color(0.25, 0.12, 0.02))
 
 func selftest_step(_i: int) -> void:
 	if finished:

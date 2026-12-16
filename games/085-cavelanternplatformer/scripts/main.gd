@@ -160,7 +160,7 @@ var bot_air_brake: bool = false
 func game_config() -> Dictionary:
 	return {
 		"title": "Cave Lantern Platformer", "subtitle": "Trust the light. Mind the oil.",
-		"howto": "You are an explorer crossing pitch-black caves with a single lantern. Platforms, spikes and gems only appear inside its light — beyond the glow there are just faint silhouettes.\n\nHold the arrow buttons to run, tap JUMP to leap gaps and spike beds (hold JUMP for a higher leap). You can also tap the upper screen to jump.\n\nThe oil is always draining and the light circle shrinks as it burns. Oil flasks wait on risky side ledges over pits and spikes — detour to refill, or your lantern dies and costs a heart. Falling or landing on spikes also costs a heart; you have three. Reach the glowing exit door of each of the eight caves.",
+		"howto": "Cross pitch-black caves with one lantern. Platforms, spikes and gems show only inside its light.\n\nHold the arrow buttons to run, tap JUMP to leap gaps and spike beds (hold JUMP for a higher leap). You can also tap the upper screen to jump.\n\nOil always drains and the light shrinks. Flasks on risky ledges refill it; an empty lantern costs a heart. Falling or spikes cost a heart (you have three); you respawn at the furthest stone reached. Gems are bonus points. Reach each cave's glowing exit door.",
 		"hint": "Arrows run, JUMP leaps gaps!", "motif": "cavelantern", "has_levels": true,
 		"bg_top": Color(0.03, 0.04, 0.10), "bg_bot": Color(0.07, 0.06, 0.14),
 		"accent": Color(1.0, 0.72, 0.28), "accent2": Color(0.45, 0.92, 0.85),

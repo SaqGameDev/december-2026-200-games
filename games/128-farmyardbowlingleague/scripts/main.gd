@@ -749,11 +749,11 @@ func draw_game(c: Control) -> void:
 		c.draw_circle(Vector2(642, 330) + Vector2(sin(float(i) * 3.1) * 52.0,
 			cos(float(i) * 2.3) * 40.0), 8, accent())
 	# sign
-	rrect(c, Rect2(104, 108, w - 268, 76), 20, Color(0.30, 0.19, 0.11, 0.97),
+	rrect(c, Rect2(80, 108, w - 160, 76), 20, Color(0.30, 0.19, 0.11, 0.97),
 		accent2(), 3)
-	dtext(c, "FARMYARD LEAGUE", Vector2(cx - 26, 136), 36, Color(1.0, 0.92, 0.78))
+	dtext(c, "FARMYARD LEAGUE", Vector2(cx, 136), 36, Color(1.0, 0.92, 0.78))
 	dtext(c, "Target %d  •  Lv %d  •  mind the chicken" % [target_score, level],
-		Vector2(cx - 26, 168), 24, Color(1, 1, 1, 0.92), false)
+		Vector2(cx, 168), 25, Color.WHITE, false)
 	# --- grass + fence
 	c.draw_rect(Rect2(0, 470, w, h - 470), Color(0.36, 0.66, 0.30))
 	for i in 6:
@@ -891,26 +891,30 @@ func draw_game(c: Control) -> void:
 		rrect(c, pb, 20, Color(0, 0, 0, 0.5))
 		rrect(c, Rect2(pb.position + Vector2(5, pb.size.y * (1.0 - power) + 5),
 			Vector2(34, maxf(0.0, pb.size.y * power - 10))), 15, accent())
-		dtext(c, "PWR", Vector2(pb.get_center().x, pb.position.y - 22), 23, Color.WHITE)
+		rrect(c, Rect2(pb.get_center().x - 42, pb.position.y - 40, 84, 36), 18,
+			Color(0, 0, 0, 0.55))
+		dtext(c, "PWR", Vector2(pb.get_center().x, pb.position.y - 22), 25, Color.WHITE)
 		var sb := Rect2(50, 740, 44, 270)
 		rrect(c, sb, 20, Color(0, 0, 0, 0.5))
 		c.draw_line(sb.get_center() + Vector2(-12, 0), sb.get_center() + Vector2(12, 0),
 			Color.WHITE, 3.0, true)
 		c.draw_circle(sb.get_center() + Vector2(0, spin * 118.0), 14, accent2())
-		dtext(c, "HOOK", Vector2(sb.get_center().x, sb.position.y - 22), 23, Color.WHITE)
+		rrect(c, Rect2(sb.get_center().x - 50, sb.position.y - 40, 100, 36), 18,
+			Color(0, 0, 0, 0.55))
+		dtext(c, "HOOK", Vector2(sb.get_center().x, sb.position.y - 22), 25, Color.WHITE)
 	elif phase == PH_AIM:
 		rrect(c, Rect2(cx - 276, 1006, 552, 52), 24, Color(0, 0, 0, 0.45))
-		dtext(c, "Tap to position • swipe up to bowl", Vector2(cx, 1033), 27, Color.WHITE)
+		dtext(c, "Tap to position • swipe up to bowl", Vector2(cx, 1033), 28, Color.WHITE)
 	elif phase == PH_ROLL and chicken_present and not chicken_resolved:
-		rrect(c, Rect2(cx - 196, 1006, 392, 52), 24, Color(0, 0, 0, 0.45))
-		dtext(c, "Mind the chicken!", Vector2(cx, 1033), 28, accent2())
+		rrect(c, Rect2(cx - 196, 1006, 392, 52), 24, Color(0, 0, 0, 0.58))
+		dtext(c, "Mind the chicken!", Vector2(cx, 1033), 29, accent2())
 	# frame pips
 	for i in frames_total:
-		var p := Vector2(w - 196.0 + float(i) * 36.0, 216)
+		var p := Vector2(w - 212.0 + float(i) * 36.0, 216)
 		var colr := Color(accent2(), 0.95) if i + 1 == frame_no else \
-			(Color(0.35, 0.95, 0.6, 0.9) if i + 1 < frame_no else Color(1, 1, 1, 0.35))
-		c.draw_circle(p, 13.5, colr)
-		dtext(c, str(i + 1), p, 21, Color(0.16, 0.12, 0.06))
+			(Color(0.35, 0.95, 0.6, 0.9) if i + 1 < frame_no else Color(1, 1, 1, 0.55))
+		c.draw_circle(p, 15.0, colr)
+		dtext(c, str(i + 1), p, 23, Color(0.16, 0.12, 0.06))
 	if msg_t > 0.0 and msg != "":
 		rrect(c, Rect2(50, 240, w - 100, 50), 24, Color(0, 0, 0, 0.58))
 		dtext(c, msg, Vector2(cx, 265), 30, accent2())

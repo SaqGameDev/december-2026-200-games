@@ -32,8 +32,8 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Cliffside Archery Trial",
 		"subtitle": "Ride the updraft. Aim low, loose true.",
-		"howto": "Drag back from the bow to aim — further drag means more power — then release to loose the arrow. The dotted guide only shows the first part of the flight.\n\nThermal columns along the cliff face lift your arrow as it crosses them. The UPDRAFT meter rises and falls while you aim, and the little ribbon forecasts the next gusts: the stronger the gust, the lower you must aim — or wait for a lull and shoot flat.\n\nTargets wait on rock ledges at different heights. Gold centre scores 100, outer rings less, and hitting while riding a strong thermal pays a bonus. 10 arrows per trial; beat the score target to advance. Later trials add a third thermal and stronger gusts.",
-		"hint": "Strong gust? Aim low, or wait",
+		"howto": "Press anywhere and drag back to aim — further drag means more power — then release to loose. The dotted guide only shows the first part of the flight.\n\nThermal columns along the cliff face lift your arrow as it crosses them. The UPDRAFT meter rises and falls while you aim, and the little ribbon forecasts the next gusts: the stronger the gust, the lower you must aim — or wait for a lull and shoot flat.\n\nTargets wait on rock ledges at different heights. Gold centre scores 100, outer rings less; inner-ring streaks multiply your score, and riding a strong thermal pays a bonus. 10 arrows per trial; beat the score target to advance. Later trials add a third thermal and stronger gusts.",
+		"hint": "Drag back, release — aim low in gusts",
 		"motif": "cliffarchery",
 		"has_levels": true,
 		"bg_top": Color(0.56, 0.82, 0.91), "bg_bot": Color(0.97, 0.85, 0.63),
@@ -97,7 +97,9 @@ func _new_target() -> void:
 		rng.randf_range(225.0, 468.0))
 
 func _need() -> int:
-	return 320 + level * 45
+	# Patch9 fresh-eyes: cap the need (was unbounded; L25 needed 1445,
+	# avg 144/arrow, while target size/gusts already cap by L8).
+	return 320 + mini(level, 12) * 45
 
 func press(pos: Vector2) -> void:
 	if not arrow.is_empty() or arrows_left <= 0 or resolve_t > 0.0:

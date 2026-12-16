@@ -41,7 +41,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Bakery Empire Idle",
 		"subtitle": "Tap, automate, and build a bakery chain!",
-		"howto": "Tap the big loaf to bake loaves for coins. Spend coins to automate: Ovens bake on their own, every Shop multiplies your oven output, and every Delivery Cart multiplies the whole chain and makes your taps richer. The Golden Whisk upgrades your tap value.\n\nRush Hour strikes on a timer — for eight seconds every coin you earn is tripled, taps and automation alike, so expanding just before a rush pays off double.\n\nEarn the day's coin target before closing time. Coins you spend still count toward the target. Each new day starts with a bigger chain and a higher target.",
+		"howto": "Tap the big loaf to bake loaves for coins. Spend coins to automate: Ovens bake on their own, every Shop multiplies your oven output, and every Delivery Cart multiplies the whole chain and makes your taps richer. The Golden Whisk upgrades your tap value.\n\nRush Hour strikes on a timer — for eight seconds every coin you earn is tripled, taps and automation alike, so expand just before a rush.\n\nEarn the day's coin target before closing time. Coins you spend still count toward the target. Each day: bigger chain, higher target.",
 		"hint": "Tap the loaf — ovens automate it",
 		"motif": "bakeryempire",
 		"has_levels": true,

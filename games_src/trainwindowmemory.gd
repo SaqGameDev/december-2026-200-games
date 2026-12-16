@@ -526,8 +526,13 @@ func _draw_card(c: Control, card: Dictionary) -> void:
 		c.draw_rect(Rect2(rect.position + Vector2(0, 16),
 			Vector2(CARD_W, 14)), band)
 		_draw_kind_icon(c, ctr + Vector2(0, -8), int(card["kind"]), 42.0)
-		dtext(c, kind_names[int(card["kind"])], ctr + Vector2(0, 62), 23,
-			Color(0.22, 0.20, 0.28, alpha))
+		var kname: String = kind_names[int(card["kind"])]
+		# measured fit in the 118px card: short names bold 26,
+		# 8-char names reg 24, "Lighthouse" reg 21 (116px)
+		var ksize: int = 26 if kname.length() <= 7 \
+			else (24 if kname.length() == 8 else 21)
+		dtext(c, kname, ctr + Vector2(0, 62), ksize,
+			Color(0.22, 0.20, 0.28, alpha), kname.length() <= 7)
 		if bool(card["orphan"]):
 			c.draw_polygon(PackedVector2Array([
 				rect.position + Vector2(84, 0), rect.position + Vector2(106, 0),
@@ -662,14 +667,14 @@ func _draw_panel(c: Control) -> void:
 	var w := 1280.0  # fixed scene width, Patch Pass 4 viewport
 	rrect(c, Rect2(150, 532, w - 300, 58), 24, panel_col(),
 		Color(1, 1, 1, 0.22), 2)
-	dtext(c, "Pairs", Vector2(216, 562), 25, ink())
+	dtext(c, "Pairs", Vector2(216, 562), 27, ink())
 	for i in quota:
 		var pp := Vector2(282.0 + float(i) * 34.0, 560.0)
 		var pcol := accent() if i < collected else Color(1, 1, 1, 0.20)
 		c.draw_circle(pp, 12.0, pcol)
 		c.draw_arc(pp, 12.0, 0, TAU, 22, Color(1, 1, 1, 0.5), 2.5, true)
 	if streak >= 2:
-		dtext(c, "Streak x%d" % streak, Vector2(880, 562), 25, accent2())
+		dtext(c, "Streak x%d" % streak, Vector2(880, 562), 27, accent2())
 	for i in 3:
 		var hp := Vector2(1010.0 + float(i) * 46.0, 560.0)
 		var hcol := Color(0.95, 0.36, 0.42) if i < hearts \
@@ -864,8 +869,8 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 					twm_ctr + Vector2(5, -12),
 					twm_ctr + Vector2(-3, -16)]),
 					PackedColorArray([Color(0.97, 0.98, 1.0)]))
-				dtext(c, "Mountain", twm_ctr + Vector2(0, 48), 19,
-					Color(0.22, 0.20, 0.28))
+				dtext(c, "Mountain", twm_ctr + Vector2(0, 48), 22,
+					Color(0.22, 0.20, 0.28), false)
 			else:
 				for twm_k in 8:
 					var twm_a2: float = float(twm_k) * TAU / 8.0
@@ -879,7 +884,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 					Color(0.16, 0.18, 0.28))
 				c.draw_circle(twm_ctr + Vector2(6, -3), 3.0,
 					Color(0.16, 0.18, 0.28))
-				dtext(c, "Sun", twm_ctr + Vector2(0, 48), 19,
+				dtext(c, "Sun", twm_ctr + Vector2(0, 48), 26,
 					Color(0.22, 0.20, 0.28))
 	# curtains and scalloped valance over the window edges
 	for twm_side in 2:

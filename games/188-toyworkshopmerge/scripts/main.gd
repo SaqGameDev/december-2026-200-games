@@ -553,7 +553,7 @@ func draw_game(c: Control) -> void:
 		Vector2(base_w() / 2 - 40, 222), 29, accent2())
 	dtext(c, "Crate %d" % crate, Vector2(base_w() - 130, 122), 29,
 		Color(1, 0.6, 0.55) if crate <= 6 else ink())
-	var crate_col := Color(0.72, 0.42, 0.20) if crate > 0 \
+	var crate_col := Color(0.58, 0.32, 0.14) if crate > 0 \
 		else Color(0.35, 0.36, 0.40)
 	rrect(c, crate_rect, 24, crate_col, Color(1, 1, 1, 0.55), 3)
 	for i in 3:
@@ -562,8 +562,8 @@ func draw_game(c: Control) -> void:
 			Vector2(lx, crate_rect.position.y + crate_rect.size.y - 8),
 			Color(0.45, 0.26, 0.12, 0.65), 4.0, true)
 	_draw_part(c, crate_rect.position + Vector2(38, 34), next_tier, 24.0)
-	dtext(c, "Drop part", crate_rect.get_center() + Vector2(30, 0), 24,
-		Color(1, 1, 1) if crate > 0 else Color(1, 1, 1, 0.55))
+	dtext(c, "Drop part", crate_rect.get_center() + Vector2(30, 0), 25,
+		Color(1, 1, 1) if crate > 0 else Color(1, 1, 1, 0.75))
 	# the workbench: wooden cells with pegboard dots
 	rrect(c, Rect2(origin - Vector2(14, 14),
 		Vector2(cell * COLS + 28, cell * ROWS + 28)), 28,
@@ -604,8 +604,8 @@ func draw_game(c: Control) -> void:
 				if dragging and selected == p:
 					draw_ctr = drag_pos - Vector2(0, cell * 0.10)
 				_draw_part(c, draw_ctr, kind, cell * 0.36 * scale)
-				dtext(c, tier_short[kind], ctr + Vector2(0, cell * 0.36),
-					21, Color(1, 0.92, 0.78))
+				dtext(c, tier_short[kind], ctr + Vector2(0, cell * 0.35),
+					24, Color(1, 0.92, 0.78))
 	# finished toys walking off over the bench, shadows first
 	for wk in walkers:
 		var wd: Dictionary = wk
@@ -620,16 +620,16 @@ func draw_game(c: Control) -> void:
 	for tier in range(1, TOY_TIER + 1):
 		var lx := base_w() / 2.0 + (float(tier) - 3.0) * 126.0
 		_draw_part(c, Vector2(lx, ladder_y), tier, 34.0)
-		dtext(c, tier_short[tier], Vector2(lx, ladder_y + 56.0), 20,
+		dtext(c, tier_short[tier], Vector2(lx, ladder_y + 56.0), 23,
 			Color(1, 0.92, 0.78))
 		if tier < TOY_TIER:
 			dtext(c, "›", Vector2(lx + 63.0, ladder_y), 32,
-				Color(1, 1, 1, 0.55))
+				Color(1, 1, 1, 0.75))
 	var line := msg if msg_t > 0.0 else "Toys walk off - and grab parts"
 	if msg_t <= 0.0 and crate <= 6:
 		line = "Crate nearly empty - merge!"
-	dtext(c, line, Vector2(base_w() / 2, below + 262.0), 25,
-		Color(1, 1, 1, 0.92), false)
+	dtext(c, line, Vector2(base_w() / 2, below + 262.0), 27,
+		Color.WHITE, false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func selftest_step(i: int) -> void:

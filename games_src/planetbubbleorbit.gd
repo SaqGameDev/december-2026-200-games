@@ -758,31 +758,31 @@ func draw_game(c: Control) -> void:
 	# Next bubble box: tap to swap.
 	rrect(c, next_rect, 24, Color(0.65, 0.85, 1.0, 0.14),
 		Color(1, 1, 1, 0.50), 2)
-	dtext(c, "Next", next_rect.get_center() + Vector2(0, -48), 27,
-		Color(1, 1, 1, 0.92), false)
+	dtext(c, "Next", next_rect.get_center() + Vector2(0, -48), 28,
+		Color.WHITE, false)
 	_draw_bubble(c, next_rect.get_center() + Vector2(0, 2), next_b,
 		BUBBLE_R * 0.82)
-	dtext(c, "tap to swap", next_rect.get_center() + Vector2(0, 52), 22,
+	dtext(c, "tap to swap", next_rect.get_center() + Vector2(0, 52), 24,
 		accent(), false)
 	# Quota box on the right.
 	var info_rect := Rect2(base_w() - 200.0, 972.0, 156.0, 140.0)
 	rrect(c, info_rect, 24, Color(0.65, 0.85, 1.0, 0.14),
 		Color(1, 1, 1, 0.50), 2)
-	dtext(c, "Popped", info_rect.get_center() + Vector2(0, -44), 26,
-		Color(1, 1, 1, 0.92), false)
+	dtext(c, "Popped", info_rect.get_center() + Vector2(0, -44), 28,
+		Color.WHITE, false)
 	dtext(c, "%d/%d" % [popped, quota],
 		info_rect.get_center() + Vector2(0, 2), 40, accent2())
 	dtext(c, "%d shots left" % maxi(0, shots_limit - shots),
 		info_rect.get_center() + Vector2(0, 46), 24, ink(), false)
 	if shots_limit - shots <= 5 and state == ST_PLAYING:
 		dtext(c, "%d shots left!" % (shots_limit - shots),
-			Vector2(base_w() / 2.0, 924.0), 27, Color(1.0, 0.62, 0.55))
+			Vector2(base_w() / 2.0, 924.0), 29, Color(1.0, 0.62, 0.55))
 	elif meteor_every > 0:
 		dtext(c, "Meteor every %d shots  •  Dots = true path" % meteor_every,
-			Vector2(base_w() / 2.0, 924.0), 25, Color(0.85, 0.92, 1.0), false)
+			Vector2(base_w() / 2.0, 924.0), 26, Color(0.85, 0.92, 1.0), false)
 	else:
 		dtext(c, "Dots show the true curved path",
-			Vector2(base_w() / 2.0, 924.0), 25, Color(0.85, 0.92, 1.0), false)
+			Vector2(base_w() / 2.0, 924.0), 26, Color(0.85, 0.92, 1.0), false)
 
 # ------------------------------------------------------------ bot
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

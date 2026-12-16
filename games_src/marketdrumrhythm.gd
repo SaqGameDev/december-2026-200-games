@@ -465,7 +465,7 @@ func draw_game(c: Control) -> void:
 	if msg_t > 0.0 and msg != "" and phase != PH_PLAY:
 		banner = msg
 	dtext(c, banner, Vector2(w / 2, 119),
-		28 if banner.length() <= 42 else 24, ink())
+		28 if banner.length() <= 36 else 26, ink())
 	# the two lanes with moving beat markers
 	for kind in 2:
 		var ly: float = float(LANE_Y[kind])
@@ -524,10 +524,10 @@ func draw_game(c: Control) -> void:
 	_draw_hands(c, _target_pos(CLAP), 1.25, clap_flash, clap_bad,
 		idle_clap)
 	# instrument labels clear of the lanes
-	rrect(c, Rect2(150, 150, 204, 42), 21, Color(0, 0, 0, 0.55))
-	dtext(c, "DRUM = beat", Vector2(252, 171), 23, accent())
-	rrect(c, Rect2(136, 556, 232, 42), 21, Color(0, 0, 0, 0.55))
-	dtext(c, "HANDS = off-beat", Vector2(252, 577), 23, accent2())
+	rrect(c, Rect2(142, 150, 220, 42), 21, Color(0, 0, 0, 0.55))
+	dtext(c, "DRUM = beat", Vector2(252, 171), 25, accent())
+	rrect(c, Rect2(120, 556, 264, 42), 21, Color(0, 0, 0, 0.55))
+	dtext(c, "HANDS = off-beat", Vector2(252, 577), 25, accent2())
 	# song progress + crowd joy meter, right of the labels
 	var pbar := Rect2(470, 560, 500, 30)
 	rrect(c, pbar, 15, Color(0, 0, 0, 0.50),
@@ -538,8 +538,10 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(pbar.position + Vector2(3, 3),
 			Vector2((pbar.size.x - 6.0) * pfrac, pbar.size.y - 6.0)),
 			12, accent())
+	rrect(c, Rect2(pbar.get_center().x - 88.0, pbar.position.y + 2.0, 176.0, 26.0),
+		13, Color(0.04, 0.02, 0.04, 0.82))
 	dtext(c, "Notes %d/%d" % [note_idx, notes.size()],
-		pbar.get_center(), 21, Color(1, 1, 1, 0.98))
+		pbar.get_center(), 23, Color.WHITE)
 	var jbar := Rect2(1010, 560, 226, 30)
 	rrect(c, jbar, 15, Color(0, 0, 0, 0.50),
 		Color(1, 1, 1, 0.32), 2)
@@ -549,8 +551,9 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(jbar.position + Vector2(3, 3),
 			Vector2((jbar.size.x - 6.0) * joy / 100.0,
 				jbar.size.y - 6.0)), 12, jcol)
-	dtext(c, "Joy %d" % int(joy), jbar.get_center(), 21,
-		Color(1, 1, 1, 0.98))
+	rrect(c, Rect2(jbar.get_center().x - 56.0, jbar.position.y + 2.0, 112.0, 26.0),
+		13, Color(0.04, 0.02, 0.04, 0.82))
+	dtext(c, "Joy %d" % int(joy), jbar.get_center(), 23, Color.WHITE)
 
 func selftest_step(_i: int) -> void:
 	# Bot: taps the drum for beat notes and the hands for off-beat

@@ -477,7 +477,7 @@ func draw_game(c: Control) -> void:
 	rrect(c, bar, 20, panel_col(), Color(1, 1, 1, 0.30), 2)
 	dtext(c, DESIGN_NAMES[design], Vector2(300.0, bar.get_center().y - 15.0), 31, accent())
 	dtext(c, "%dx%d  •  Moves %d/%d  •  Par %d" % [n, n, moves, move_limit, par],
-		Vector2(300.0, bar.get_center().y + 19.0), 25, ink(), false)
+		Vector2(300.0, bar.get_center().y + 19.0), 26, ink(), false)
 	# mini preview of the solved window in the goal card
 	var mini_cell: float = 52.0 / float(n)
 	var mini_org := Vector2(W() - 118.0, bar.get_center().y - 26.0)
@@ -491,7 +491,7 @@ func draw_game(c: Control) -> void:
 			c.draw_rect(mr.grow(-0.7), _pane_color(i))
 	rrect(c, Rect2(mini_org - Vector2(4, 4), Vector2(60, 60)), 8, Color(0, 0, 0, 0),
 		Color(1, 1, 1, 0.45), 2)
-	dtext(c, "goal", mini_org + Vector2(26.0, 76.0), 20, Color(1, 1, 1, 0.75), false)
+	dtext(c, "goal", mini_org + Vector2(26.0, 76.0), 24, Color(1, 1, 1, 0.95), false)
 	# stone arch frame around the window
 	var frame := Rect2(origin - Vector2(26, 26), Vector2(board_px + 52, board_px + 52))
 	rrect(c, frame, 30, Color(0.24, 0.19, 0.34), Color(0.55, 0.46, 0.72), 3)
@@ -520,7 +520,7 @@ func draw_game(c: Control) -> void:
 			if i != n * n - 1:
 				c.draw_rect(gr.grow(-8.0), Color(_pane_color(i), 0.20))
 			var pulse: float = 0.5 + 0.5 * sin(time_alive * 3.0)
-			dtext(c, "GAP", _center(i) + Vector2(0, cell * 0.30), 22, Color(1, 1, 1, 0.75), false)
+			dtext(c, "GAP", _center(i) + Vector2(0, cell * 0.30), 28, Color(1, 1, 1, 0.95), false)
 			c.draw_arc(_center(i), cell * (0.20 + 0.05 * pulse), 0, TAU, 28,
 				Color(1.0, 0.92, 0.70, 0.35 + 0.30 * pulse), 3.5, true)
 			continue
@@ -559,9 +559,9 @@ func draw_game(c: Control) -> void:
 					Color(1, 1, 1, 0.25), 2)
 			else:
 				_draw_pane(c, _cell_rect(i), i, 2)
-		var tag := Rect2(W() / 2.0 - 190.0, origin.y + board_px - 58.0, 380.0, 48.0)
+		var tag := Rect2(W() / 2.0 - 250.0, origin.y + board_px - 58.0, 500.0, 48.0)
 		rrect(c, tag, 18, Color(0, 0, 0, 0.68), accent(), 2)
-		dtext(c, "Finished window — tap to return", tag.get_center(), 25, ink())
+		dtext(c, "Finished window — tap to return", tag.get_center(), 26, ink())
 	# buttons
 	var can_undo: bool = not history.is_empty()
 	rrect(c, undo_rect, 24, Color(0.30, 0.24, 0.52) if can_undo else Color(0.24, 0.22, 0.34),

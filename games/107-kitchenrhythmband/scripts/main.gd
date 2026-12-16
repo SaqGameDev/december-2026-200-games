@@ -462,17 +462,18 @@ func draw_game(c: Control) -> void:
 	c.draw_set_transform(scene_off() - Vector2(ox(), 0.0), 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 	# info bar: dish + course, combo, heat meter, progress
 	rrect(c, Rect2(32, 108, w - 64, 58), 24, panel_col(), Color(1, 1, 1, 0.25), 2)
-	dtext(c, "%s · %s" % [_dish(), ["Starter", "Main", "Dessert"][course]],
-		Vector2(268, 137), 29, ink())
+	var dish_line := "%s · %s" % [_dish(), ["Starter", "Main", "Dessert"][course]]
+	dtext(c, dish_line, Vector2(268, 137),
+		29 if dish_line.length() <= 24 else 25, ink())
 	dtext(c, "Combo %d x%d" % [combo, _multiplier()], Vector2(w * 0.52, 137), 29,
 		accent2() if combo >= 8 else ink())
-	dtext(c, "Heat", Vector2(w - 392, 126), 23, Color(1, 1, 1, 0.85), false)
+	dtext(c, "Heat", Vector2(w - 392, 126), 25, Color.WHITE, false)
 	rrect(c, Rect2(w - 470, 140, 156, 18), 9, Color(0, 0, 0, 0.45))
 	var heat_frac := clampf(heat / 100.0, 0.0, 1.0)
 	if heat_frac > 0.01:
 		rrect(c, Rect2(w - 470, 140, 156.0 * heat_frac, 18), 9,
 			Color(0.45, 0.75, 1.0) if heat < 28.0 else Color(1.0, 0.55, 0.25))
-	dtext(c, "♪ %d/%d" % [_resolved(), total_notes], Vector2(w - 222, 126), 25, ink(), false)
+	dtext(c, "♪ %d/%d" % [_resolved(), total_notes], Vector2(w - 222, 126), 27, ink(), false)
 	rrect(c, Rect2(w - 288, 140, 132, 18), 9, Color(0, 0, 0, 0.45))
 	var prog := float(_resolved()) / float(maxi(total_notes, 1))
 	if prog > 0.01:
@@ -493,10 +494,10 @@ func draw_game(c: Control) -> void:
 				Color(1, 1, 1, 0.55), 4.0, true)
 			dx += 46.0
 		# lane label pill at the left end
-		rrect(c, Rect2(52, ly - 24, 104, 48), 20, panel_col(),
+		rrect(c, Rect2(48, ly - 28, 112, 56), 20, panel_col(),
 			Color(colr, 0.9), 3)
-		dtext(c, str(lane_names[i]), Vector2(104, ly - 6), 25, ink())
-		dtext(c, str(lane_sub[i]), Vector2(104, ly + 17), 19, colr, false)
+		dtext(c, str(lane_names[i]), Vector2(104, ly - 10), 26, ink())
+		dtext(c, str(lane_sub[i]), Vector2(104, ly + 16), 21, colr.lightened(0.15), false)
 		# burner + hit ring + instrument
 		var fl := float(st_flash[i])
 		var bad := float(st_bad[i])
@@ -530,8 +531,10 @@ func draw_game(c: Control) -> void:
 			rrect(c, Rect2(tail_x, ly - 17, maxf(hx - tail_x, 8.0), 34), 17,
 				Color(lane_cols[lane], 0.85 if simmering else 0.45),
 				Color(1, 1, 1, 0.8), 2)
-			dtext(c, "SIMMER", Vector2((tail_x + hx) * 0.5, ly), 20,
-				Color(1, 1, 1, 0.95), false)
+			rrect(c, Rect2((tail_x + hx) * 0.5 - 52.0, ly - 15.0, 104.0, 30.0),
+				15, Color(0.05, 0.03, 0.03, 0.78))
+			dtext(c, "SIMMER", Vector2((tail_x + hx) * 0.5, ly), 22,
+				Color.WHITE, false)
 		var near := clampf(1.0 - absf(song_t - hit_t) / 0.30, 0.0, 1.0)
 		if near > 0.0 and not bool(nd["holding"]):
 			c.draw_circle(Vector2(hx, ly), 44.0 + near * 14.0,
@@ -546,7 +549,7 @@ func draw_game(c: Control) -> void:
 	# judgement banner, clear of the lanes
 	if judge_t > 0.0 and judge_text != "" and msg_t <= 0.0:
 		var ja := clampf(judge_t / 0.85, 0.0, 1.0)
-		rrect(c, Rect2(196, 550, 380, 50), 24, Color(0, 0, 0, 0.45 * ja))
+		rrect(c, Rect2(196, 550, 380, 50), 24, Color(0, 0, 0, 0.62 * ja))
 		var jcol := accent2() if judge_text == "PERFECT" else (
 			ink() if judge_text == "GOOD" else Color(1.0, 0.55, 0.5))
 		jcol.a = ja
@@ -555,7 +558,7 @@ func draw_game(c: Control) -> void:
 			dtext(c, "%d combo · x%d" % [combo, _multiplier()],
 				Vector2(720, 575), 30, Color(0.35, 0.22, 0.16, 0.95 * ja), false)
 	if msg != "" and msg_t > 0.0:
-		rrect(c, Rect2(w * 0.5 - 290, 550, 580, 50), 24, Color(0, 0, 0, 0.42))
+		rrect(c, Rect2(w * 0.5 - 290, 550, 580, 50), 24, Color(0, 0, 0, 0.58))
 		dtext(c, msg, Vector2(w * 0.5, 575), 30, ink())
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 

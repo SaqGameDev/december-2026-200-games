@@ -389,7 +389,7 @@ func draw_game(c: Control) -> void:
 	# sign
 	rrect(c, Rect2(w / 2.0 - 158, 230, 316, 56), 26, Color(1.0, 0.98, 0.90),
 		accent().darkened(0.12), 4)
-	dtext(c, "LEMONADE", Vector2(w / 2.0, 258), 38, accent().darkened(0.08))
+	dtext(c, "LEMONADE", Vector2(w / 2.0, 258), 38, accent().darkened(0.18))
 	# the big lemon
 	_draw_lemon(c, _lemon_center(), 102.0)
 	# pitcher + cups on the counter
@@ -412,7 +412,7 @@ func draw_game(c: Control) -> void:
 	rrect(c, Rect2(w / 2.0 - 262, 502, 524, 40), 19, Color(1.0, 0.98, 0.90),
 		accent().darkened(0.12), 3)
 	dtext(c, "%s coins a cup — %s recipe" % [_fmt(_tap_value()), str(RECIPE_NAMES[recipe_lv])],
-		Vector2(w / 2.0, 522), 24, INK_DARK)
+		Vector2(w / 2.0, 522), 26, INK_DARK)
 	_draw_stats(c)
 	var kinds: Array = ["helper", "stall", "recipe"]
 	for i in 3:
@@ -574,9 +574,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		var sx := lerpf(-98.0, 98.0, (float(i) + 0.5) / 7.0)
 		c.draw_circle(center + Vector2(sx, -40), 15,
 			accent() if i % 2 == 0 else Color(1.0, 0.97, 0.90))
-	rrect(c, Rect2(center + Vector2(-82, -82), Vector2(164, 38)), 18,
+	rrect(c, Rect2(center + Vector2(-92, -82), Vector2(184, 38)), 18,
 		Color(1.0, 0.98, 0.90), accent().darkened(0.12), 3)
-	dtext(c, "LEMONADE", center + Vector2(0, -63), 24, accent().darkened(0.08))
+	dtext(c, "LEMONADE", center + Vector2(0, -63), 26, accent().darkened(0.25))
 	var lem_pts := PackedVector2Array()
 	for i in 30:
 		var lem_a := float(i) / 30.0 * TAU
@@ -600,5 +600,5 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 	for px2 in [-66.0, 66.0]:
 		c.draw_circle(center + Vector2(px2, 52), 15, accent2())
 		c.draw_arc(center + Vector2(px2, 52), 11, 0, TAU, 20, Color(0.80, 0.56, 0.08), 3.0, true)
-		dtext(c, "¢", center + Vector2(px2, 52), 19, Color(0.72, 0.48, 0.05))
+		dtext(c, "¢", center + Vector2(px2, 52), 24, Color(0.45, 0.28, 0.02))
 	c.draw_polygon(star_points(center + Vector2(-92, -78), 18, 8), PackedColorArray([accent2()]))

@@ -32,7 +32,7 @@ var spray_t: float = 0.0
 func game_config() -> Dictionary:
 	return {
 		"title": "Sled Slope Racing", "subtitle": "Fast snow. Locked steering.",
-		"howto": "Sled downhill between the pine trees and reach the finish banner with the score target beaten.\n\nDrag anywhere to steer — the sled carries momentum, so start your turns early.\n\nGlossy ice patches are the fast line: crossing one boosts your speed hard, but the steering locks while you slide and the sled holds its line until you are back on snow. Thread the flag gates for bonus points (dead centre pays double), shave past trees and snowmen for near-miss bonuses, and ride ice for extra points. One crash into a tree or snowman ends the run.",
+		"howto": "Sled downhill and beat both targets — distance and score (top bars). The finish banner then appears; short on score, keep sledding for points.\n\nDrag anywhere to steer — the sled carries momentum, so start your turns early.\n\nIce patches boost speed but lock steering until you are back on snow. Thread flag gates (dead centre pays double), shave past trees and snowmen for near-miss bonuses, and ride ice for points. One crash ends the run.",
 		"hint": "Drag to steer, ice locks steering!", "motif": "sledslope", "has_levels": true,
 		"bg_top": Color(0.55, 0.75, 0.95), "bg_bot": Color(0.88, 0.94, 1.0),
 		"accent": Color(0.80, 0.16, 0.16), "accent2": Color(0.16, 0.45, 0.85),

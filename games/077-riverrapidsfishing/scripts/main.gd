@@ -53,7 +53,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "River Rapids Fishing",
 		"subtitle": "Cast upstream. Drift the eddies.",
-		"howto": "Tap or drag in the river to cast UPSTREAM of a calm eddy — the swirling pocket behind a rock where fish hold.\n\nThe current carries your lure downstream. Fast lanes rush it past; in an eddy it slows and swings, and that is when fish strike. Drag up or down while it drifts to mend the line and steer around rocks. Drift into a rock and you snag: tap fast to shake free.\n\nWhen a fish strikes, HOLD to reel it upstream. When it surges and splashes, let go or the line snaps.\n\nCatch the quota before your casts run out. Bigger eddies hide bigger fish.",
+		"howto": "Tap or drag in the river to cast UPSTREAM of a calm eddy — the swirling pocket behind a rock where fish hold.\n\nThe current carries your lure downstream. Fast lanes rush it past; in an eddy it slows and swings, and that is when fish strike. Drag up or down while it drifts to mend the line and steer around rocks. Drift into a rock and you snag: tap fast to shake free.\n\nWhen a fish strikes, HOLD to reel it upstream. When it surges and splashes, let go or the line snaps.\n\nCatch the quota before your casts run out. Bigger rocks hide bigger fish.",
 		"hint": "Cast upstream of a calm eddy",
 		"motif": "rapidsfish",
 		"has_levels": true,

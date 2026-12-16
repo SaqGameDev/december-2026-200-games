@@ -44,7 +44,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Treasure Grid Logic",
 		"subtitle": "Read the numbers. Dig up every treasure!",
-		"howto": "Treasure and traps hide under the soil. Dig a tile to reveal its clue: the big number counts treasure in the eight neighbouring tiles, and the small red pips count neighbouring traps. Clear tiles with no clues flood open.\n\nCollect every coin, gem and the chest before your shovels run out. Each dig costs one shovel, however many tiles flood open. Digging a trap ends the dig at once, so reason before you dig — your first dig is always safe.\n\nUse the FLAG button (or long-press a tile) to mark suspected traps. Correct flags earn bonus points when the hoard is complete. Grids grow, with more treasure, more traps and tighter shovel counts, every level.",
+		"howto": "Treasure and traps hide under the soil. Dig a tile to reveal its clue: the big number counts treasure in the eight neighbouring tiles, and the small red pips count neighbouring traps. Clear tiles with no clues flood open.\n\nCollect every coin, gem and the chest before your shovels run out. Each dig costs one shovel, however many tiles flood open. Digging a trap ends the dig at once, so reason before you dig — your first dig is always safe.\n\nTap FLAG, then tiles, to mark suspected traps (tap again to unmark; long-press also flags). Tap DIG to dig again. Correct flags earn a bonus. Grids grow every level.",
 		"hint": "Numbers count nearby treasure",
 		"motif": "treasuregrid",
 		"has_levels": true,

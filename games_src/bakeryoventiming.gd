@@ -89,7 +89,7 @@ func reset_game() -> void:
 	tray.clear()
 	steam.clear()
 	time_left = 95.0
-	target_served = 14 + level * 2
+	target_served = mini(14 + level * 2, 34)  # cap: rate/patience stop scaling ~L8; 64 in 95s was beyond human tap speed (Pass 9)
 	served = 0
 	strikes = 0
 	combo = 0
@@ -476,7 +476,7 @@ func draw_game(c: Control) -> void:
 	# combo flame
 	if combo >= 2:
 		rrect(c, Rect2(w / 2.0 - 110, 1104, 220, 46), 22, Color(0, 0, 0, 0.45))
-		dtext(c, "COMBO x%d" % combo, Vector2(w / 2.0, 1127), 27, accent())
+		dtext(c, "COMBO %d" % combo, Vector2(w / 2.0, 1127), 27, accent())
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func selftest_step(_i: int) -> void:

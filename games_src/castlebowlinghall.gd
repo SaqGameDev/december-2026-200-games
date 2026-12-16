@@ -298,7 +298,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Castle Bowling Hall",
 		"subtitle": "Bribe the jester. Mind the pins.",
-		"howto": "Bowling in the great hall, with heavy WOODEN pins. Tap to position the iron ball, SWIPE UP to bowl, swipe sideways for spin. Wooden pins thud and stop where they fall — chains are rare, so strike the pocket hard or the split will mock you.\n\nThe court JESTER interferes. Before most throws he shows you the pin he means to move and where he will put it. Tap BRIBE to spend a coin and flip his trick into a favour — or LET HIM, save the coin, and bowl around the mischief. Strikes earn coins back.\n\nOn some frames the PORTCULLIS guards rise over the gutters and bounce stray balls back into play.\n\n10 pins, two balls per frame. Strike = +50, spare = +30. Beat the target over 5 frames.",
+		"howto": "Bowling in the great hall, with heavy WOODEN pins. Tap to position the iron ball, SWIPE UP to bowl, swipe sideways for spin. Wooden pins thud and stop where they fall — chains are rare, so strike the pocket hard or the split will mock you.\n\nThe court JESTER interferes. Before most throws he shows you the pin he means to move and where he will put it. Tap BRIBE to spend a coin and flip his trick into a favour — or LET HIM, save the coin, and bowl around the mischief. Strikes earn coins back.\n\nOn some frames the PORTCULLIS guards rise over the gutters and bounce stray balls back into play.\n\n10 pins (+10 each), two balls per frame. Strike = +50, spare = +30. Beat the target over 5 frames.",
 		"hint": "Swipe up — mind the jester",
 		"motif": "castlebowl",
 		"has_levels": true,
@@ -335,7 +335,9 @@ func reset_game() -> void:
 	frame_no = 1
 	ball_no = 1
 	frames_total = 5
-	target_score = 235 + level * 40
+	# Patch9 fresh-eyes: old target (235+40/level, unbounded) exceeded the
+	# theoretical max 850 (5 frames x pins/strike/gift) from L16.
+	target_score = 235 + mini(level, 5) * 40
 	coins = 2
 	msg = ""
 	msg_t = 0.0

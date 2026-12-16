@@ -169,6 +169,48 @@ func readable(c: Color, bg: Color, target: float = 4.5) -> Color:
 	return best
 func accent_on(bg: Color) -> Color:
 	return readable(accent(), bg)
+func readable_range(c: Color, bgs: Array, target: float) -> Color:
+	# Patch Pass 9 (core-screen sweep): menu title/subtitle sit on a
+	# gradient; readable() against one gradient point left the far end
+	# of the text below target in 42 games (title worst CR 2.72 vs 3.0,
+	# subtitle worst 3.89 vs 4.5). Nudge until every sampled point of
+	# the gradient the text spans passes.
+	var worst := func(col: Color) -> float:
+		var m := 99.0
+		for bg in bgs:
+			m = minf(m, _contrast(col, bg))
+		return m
+	if worst.call(c) >= target:
+		return c
+	var best := c
+	var best_t := 2.0
+	for dest in [Color(0, 0, 0, c.a), Color(1, 1, 1, c.a)]:
+		if worst.call(dest) < target:
+			continue
+		var lo := 0.0
+		var hi := 1.0
+		for i in 24:
+			var mid := (lo + hi) / 2.0
+			if worst.call(c.lerp(dest, mid)) >= target:
+				hi = mid
+			else:
+				lo = mid
+		if hi < best_t:
+			best_t = hi
+			best = c.lerp(dest, hi)
+	if best_t > 1.0:
+		# No colour passes against the whole span (gradient crosses
+		# from dark to light under the text): maximise the worst
+		# point instead of returning the colour unchanged.
+		var best_worst: float = worst.call(c)
+		for dest in [Color(0, 0, 0, c.a), Color(1, 1, 1, c.a)]:
+			for i in range(1, 41):
+				var cand := c.lerp(dest, i / 40.0)
+				var w: float = worst.call(cand)
+				if w > best_worst:
+					best_worst = w
+					best = cand
+	return best
 func panel_bg() -> Color:
 	# panel colour composited over the menu gradient midpoint
 	var p := panel_col()
@@ -321,8 +363,22 @@ func _label(text: String, pos: Vector2, size: Vector2, fsize: int, color: Color,
 	# unwrapped paragraph — every How-to-Play text ran off the panel edge
 	# in all 200 games (measured 1268px label in a 532px text area).
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_override("font", font_bold if bold else font_reg)
-	l.add_theme_font_size_override("font_size", fsize)
+	# Patch Pass 9 (core-screen sweep): shrink-to-fit the label box.
+	# Fixed-size labels whose text outgrew the box expanded their
+	# minimum size and overlapped the next element: game-over win
+	# title "★ Level Complete! ★" wrapped its trailing star onto a
+	# second line over the message in all 195 level games, and
+	# 3+-line game-over messages overlapped Score/Best in 65 games.
+	# Only overflowing labels shrink; everything else is unchanged.
+	var font := font_bold if bold else font_reg
+	var fs := fsize
+	while fs > 16:
+		var ms := font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, size.x, fs)
+		if ms.y <= size.y + 1.0 and ms.x <= size.x + 1.0:
+			break
+		fs -= 1
+	l.add_theme_font_override("font", font)
+	l.add_theme_font_size_override("font_size", fs)
 	l.text = text
 	l.position = pos
 	l.size = size
@@ -362,21 +418,46 @@ func _style(color: Color, radius: int, border: Color = Color(0, 0, 0, 0), bw: in
 	sb.shadow_offset = Vector2(0, 4)
 	_sb_cache[key] = sb
 	return sb
+func _button_ink(bg: Color) -> Color:
+	# Patch Pass 9 (core-screen sweep): button text was always white,
+	# including on pale per-game accent/accent2 backgrounds — PLAY
+	# white-text contrast < 3.0 in 165/200 games (worst 1.45), How to
+	# Play < 3.0 in 130/200. White when it passes 4.5, else black;
+	# the better of black/white is >= ~4.58 on any background, so
+	# every button state passes without changing accent colours.
+	return Color(1, 1, 1) if _contrast(Color(1, 1, 1), bg) >= 4.5 else Color(0, 0, 0)
+func _fit_button(b: Button, size: Vector2, fsize: int) -> void:
+	# Restore creation size (minimum-size expansion grows the button
+	# when longer text is set after creation, e.g. the per-game
+	# "▶  RESUME WAVE n" menu override overlapped the level arrows)
+	# and shrink the font until the text fits with margin.
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	b.size = size
+	var fs := fsize
+	while fs > 18 and font_bold.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > size.x - 24.0:
+		fs -= 1
+	b.add_theme_font_size_override("font_size", fs)
 func _button(text: String, pos: Vector2, size: Vector2, color: Color, fsize: int = 34) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.position = pos
 	b.size = size
+	b.clip_text = true
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_override("font", font_bold)
 	b.add_theme_font_size_override("font_size", fsize)
-	b.add_theme_color_override("font_color", Color(1, 1, 1))
-	b.add_theme_color_override("font_hover_color", Color(1, 1, 1))
-	b.add_theme_color_override("font_pressed_color", Color(1, 1, 1))
+	b.add_theme_color_override("font_color", _button_ink(color))
+	b.add_theme_color_override("font_hover_color", _button_ink(color.lightened(0.12)))
+	b.add_theme_color_override("font_pressed_color", _button_ink(color.darkened(0.15)))
 	b.add_theme_stylebox_override("normal", _style(color, 26, Color(1, 1, 1, 0.35), 2))
 	b.add_theme_stylebox_override("hover", _style(color.lightened(0.12), 26, Color(1, 1, 1, 0.6), 2))
 	b.add_theme_stylebox_override("pressed", _style(color.darkened(0.15), 26, Color(1, 1, 1, 0.6), 2))
 	ui.add_child(b)
+	_fit_button(b, size, fsize)
+	# Text may be replaced after creation (RESUME override runs after
+	# super._show_menu()); refit once the frame settles.
+	call_deferred("_fit_button", b, size, fsize)
 	return b
 func _panel(rect: Rect2) -> void:
 	var p := Panel.new()
@@ -415,13 +496,21 @@ func _show_menu() -> void:
 	var bh := base_h()
 	var oyv := oy()
 	var title_y := oyv + bh * (0.10 if is_portrait() else 0.07)
+	# Patch Pass 9: contrast against the whole gradient span the text
+	# covers, not one point (see readable_range).
+	# Sample the span densely: endpoints alone miss gradients that
+	# cross the text luminance mid-span (#74 subtitle CR 1.03).
+	var title_col := readable_range(ink(), [bg_top().lerp(bg_bot(), 0.05), bg_top().lerp(bg_bot(), 0.12), bg_top().lerp(bg_bot(), 0.20), bg_top().lerp(bg_bot(), 0.28)], 3.0)
+	var sub_col := readable_range(accent(), [bg_top().lerp(bg_bot(), 0.18), bg_top().lerp(bg_bot(), 0.24), bg_top().lerp(bg_bot(), 0.30), bg_top().lerp(bg_bot(), 0.36)], 4.5)
 	if is_portrait():
-		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(w - 60, 150), 64, readable(ink(), bg_top().lerp(bg_bot(), 0.12), 3.0))
-		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 146), Vector2(w - 80, 64), 28, accent_on(bg_top().lerp(bg_bot(), 0.22)), HORIZONTAL_ALIGNMENT_CENTER, false)
+		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(w - 60, 150), 64, title_col)
+		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 146), Vector2(w - 80, 64), 28, sub_col, HORIZONTAL_ALIGNMENT_CENTER, false)
 	else:
-		# cap title width so wide menus do not hollow out (640 = base)
-		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(minf(640.0, w * 0.50), 130), 56, readable(ink(), bg_top().lerp(bg_bot(), 0.12), 3.0))
-		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 132), Vector2(minf(620.0, w * 0.50 - 20), 64), 27, accent_on(bg_top().lerp(bg_bot(), 0.25)), HORIZONTAL_ALIGNMENT_CENTER, false)
+		# cap title width so wide menus do not hollow out; 600 also
+		# keeps title glyphs clear of the level-arrow column (x >= 648
+		# at base width — 640-wide title touched it in 2 games, Pass 9)
+		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(minf(600.0, w * 0.50), 130), 56, title_col)
+		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 132), Vector2(minf(580.0, w * 0.50 - 20), 64), 27, sub_col, HORIZONTAL_ALIGNMENT_CENTER, false)
 	var bw := minf(430.0, w - 110.0)
 	var by := oyv + bh * (0.52 if is_portrait() else 0.24)
 	var gap1 := 122.0 if is_portrait() else 118.0
@@ -472,7 +561,10 @@ func _show_howto() -> void:
 	var text_h := ph - 150.0
 	var fsize := 20
 	for cand in range(30, 19, -1):
-		if font_reg.get_multiline_string_size(howto_text, HORIZONTAL_ALIGNMENT_LEFT, text_w, cand).y <= text_h:
+		# Pass 9: get_multiline_string_size underestimates rendered line
+		# pitch by ~1 line at 30px (fresh-eyes D/E: last line spilled
+		# below panel in 5/10 sampled games) — fit with 40px margin.
+		if font_reg.get_multiline_string_size(howto_text, HORIZONTAL_ALIGNMENT_LEFT, text_w, cand).y <= text_h - 40.0:
 			fsize = cand
 			break
 	var body := _label(howto_text, rect.position + Vector2(44, 112), Vector2(text_w, text_h), fsize, ink_on_panel(), HORIZONTAL_ALIGNMENT_LEFT, false)
@@ -550,6 +642,12 @@ func _update_hud() -> void:
 		if st != _hud_score_cache:
 			_hud_score_cache = st
 			hud_score.text = st
+			# Patch Pass 9: refit on growth — a 7+-digit score wraps
+			# the fixed 252px HUD label over gameplay otherwise.
+			var sfs := 34
+			while sfs > 18 and font_bold.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, sfs).x > 248.0:
+				sfs -= 1
+			hud_score.add_theme_font_size_override("font_size", sfs)
 	if hud_extra_label != null:
 		var t := hud_text()
 		# Patch Pass 1: shrink long HUD strings instead of wrapping over gameplay

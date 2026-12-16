@@ -56,7 +56,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Market Alley Maze",
 		"subtitle": "Stalls move on a schedule. Plan your route!",
-		"howto": "Swipe, tap a direction, or use the arrow pad to weave through the market alleys. Collect every item on your shopping list, then reach the EXIT arch before the market closes.\n\nThe twist: stalls set up and pack away on a schedule. Ghost outlines with a countdown ring show where stalls will land — when the ring empties, those alleys block and the old stalls vanish. Do not be standing where a stall lands, or you will be shoved aside and lose time. Every fourth phase is a market break: all stalls pack away and every alley opens.\n\nLater levels have bigger markets, longer lists and a faster stall schedule.",
+		"howto": "Swipe, tap a direction, or use the arrow pad to weave through the market alleys. Collect every item on your shopping list, then reach the EXIT arch before the market closes.\n\nStalls move on a schedule. Ghost outlines with a countdown ring show where they will land — when it empties, those alleys block. Do not be standing where a stall lands, or you will be shoved aside and lose time. Every fourth phase is a market break: all stalls pack away and every alley opens.\n\nLater levels: bigger markets, longer lists, faster stalls.",
 		"hint": "Watch the ghost stalls — plan ahead!",
 		"motif": "alleymaze",
 		"has_levels": true,
@@ -668,6 +668,15 @@ func draw_game(c: Control) -> void:
 	for p in items.keys():
 		_draw_item(c, _center(p), cell_px * 0.92, int(items[p]))
 	_draw_shopper(c, _pos_px(player_pos), cell_px * 0.92)
+	# START/EXIT labels last, wider than one cell and clamped inside the
+	# board, so walls/items cannot overdraw them (Pass 9 fresh-eyes)
+	var sc: Vector2 = _center(start_cell)
+	var sx2: float = clampf(sc.x, origin.x + 48.0, origin.x + cell_px * float(cols) - 48.0)
+	rrect(c, Rect2(Vector2(sx2 - 46.0, sc.y + cell_px * 0.08), Vector2(92, 26)), 12, Color(0, 0, 0, 0.72))
+	dtext(c, "START", Vector2(sx2, sc.y + cell_px * 0.08 + 13.0), 20, Color(1, 1, 1, 0.97))
+	var ex2: float = clampf(ec.x, origin.x + 42.0, origin.x + cell_px * float(cols) - 42.0)
+	rrect(c, Rect2(Vector2(ex2 - 40.0, ec.y + cell_px * 0.16), Vector2(80, 28)), 13, Color(0, 0, 0, 0.72))
+	dtext(c, "EXIT", Vector2(ex2, ec.y + cell_px * 0.16 + 14.0), 22, glow_col)
 	# --- status strip: closing-time bar, shopping list chips, schedule ---
 	var strip_y: float = _board_bottom() + 14.0
 	var total_time: float = 78.0 + float(level) * 7.0

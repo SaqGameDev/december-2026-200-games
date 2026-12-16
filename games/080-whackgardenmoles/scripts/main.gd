@@ -39,7 +39,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Whack Garden Moles",
 		"subtitle": "Bonk moles, spare the hedgehogs!",
-		"howto": "Moles are popping up all over the garden — tap them to bonk them back into their holes. Reach the bonk target before the clock runs out.\n\nGolden moles are rare, fast and worth a big bonus. But watch out for hedgehogs: tapping a spiky hedgehog costs points and a strike, and three strikes end the level. Bonks in a row build a combo multiplier up to x5 — a mole that escapes unbonked breaks your streak.\n\nLater levels pop up faster, stay up for less time, and fill more holes at once.",
+		"howto": "Moles are popping up all over the garden — tap them to bonk them back into their holes. Reach the bonk target before the clock runs out.\n\nGolden moles are rare, fast and worth a big bonus. But watch out for hedgehogs: tapping a spiky hedgehog costs points and a strike, and three strikes end the level. Bonks in a row build a combo multiplier up to x5 — a mole that escapes unbonked breaks your streak.\n\nLater levels pop faster and fill more holes.",
 		"hint": "Tap moles — never hedgehogs!",
 		"motif": "gardenmoles",
 		"has_levels": true,
@@ -60,7 +60,7 @@ func _mult() -> int:
 	return mini(1 + combo / 4, 5)
 
 func reset_game() -> void:
-	target_bonks = 13 + level * 3
+	target_bonks = mini(13 + level * 3, 50)  # cap: spawn/up-time/hog rate all stop scaling ~L10; 88 in 40s needed ~87% of all bonkable spawns (Pass 9)
 	total_time = 40.0
 	time_left = total_time
 	spawn_interval = maxf(0.34, 0.76 - float(level) * 0.05)
