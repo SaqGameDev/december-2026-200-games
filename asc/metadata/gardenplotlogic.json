@@ -3,7 +3,7 @@
  "name": "Garden Plot Logic",
  "xyz": "gardenplotlogic",
  "bundle_id": "com.msp.gardenplotlogic",
- "sku": "msp-gardenplotlogic-ios",
+ "sku": "com.msp.gardenplotlogic",
  "primary_locale": "en-US",
  "subtitle": "Garden plots Logic Grid Puzzle",
  "keywords": "logic,minesweeper,garden,puzzle,offline,logicgrid,garden plots,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

@@ -3,7 +3,7 @@
  "name": "Potion Bubble Cauldron",
  "xyz": "potionbubblecauldron",
  "bundle_id": "com.msp.potionbubblecauldron",
- "sku": "msp-potionbubblecauldron-ios",
+ "sku": "com.msp.potionbubblecauldron",
  "primary_locale": "en-US",
  "subtitle": "Potion cauldron Bubble Shooter",
  "keywords": "bubble shooter,potion,magic,aim,offline,bubbleshooter,potion cauldron,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

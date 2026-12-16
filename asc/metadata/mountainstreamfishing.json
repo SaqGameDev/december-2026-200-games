@@ -3,7 +3,7 @@
  "name": "Mountain Stream Fishing",
  "xyz": "mountainstreamfishing",
  "bundle_id": "com.msp.mountainstreamfishing",
- "sku": "msp-mountainstreamfishing-ios",
+ "sku": "com.msp.mountainstreamfishing",
  "primary_locale": "en-US",
  "subtitle": "Mountain stream Fishing Arcade",
  "keywords": "fishing,trout,mountain stream,casting,offline,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

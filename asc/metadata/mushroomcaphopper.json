@@ -3,7 +3,7 @@
  "name": "Mushroom Cap Hopper",
  "xyz": "mushroomcaphopper",
  "bundle_id": "com.msp.mushroomcaphopper",
- "sku": "msp-mushroomcaphopper-ios",
+ "sku": "com.msp.mushroomcaphopper",
  "primary_locale": "en-US",
  "subtitle": "Platform Adventure",
  "keywords": "platformer,frog,mushrooms,spring,offline,mushroom forest,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

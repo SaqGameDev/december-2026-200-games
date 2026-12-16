@@ -3,7 +3,7 @@
  "name": "Ember Tile Forge",
  "xyz": "embertileforge",
  "bundle_id": "com.msp.embertileforge",
- "sku": "msp-embertileforge-ios",
+ "sku": "com.msp.embertileforge",
  "primary_locale": "en-US",
  "subtitle": "Match-3 Puzzle",
  "keywords": "match3,forge,blacksmith,ingots,offline,blacksmith forge,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

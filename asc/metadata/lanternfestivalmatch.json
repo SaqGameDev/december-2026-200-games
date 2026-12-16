@@ -3,7 +3,7 @@
  "name": "Lantern Festival Match",
  "xyz": "lanternfestivalmatch",
  "bundle_id": "com.msp.lanternfestivalmatch",
- "sku": "msp-lanternfestivalmatch-ios",
+ "sku": "com.msp.lanternfestivalmatch",
  "primary_locale": "en-US",
  "subtitle": "Night festival Match-3 Puzzle",
  "keywords": "match 3,puzzle,lanterns,festival,offline,match3,night festival,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

@@ -3,7 +3,7 @@
  "name": "Toy Box Sorting",
  "xyz": "toyboxsorting",
  "bundle_id": "com.msp.toyboxsorting",
- "sku": "msp-toyboxsorting-ios",
+ "sku": "com.msp.toyboxsorting",
  "primary_locale": "en-US",
  "subtitle": "Toy box Sorting Puzzle",
  "keywords": "sorting,toys,shapes,safety,offline,toy box,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

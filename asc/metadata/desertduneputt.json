@@ -3,7 +3,7 @@
  "name": "Desert Dune Putt",
  "xyz": "desertduneputt",
  "bundle_id": "com.msp.desertduneputt",
- "sku": "msp-desertduneputt-ios",
+ "sku": "com.msp.desertduneputt",
  "primary_locale": "en-US",
  "subtitle": "Desert dunes Mini Golf",
  "keywords": "mini golf,putting,desert,dunes,offline,golfputt,desert dunes,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",

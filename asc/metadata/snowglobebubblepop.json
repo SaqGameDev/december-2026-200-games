@@ -3,7 +3,7 @@
  "name": "Snowglobe Bubble Pop",
  "xyz": "snowglobebubblepop",
  "bundle_id": "com.msp.snowglobebubblepop",
- "sku": "msp-snowglobebubblepop-ios",
+ "sku": "com.msp.snowglobebubblepop",
  "primary_locale": "en-US",
  "subtitle": "Snow globe Bubble Shooter",
  "keywords": "bubble shooter,snow globe,winter,puzzle,offline,bubbleshooter,no ads",
@@ -30,7 +30,7 @@
   "tracking": false,
   "note": "Fully offline. No analytics, ads, accounts or network calls. Privacy manifest ships in the Godot export (PrivacyInfo.xcprivacy, NSPrivacyTracking=false, required-reason APIs declared by engine)."
  },
- "support_url": "TODO_USER",
+ "support_url": "https://www.mrsaqlainproductions.com/",
  "marketing_url": "TODO_USER_OPTIONAL",
  "privacy_policy_url": "TODO_USER",
  "copyright": "2026 MR SAQLAIN PRODUCTIONS (SMC-PRIVATE) LIMITED",
