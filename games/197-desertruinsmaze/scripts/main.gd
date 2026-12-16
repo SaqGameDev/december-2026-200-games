@@ -698,6 +698,20 @@ func popup(pos: Vector2, text: String,
 		color: Color = Color(1, 0.9, 0.4)) -> void:
 	super.popup(pos + _scene_off(), text, color)
 
+# Patch Pass 8 maze cell-label re-layout: pill wider than the
+# smallest cell, clamped inside the board, drawn after the walls
+# so START/EXIT stay legible at the highest level.
+func _cell_label(c: Control, text: String, ctr: Vector2, fsize: int,
+		fg: Color, bg: Color, board: Rect2, pill_w: float) -> void:
+	var ph: float = float(fsize) + 12.0
+	var px: float = clampf(ctr.x, board.position.x + pill_w / 2.0 + 2.0,
+		board.position.x + board.size.x - pill_w / 2.0 - 2.0)
+	var py: float = clampf(ctr.y, board.position.y + ph / 2.0 + 2.0,
+		board.position.y + board.size.y - ph / 2.0 - 2.0)
+	rrect(c, Rect2(px - pill_w / 2.0, py - ph / 2.0, pill_w, ph),
+		int(ph / 2.0), bg)
+	dtext(c, text, Vector2(px, py), fsize, fg)
+
 func draw_game(c: Control) -> void:
 	_layout()
 	c.draw_set_transform(scene_off() - Vector2(ox(), 0.0), 0.0, Vector2.ONE)  # Patch Pass 4 viewport
@@ -724,10 +738,7 @@ func draw_game(c: Control) -> void:
 					6.0 + _hash2(x, y, k * 3 + 1) * (cell_px - 12.0),
 					6.0 + _hash2(x, y, k * 5 + 2) * (cell_px - 12.0))
 				c.draw_circle(sp, 2.2, Color(0.62, 0.46, 0.26, 0.6))
-			if Vector2i(x, y) == start_cell:
-				dtext(c, "START",
-					_center(start_cell) + Vector2(0, cell_px * 0.34),
-					16, Color(0.30, 0.19, 0.08))
+			# START label drawn after the walls below (Patch 8)
 	# footprints on visited sand
 	for v in visited.keys():
 		var ctr: Vector2 = _center(v)
@@ -776,6 +787,16 @@ func draw_game(c: Control) -> void:
 					* cell_px * 0.22) + Vector2(tremble,
 					-cell_px * 0.16), 2.6,
 					Color(0.98, 0.86, 0.58, 0.9))
+	_cell_label(c, "START", _center(start_cell)
+		+ Vector2(0, cell_px * 0.30), 24, Color(0.30, 0.19, 0.08),
+		Color(0.97, 0.92, 0.75, 0.96), board, 100.0)
+	if not beacon_buried:
+		var gate_unlocked: bool = scarabs_got >= 3
+		_cell_label(c, "GATE" if gate_unlocked else "SEALED",
+			_center(exit_cell) + Vector2(0, cell_px * 0.34 + 14.0),
+			24, Color(0.62, 1.0, 0.66) if gate_unlocked
+			else Color.WHITE, Color(0.20, 0.12, 0.05, 0.88), board,
+			86.0 if gate_unlocked else 120.0)
 	draw_explorer(c, _pos_px(player_pos), cell_px * 0.94)
 	# blowing sand over everything
 	for mo_v in sand_motes:
@@ -848,12 +869,7 @@ func _draw_gate(c: Control) -> void:
 		gem + Vector2(-cell_px * 0.08, 0)]),
 		PackedColorArray([accent2() if unlocked
 			else Color(0.45, 0.62, 0.58)]))
-	rrect(c, Rect2(ec.x - 36, ec.y + cell_px * 0.34, 72, 28), 13,
-		Color(0.20, 0.12, 0.05, 0.72))
-	dtext(c, "GATE" if unlocked else "SEALED",
-		ec + Vector2(0, cell_px * 0.34 + 14.0), 16,
-		Color(0.62, 1.0, 0.66) if unlocked
-		else Color(1, 1, 1, 0.85))
+	# GATE/SEALED label drawn after the walls in draw_game (Patch 8)
 
 func _draw_edge(c: Control, p: Vector2i, di: int, a: Vector2,
 		b: Vector2) -> void:
@@ -901,7 +917,7 @@ func _draw_panel(c: Control) -> void:
 		else:
 			c.draw_arc(sp, 15.0, 0, TAU, 22,
 				Color(1, 1, 1, 0.35), 3.0, true)
-	dtext(c, "scarabs %d/3" % scarabs_got, Vector2(cx, 262), 23,
+	dtext(c, "scarabs %d/3" % scarabs_got, Vector2(cx, 262), 25,
 		Color(1, 1, 1, 0.85))
 	# sun timer bar
 	var frac: float = clampf(time_left / 140.0, 0.0, 1.0)
@@ -910,9 +926,9 @@ func _draw_panel(c: Control) -> void:
 	if frac > 0.01:
 		rrect(c, Rect2(px + 18, 286, (pw - 36) * frac, 16), 8,
 			Color(0.96, 0.45, 0.30) if time_left < 20.0 else accent())
-	rrect(c, Rect2(cx - 55, 281, 110, 26), 13, Color(0, 0, 0, 0.55))
+	rrect(c, Rect2(cx - 62, 279, 124, 30), 15, Color(0, 0, 0, 0.55))
 	dtext(c, "sun %ds" % maxi(0, int(ceil(time_left))),
-		Vector2(cx, 294), 18, Color.WHITE)
+		Vector2(cx, 294), 21, Color.WHITE)
 	# next sand shift countdown
 	var shift_frac: float = 1.0 if drift_warn > 0.0 else clampf(
 		1.0 - drift_t / _drift_interval(), 0.0, 1.0)
@@ -922,11 +938,11 @@ func _draw_panel(c: Control) -> void:
 		rrect(c, Rect2(px + 18, 322, (pw - 36) * shift_frac, 16), 8,
 			Color(0.96, 0.62, 0.30) if drift_warn > 0.0
 			else Color(0.90, 0.73, 0.45))
-	rrect(c, Rect2(cx - 80, 317, 160, 26), 13, Color(0, 0, 0, 0.55))
+	rrect(c, Rect2(cx - 94, 315, 188, 30), 15, Color(0, 0, 0, 0.55))
 	dtext(c, "sand shifting!" if drift_warn > 0.0 else "next drift",
-		Vector2(cx, 330), 18, Color.WHITE)
+		Vector2(cx, 330), 21, Color.WHITE)
 	dtext(c, "beacon buried" if beacon_buried else "beacon shining",
-		Vector2(cx, 362), 22,
+		Vector2(cx, 362), 24,
 		Color(1.0, 0.72, 0.50) if beacon_buried else accent2())
 	# message, wrapped by hand into short panel lines
 	if msg_t > 0.0 and msg != "":
@@ -934,7 +950,7 @@ func _draw_panel(c: Control) -> void:
 		var lines: Array = []
 		var cur_line: String = ""
 		for wd in words:
-			if cur_line.length() + wd.length() > 17 \
+			if cur_line.length() + wd.length() > 15 \
 					and cur_line != "":
 				lines.append(cur_line)
 				cur_line = wd
@@ -945,7 +961,7 @@ func _draw_panel(c: Control) -> void:
 			lines.append(cur_line)
 		for li in mini(lines.size(), 3):
 			dtext(c, str(lines[li]),
-				Vector2(cx, 394.0 + float(li) * 26.0), 20,
+				Vector2(cx, 394.0 + float(li) * 28.0), 22,
 				Color(1, 1, 1, 0.92))
 	# D-pad
 	var pad: Dictionary = _dpad_rects()

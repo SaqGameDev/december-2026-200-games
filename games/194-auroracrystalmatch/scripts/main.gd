@@ -564,10 +564,11 @@ func draw_game(c: Control) -> void:
 	rrect(c, Rect2(28, 96, W() - 56, 232), 26, panel_col(),
 		Color(1, 1, 1, 0.22), 2)
 	_draw_gem(c, Vector2(92, 158), 40.0, 0)
-	dtext(c, "Charge %d/%d" % [charged, quota], Vector2(92, 222), 23,
+	dtext(c, "Charge", Vector2(92, 216), 24, accent())
+	dtext(c, "%d/%d" % [charged, quota], Vector2(92, 248), 26,
 		accent())
-	dtext(c, "Aurora x%d" % aurora_matches, Vector2(92, 256), 21,
-		Color(1, 1, 1, 0.75))
+	dtext(c, "Aurora x%d" % aurora_matches, Vector2(92, 284), 22,
+		Color(1, 1, 1, 0.9))
 	dtext(c, "Charge the aurora", Vector2(386, 130), 29, ink())
 	dtext(c, "Moves %d" % moves_left, Vector2(W() - 92, 130), 26,
 		Color(1, 0.6, 0.55) if moves_left <= 5 else ink())
@@ -579,7 +580,8 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(168, 156, (W() - 220) * frac, 30), 15, accent())
 		rrect(c, Rect2(168, 156, (W() - 220) * frac, 13), 6,
 			Color(1, 1, 1, 0.35))
-	dtext(c, "%d%%" % int(frac * 100.0), Vector2(386, 172), 22,
+	rrect(c, Rect2(340, 159, 92, 26), 13, Color(0, 0, 0, 0.68))
+	dtext(c, "%d%%" % int(frac * 100.0), Vector2(386, 172), 23,
 		Color(1, 1, 1))
 	# ribbon preview chip: row, target, incoming colour
 	var chip := Rect2(168, 204, W() - 220, 96)
@@ -594,11 +596,11 @@ func draw_game(c: Control) -> void:
 			Color(accent(), 0.65) if i % 2 == 0
 			else Color(accent2(), 0.65))
 	dtext(c, "Aurora next: row %d" % (ribbon_row + 1),
-		chip.position + Vector2(chip.size.x / 2.0 - 52, 58), 25, ink())
+		chip.position + Vector2(chip.size.x / 2.0 - 52, 58), 26, ink())
 	_draw_gem(c, chip.position + Vector2(chip.size.x - 44, 62), 26.0,
 		incoming)
 	dtext(c, gem_names[incoming],
-		chip.position + Vector2(chip.size.x - 44, 92), 18,
+		chip.position + Vector2(chip.size.x - 44, 86), 20,
 		gem_cols[incoming].lightened(0.25))
 	# board
 	rrect(c, Rect2(origin - Vector2(14, 14),
@@ -661,7 +663,7 @@ func draw_game(c: Control) -> void:
 	if msg_t <= 0.0 and moves_left <= 5:
 		line = "Few moves - plan the ring!"
 	dtext(c, line, Vector2(W() / 2, origin.y + cell * ROWS + 176),
-		25, Color(1, 1, 1, 0.92), false)
+		26, Color(1, 1, 1, 0.92), false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func selftest_step(i: int) -> void:

@@ -1043,8 +1043,8 @@ func draw_library(c: Control) -> void:
 			Color(0.05, 0.04, 0.05))
 		c.draw_arc(Vector2(52, ly), 42.0, -PI / 2.0, PI / 2.0, 20,
 			Color(0.55, 0.40, 0.24), 6.0, true)
-	rrect(c, Rect2(8, 108, 114, 40), 16, Color(0, 0, 0, 0.55))
-	dtext(c, "THE STACKS", Vector2(65, 128), 17, accent2())
+	rrect(c, Rect2(8, 106, 152, 44), 16, Color(0, 0, 0, 0.55))
+	dtext(c, "THE STACKS", Vector2(84, 128), 20, accent2())
 
 func draw_desks(c: Control) -> void:
 	var pads: Array = pad_points()
@@ -1083,15 +1083,15 @@ func draw_desks(c: Control) -> void:
 			c.draw_arc(centre, lamp_radius(int(lamp["lvl"])), 0, TAU,
 				48, Color(1.0, 0.92, 0.45, 0.55), 3.0, true)
 		if float(lamp["overheat_t"]) > 0.0:
-			rrect(c, Rect2(centre.x - 62, centre.y - 84, 124, 38),
+			rrect(c, Rect2(centre.x - 84, centre.y - 84, 168, 38),
 				16, Color(0, 0, 0, 0.62))
 			dtext(c, "COOLING %ds" % int(ceil(
 				float(lamp["overheat_t"]))),
-				centre + Vector2(0, -65), 20, Color(1.0, 0.62, 0.52))
+				centre + Vector2(0, -65), 22, Color(1.0, 0.62, 0.52))
 		elif not bool(lamp["switch_on"]):
-			rrect(c, Rect2(centre.x - 44, centre.y - 84, 88, 38),
+			rrect(c, Rect2(centre.x - 64, centre.y - 84, 128, 38),
 				16, Color(0, 0, 0, 0.62))
-			dtext(c, "RESTING", centre + Vector2(0, -65), 20,
+			dtext(c, "RESTING", centre + Vector2(0, -65), 22,
 				Color(0.82, 0.92, 1.0))
 		# level pips
 		for p in int(lamp["lvl"]):
@@ -1329,7 +1329,7 @@ func draw_foe(c: Control, foe: Dictionary) -> void:
 		# pale shield badge: lamplight only half-works on this one
 		c.draw_circle(p + Vector2(-6, -34), 11.0,
 			Color(0.92, 0.90, 0.84, 0.92))
-		dtext(c, "½", p + Vector2(-6, -33), 17, Color(0.35, 0.25, 0.18))
+		dtext(c, "½", p + Vector2(-6, -33), 19, Color(0.25, 0.17, 0.12))
 	else:
 		# clothes moth: fluttering wings, flies over aisle items
 		var flap: float = sin(t_run * 26.0 + float(foe["seed"]) * 9.0)
@@ -1385,7 +1385,7 @@ func draw_panel(c: Control) -> void:
 	dtext(c, "Lamps lit %d/%d" % [lit_count, lamps.size()],
 		Vector2(px + 146, 154), 26, Color(0.92, 0.88, 0.78))
 	dtext(c, "Books safe ♥ %d" % maxi(books, 0),
-		Vector2(px + 146, 180), 24, Color(1.0, 0.72, 0.66))
+		Vector2(px + 146, 180), 26, Color(1.0, 0.72, 0.66))
 	for i in BUILD_TYPES.size():
 		var type: String = BUILD_TYPES[i]
 		var rect: Rect2 = card_rect(i)
@@ -1400,24 +1400,24 @@ func draw_panel(c: Control) -> void:
 			4 if build_type == type else 2)
 		draw_card_icon(c, type, rect.position + Vector2(46, 43))
 		var name_col: Color = Color(1, 1, 1) if afford \
-			else Color(1, 1, 1, 0.45)
+			else Color(1, 1, 1, 0.68)
 		dtext(c, build_name(type), rect.position + Vector2(174, 27),
-			21, name_col)
+			22, name_col)
 		var desc: String = ""
 		match type:
 			"lamp": desc = "Burns + slows pests"
 			"trap": desc = "Sticks 3 pests fast"
 			"bookend": desc = "Blocks until chewed"
-		dtext(c, desc, rect.position + Vector2(174, 54), 17,
-			Color(1, 1, 1, 0.75))
+		dtext(c, desc, rect.position + Vector2(174, 54), 18,
+			Color(1, 1, 1, 0.90), false)
 		dtext(c, "%d stamps" % cost, rect.position + Vector2(174, 78),
-			20, accent() if afford else Color(1.0, 0.55, 0.5))
+			22, accent() if afford else Color(1.0, 0.55, 0.5))
 	# selected actions / hint line
 	if sel_lamp >= 0 and sel_lamp < lamps.size():
 		var lamp: Dictionary = lamps[sel_lamp]
 		var lvl: int = int(lamp["lvl"])
 		var up_rect: Rect2 = upgrade_rect()
-		var up_col: Color = Color(0.16, 0.62, 0.40)
+		var up_col: Color = Color(0.10, 0.45, 0.28)
 		var up_text: String = "MAX LEVEL"
 		if lvl < 3:
 			var cost2: int = upgrade_cost(lvl)
@@ -1436,7 +1436,7 @@ func draw_panel(c: Control) -> void:
 		dtext(c, "Sell", s_rect.get_center(), 27, Color(1, 1, 1))
 		var sw_rect: Rect2 = switch_rect()
 		rrect(c, sw_rect, 16,
-			Color(0.72, 0.52, 0.16) if bool(lamp["switch_on"])
+			Color(0.55, 0.38, 0.10) if bool(lamp["switch_on"])
 			else Color(0.30, 0.42, 0.55),
 			Color(1, 1, 1, 0.35), 2)
 		dtext(c, "Off" if bool(lamp["switch_on"]) else "On",
@@ -1449,8 +1449,8 @@ func draw_panel(c: Control) -> void:
 		else:
 			info = "Bookend: %d%% left" % int(round(
 				float(it["hp"]) / float(it["maxhp"]) * 100.0))
-		dtext(c, info, Vector2(px + 78, 534 + _panel_oy()), 21,
-			Color(1, 1, 1, 0.85))
+		dtext(c, info, Vector2(px + 146, 534 + _panel_oy()), 23,
+			Color(1, 1, 1, 0.95))
 		var s_rect2: Rect2 = sell_rect()
 		rrect(c, s_rect2, 16, Color(0.62, 0.34, 0.30),
 			Color(1, 1, 1, 0.35), 2)
@@ -1463,18 +1463,22 @@ func draw_panel(c: Control) -> void:
 			hint_line = "Tap an aisle to lay it"
 		elif not wave_active and wave < waves_total:
 			hint_line = "Build, then start wave"
-		dtext(c, hint_line, Vector2(px + 146, 534 + _panel_oy()), 24,
-			Color(1, 1, 1, 0.80))
+		dtext(c, hint_line, Vector2(px + 146, 534 + _panel_oy()), 25,
+			Color(1, 1, 1, 0.92), false)
 	if msg_t > 0.0:
-		dtext(c, msg_text, Vector2(px + 146, 593 + _panel_oy()), 21,
+		var mfs: int = 23
+		while mfs > 19 and font_bold.get_string_size(msg_text,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, mfs).x > 276.0:
+			mfs -= 1
+		dtext(c, msg_text, Vector2(px + 146, 593 + _panel_oy()), mfs,
 			Color(1.0, 0.70, 0.62))
 	else:
 		dtext(c, "Rest hot lamps in time",
-			Vector2(px + 146, 593 + _panel_oy()), 20, Color(1, 1, 1, 0.55))
+			Vector2(px + 146, 593 + _panel_oy()), 23, Color(1, 1, 1, 0.85), false)
 	var st_rect: Rect2 = start_rect()
 	var can_start: bool = not wave_active and wave < waves_total
 	rrect(c, st_rect, 18,
-		Color(0.16, 0.65, 0.38) if can_start else Color(0.32, 0.38, 0.44),
+		Color(0.10, 0.48, 0.27) if can_start else Color(0.32, 0.38, 0.44),
 		Color(1, 1, 1, 0.40), 2)
 	var start_text: String = "▶ Wave %d" % (wave + 1)
 	if wave_active:

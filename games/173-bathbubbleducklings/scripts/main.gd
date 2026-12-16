@@ -613,7 +613,9 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(dash_x, DANGER_Y), Vector2(dash_x + 34.0, DANGER_Y),
 			danger_col, 5.0, true)
 		dash_x += 56.0
-	dtext(c, "tub line", Vector2(w - 74.0, DANGER_Y - 20.0), 21,
+	rrect(c, Rect2(w - 133.0, DANGER_Y - 38.0, 118.0, 36.0), 18,
+		Color(1.0, 0.98, 0.94, 0.88))
+	dtext(c, "tub line", Vector2(w - 74.0, DANGER_Y - 20.0), 24,
 		Color(0.62, 0.16, 0.20), false)
 	# grid bubbles
 	for k_v in grid.keys():
@@ -692,7 +694,7 @@ func draw_game(c: Control) -> void:
 		Color(0.08, 0.32, 0.42), false)
 	_draw_bubble(c, next_rect.get_center() + Vector2(0, 2), next_b,
 		R * 0.82, false)
-	dtext(c, "tap to swap", next_rect.get_center() + Vector2(0, 52), 22,
+	dtext(c, "tap to swap", next_rect.get_center() + Vector2(0, 52), 24,
 		Color(0.08, 0.32, 0.42), false)
 	# duckling tally box on the right
 	var info_rect := Rect2(w - 200.0, 972.0, 156.0, 140.0)
@@ -703,16 +705,16 @@ func draw_game(c: Control) -> void:
 		info_rect.get_center() + Vector2(34, -34), 34,
 		Color(0.08, 0.32, 0.42))
 	dtext(c, "%d popped" % popped, info_rect.get_center() + Vector2(0, 16),
-		24, Color(0.08, 0.32, 0.42), false)
+		26, Color(0.08, 0.32, 0.42), false)
 	dtext(c, "%d shots left" % maxi(0, shots_limit - shots),
-		info_rect.get_center() + Vector2(0, 50), 22,
+		info_rect.get_center() + Vector2(0, 50), 24,
 		Color(0.08, 0.32, 0.42), false)
 	if shots_limit - shots <= 5 and state == ST_PLAYING:
 		dtext(c, "%d shots left!" % (shots_limit - shots),
-			Vector2(w / 2.0, 924.0), 27, Color(0.70, 0.18, 0.20))
+			Vector2(w / 2.0, 924.0), 27, Color(0.62, 0.14, 0.16))
 	else:
 		dtext(c, "Duck bubbles clear their whole row",
-			Vector2(w / 2.0, 924.0), 24, Color(0.08, 0.34, 0.44), false)
+			Vector2(w / 2.0, 924.0), 26, Color(0.08, 0.34, 0.44), false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 # ------------------------------------------------------------ bot

@@ -130,6 +130,54 @@ func accent() -> Color: return col("accent", Color(1.0, 0.75, 0.25))
 func accent2() -> Color: return col("accent2", Color(0.30, 0.90, 0.75))
 func ink() -> Color: return col("ink", Color(1, 1, 1))
 func panel_col() -> Color: return col("panel", Color(0.10, 0.12, 0.30, 0.92))
+# Patch Pass 8: core accent text (menu subtitle, HUD extra, panel
+# headings) washed out where accent ~= background (55/200 subtitles
+# below WCAG 4.5, worst ~1.0; outline alone left muddy text, e.g.
+# #136 red-on-green, #49 accent CR ~1.1). readable() nudges the
+# colour toward black or white — whichever reaches the target with
+# the smaller move, hue preserved as far as possible — and returns
+# the colour unchanged when it already passes, so unaffected games
+# render identically.
+func _rel_lum(c: Color) -> float:
+	var r := c.r / 12.92 if c.r <= 0.04045 else pow((c.r + 0.055) / 1.055, 2.4)
+	var g := c.g / 12.92 if c.g <= 0.04045 else pow((c.g + 0.055) / 1.055, 2.4)
+	var b := c.b / 12.92 if c.b <= 0.04045 else pow((c.b + 0.055) / 1.055, 2.4)
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b
+func _contrast(a: Color, b: Color) -> float:
+	var la := _rel_lum(a)
+	var lb := _rel_lum(b)
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+func readable(c: Color, bg: Color, target: float = 4.5) -> Color:
+	if _contrast(c, bg) >= target:
+		return c
+	var best := c
+	var best_t := 2.0
+	for dest in [Color(0, 0, 0, c.a), Color(1, 1, 1, c.a)]:
+		var lo := 0.0
+		var hi := 1.0
+		if _contrast(dest, bg) < target:
+			continue
+		for i in 24:
+			var mid := (lo + hi) / 2.0
+			if _contrast(c.lerp(dest, mid), bg) >= target:
+				hi = mid
+			else:
+				lo = mid
+		if hi < best_t:
+			best_t = hi
+			best = c.lerp(dest, hi)
+	return best
+func accent_on(bg: Color) -> Color:
+	return readable(accent(), bg)
+func panel_bg() -> Color:
+	# panel colour composited over the menu gradient midpoint
+	var p := panel_col()
+	var under := bg_top().lerp(bg_bot(), 0.5)
+	return Color(under.lerp(Color(p.r, p.g, p.b), p.a), 1.0)
+func ink_on_panel() -> Color:
+	# Patch Pass 8: ink vs panel was CR ~1.3 in 8 games (dark-on-dark
+	# or white-on-cream panel body text near-invisible).
+	return readable(ink(), panel_bg())
 
 # ---------------------------------------------------------------- save
 func _save_path() -> String: return "user://save.cfg"
@@ -268,14 +316,18 @@ func _clear_ui() -> void:
 	_hud_fs_cache = -1
 func _label(text: String, pos: Vector2, size: Vector2, fsize: int, color: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, bold: bool = true) -> Label:
 	var l := Label.new()
+	# Patch Pass 8 (fresh-eyes critical): autowrap + font BEFORE text/size.
+	# The old order let the label's minimum size expand to the longest
+	# unwrapped paragraph — every How-to-Play text ran off the panel edge
+	# in all 200 games (measured 1268px label in a 532px text area).
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_override("font", font_bold if bold else font_reg)
+	l.add_theme_font_size_override("font_size", fsize)
 	l.text = text
 	l.position = pos
 	l.size = size
 	l.horizontal_alignment = align
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_override("font", font_bold if bold else font_reg)
-	l.add_theme_font_size_override("font_size", fsize)
 	l.add_theme_color_override("font_color", color)
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
 	l.add_theme_constant_override("shadow_offset_x", 0)
@@ -285,6 +337,7 @@ func _label(text: String, pos: Vector2, size: Vector2, fsize: int, color: Color,
 	l.add_theme_constant_override("outline_size", 6 if fsize >= 28 else 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(l)
+	l.size = size  # re-assert: minimum-size expansion must not widen it
 	return l
 func _style(color: Color, radius: int, border: Color = Color(0, 0, 0, 0), bw: int = 0, shadow: bool = true) -> StyleBoxFlat:
 	# Patch Pass 5 perf: array key, not string formatting (measured
@@ -363,12 +416,12 @@ func _show_menu() -> void:
 	var oyv := oy()
 	var title_y := oyv + bh * (0.10 if is_portrait() else 0.07)
 	if is_portrait():
-		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(w - 60, 150), 64, ink())
-		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 146), Vector2(w - 80, 64), 28, accent(), HORIZONTAL_ALIGNMENT_CENTER, false)
+		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(w - 60, 150), 64, readable(ink(), bg_top().lerp(bg_bot(), 0.12), 3.0))
+		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 146), Vector2(w - 80, 64), 28, accent_on(bg_top().lerp(bg_bot(), 0.22)), HORIZONTAL_ALIGNMENT_CENTER, false)
 	else:
 		# cap title width so wide menus do not hollow out (640 = base)
-		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(minf(640.0, w * 0.50), 130), 56, ink())
-		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 132), Vector2(minf(620.0, w * 0.50 - 20), 64), 27, accent(), HORIZONTAL_ALIGNMENT_CENTER, false)
+		_label(str(cfg.get("title", "Game")), Vector2(30, title_y), Vector2(minf(640.0, w * 0.50), 130), 56, readable(ink(), bg_top().lerp(bg_bot(), 0.12), 3.0))
+		_label(str(cfg.get("subtitle", "")), Vector2(40, title_y + 132), Vector2(minf(620.0, w * 0.50 - 20), 64), 27, accent_on(bg_top().lerp(bg_bot(), 0.25)), HORIZONTAL_ALIGNMENT_CENTER, false)
 	var bw := minf(430.0, w - 110.0)
 	var by := oyv + bh * (0.52 if is_portrait() else 0.24)
 	var gap1 := 122.0 if is_portrait() else 118.0
@@ -406,12 +459,24 @@ func _show_howto() -> void:
 	state = ST_HOWTO
 	_clear_ui()
 	var w := W(); var h := H()
-	var pw := minf(620.0, w - 70.0)
-	var ph := minf(760.0, h - 170.0)
+	# Patch Pass 8: wider/taller panel + measured auto-fit font so the
+	# longest how-to (987 chars) fits portrait AND landscape without
+	# clipping (was 620x760/550, 30px fixed, text unwrapped — see _label).
+	var pw := minf(900.0, w - 60.0) if not is_portrait() else minf(650.0, w - 60.0)
+	var ph := minf(540.0, h - 150.0) if not is_portrait() else minf(840.0, h - 240.0)
 	var rect := Rect2((w - pw) / 2, (h - ph) / 2 - 30, pw, ph)
 	_panel(rect)
-	_label("How to Play", rect.position + Vector2(20, 26), Vector2(pw - 40, 70), 44, accent())
-	_label(str(cfg.get("howto", "")), rect.position + Vector2(44, 112), Vector2(pw - 88, ph - 150), 30, ink(), HORIZONTAL_ALIGNMENT_LEFT, false)
+	_label("How to Play", rect.position + Vector2(20, 26), Vector2(pw - 40, 70), 44, accent_on(panel_bg()))
+	var howto_text := str(cfg.get("howto", ""))
+	var text_w := pw - 88.0
+	var text_h := ph - 150.0
+	var fsize := 20
+	for cand in range(30, 19, -1):
+		if font_reg.get_multiline_string_size(howto_text, HORIZONTAL_ALIGNMENT_LEFT, text_w, cand).y <= text_h:
+			fsize = cand
+			break
+	var body := _label(howto_text, rect.position + Vector2(44, 112), Vector2(text_w, text_h), fsize, ink_on_panel(), HORIZONTAL_ALIGNMENT_LEFT, false)
+	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	var back := _button("Back", Vector2(w / 2 - 160, rect.position.y + ph + 26), Vector2(320, 82), accent2().darkened(0.18), 34)
 	back.pressed.connect(func() -> void: sfx("tap"); _show_menu())
 	canvas.queue_redraw()
@@ -419,7 +484,7 @@ func _show_howto() -> void:
 func _toggle_row(text: String, value: bool, y: float, cb: Callable) -> void:
 	var w := W()
 	var pw := minf(560.0, w - 90.0)
-	_label(text, Vector2((w - pw) / 2 + 10, y), Vector2(pw - 190, 88), 34, ink(), HORIZONTAL_ALIGNMENT_LEFT)
+	_label(text, Vector2((w - pw) / 2 + 10, y), Vector2(pw - 190, 88), 34, ink_on_panel(), HORIZONTAL_ALIGNMENT_LEFT)
 	var b := _button("ON" if value else "OFF", Vector2((w + pw) / 2 - 170, y), Vector2(160, 88),
 		Color(0.16, 0.65, 0.38) if value else Color(0.55, 0.30, 0.32), 32)
 	b.pressed.connect(cb)
@@ -432,15 +497,21 @@ func _show_settings() -> void:
 	var ph := 560.0
 	var rect := Rect2((w - pw) / 2, (h - ph) / 2 - 40, pw, ph)
 	_panel(rect)
-	_label("Settings", rect.position + Vector2(20, 24), Vector2(pw - 40, 70), 44, accent())
+	_label("Settings", rect.position + Vector2(20, 24), Vector2(pw - 40, 70), 44, accent_on(panel_bg()))
 	_toggle_row("Music", music_on, rect.position.y + 130, func() -> void:
 		music_on = not music_on; save_game(); _play_music(); sfx("tap"); _show_settings())
 	_toggle_row("Sound effects", sfx_on, rect.position.y + 228, func() -> void:
 		sfx_on = not sfx_on; save_game(); sfx("tap"); _show_settings())
 	_toggle_row("Vibration", vibrate_on, rect.position.y + 326, func() -> void:
 		vibrate_on = not vibrate_on; save_game(); buzz(30); sfx("tap"); _show_settings())
+	# Patch Pass 8 (fresh-eyes major): reset was one tap, no confirmation,
+	# directly under the toggles — two-tap confirm now.
 	var reset := _button("Reset progress", Vector2(w / 2 - 190, rect.position.y + 430), Vector2(380, 88), Color(0.62, 0.28, 0.30), 30)
 	reset.pressed.connect(func() -> void:
+		if reset.text != "Tap again to confirm":
+			reset.text = "Tap again to confirm"
+			sfx("tap")
+			return
 		best_score = 0; unlocked_level = 1; level = 1; total_plays = 0; total_wins = 0
 		first_play_hint = true; save_game(); sfx("fail"); _show_settings())
 	var back := _button("Back", Vector2(w / 2 - 160, rect.position.y + ph + 26), Vector2(320, 82), accent2().darkened(0.18), 34)
@@ -455,7 +526,7 @@ func _show_settings() -> void:
 func _build_hud() -> void:
 	_clear_ui()
 	var w := W()
-	hud_score = _label("Score 0", Vector2(24, 18), Vector2(252, 56), 34, ink(), HORIZONTAL_ALIGNMENT_LEFT)
+	hud_score = _label("Score 0", Vector2(24, 18), Vector2(252, 56), 34, readable(ink(), bg_top()), HORIZONTAL_ALIGNMENT_LEFT)
 	# Patch Pass 3 viewport: beyond base width, cap the extra label at
 	# 430 wide centred on w/2 instead of stretching to the pause button
 	# (its centred text drifted right as w grew). Base size unchanged.
@@ -464,7 +535,7 @@ func _build_hud() -> void:
 	if w > base_w():
 		extra_w = minf(430.0, extra_w)
 		extra_x = maxf(272.0, w / 2.0 - extra_w / 2.0)
-	hud_extra_label = _label("", Vector2(extra_x, 18), Vector2(extra_w, 56), 31, accent())
+	hud_extra_label = _label("", Vector2(extra_x, 18), Vector2(extra_w, 56), 31, accent_on(bg_top()))
 	var pause := _button("❚❚", Vector2(w - 112, 12), Vector2(88, 84), Color(0.16, 0.18, 0.38, 0.92), 32)
 	pause.pressed.connect(func() -> void: sfx("tap"); pause_game())
 	_update_hud()
@@ -520,8 +591,8 @@ func _show_pause() -> void:
 	var pw := minf(540.0, w - 80.0)
 	var rect := Rect2((w - pw) / 2, h / 2 - 330, pw, 660)
 	_panel(rect)
-	_label("Paused", rect.position + Vector2(20, 30), Vector2(pw - 40, 80), 52, accent())
-	_label("Score %d    •    Best %d" % [score, best_score], rect.position + Vector2(20, 122), Vector2(pw - 40, 48), 30, ink(), HORIZONTAL_ALIGNMENT_CENTER, false)
+	_label("Paused", rect.position + Vector2(20, 30), Vector2(pw - 40, 80), 52, accent_on(panel_bg()))
+	_label("Score %d    •    Best %d" % [score, best_score], rect.position + Vector2(20, 122), Vector2(pw - 40, 48), 30, ink_on_panel(), HORIZONTAL_ALIGNMENT_CENTER, false)
 	var bw := pw - 110.0
 	var resume := _button("Resume", Vector2(w / 2 - bw / 2, rect.position.y + 196), Vector2(bw, 88), Color(0.16, 0.65, 0.38), 38)
 	resume.pressed.connect(func() -> void: sfx("select"); resume_game())
@@ -566,11 +637,11 @@ func _show_over() -> void:
 	var rect := Rect2((w - pw) / 2, h / 2 - 350, pw, 700)
 	_panel(rect)
 	_label(("★ Level Complete! ★" if bool(cfg.get("has_levels", false)) else "★ You Win! ★") if over_win else "Game Over", rect.position + Vector2(16, 34), Vector2(pw - 32, 84), 50,
-		Color(0.45, 1.0, 0.62) if over_win else Color(1.0, 0.55, 0.5))
+		readable(Color(0.45, 1.0, 0.62) if over_win else Color(1.0, 0.55, 0.5), panel_bg(), 3.0))
 	if over_msg != "":
-		_label(over_msg, rect.position + Vector2(36, 130), Vector2(pw - 72, 92), 30, ink(), HORIZONTAL_ALIGNMENT_CENTER, false)
-	_label("Score  %d" % score, rect.position + Vector2(20, 232), Vector2(pw - 40, 64), 46, accent())
-	_label("Best  %d" % best_score, rect.position + Vector2(20, 304), Vector2(pw - 40, 48), 30, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_CENTER, false)
+		_label(over_msg, rect.position + Vector2(36, 130), Vector2(pw - 72, 92), 30, ink_on_panel(), HORIZONTAL_ALIGNMENT_CENTER, false)
+	_label("Score  %d" % score, rect.position + Vector2(20, 232), Vector2(pw - 40, 64), 46, accent_on(panel_bg()))
+	_label("Best  %d" % best_score, rect.position + Vector2(20, 304), Vector2(pw - 40, 48), 30, readable(Color(1, 1, 1, 0.85), panel_bg()), HORIZONTAL_ALIGNMENT_CENTER, false)
 	var bw := pw - 110.0
 	var y := rect.position.y + 382
 	if over_win and bool(cfg.get("has_levels", false)):
@@ -591,7 +662,7 @@ func _show_quit() -> void:
 	var pw := minf(540.0, w - 80.0)
 	var rect := Rect2((w - pw) / 2, h / 2 - 220, pw, 440)
 	_panel(rect)
-	_label("Quit game?", rect.position + Vector2(20, 36), Vector2(pw - 40, 76), 48, accent())
+	_label("Quit game?", rect.position + Vector2(20, 36), Vector2(pw - 40, 76), 48, accent_on(panel_bg()))
 	var bw := pw - 110.0
 	var stay := _button("Keep Playing", Vector2(w / 2 - bw / 2, rect.position.y + 150), Vector2(bw, 88), Color(0.16, 0.65, 0.38), 36)
 	stay.pressed.connect(func() -> void: sfx("tap"); _show_menu())
@@ -643,9 +714,12 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_RESIZED:
 		match state:
 			ST_MENU: _show_menu()
+			ST_HOWTO: _show_howto()
+			ST_SETTINGS: _show_settings()
 			ST_PLAYING: _build_hud()
 			ST_PAUSED: _show_pause()
 			ST_OVER: _show_over()
+			ST_QUIT: _show_quit()
 		if canvas != null:
 			canvas.queue_redraw()
 

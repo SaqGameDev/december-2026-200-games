@@ -739,6 +739,20 @@ func _m_edge(verts: PackedVector3Array, cols: PackedColorArray,
 	_m_circle(verts, cols, a, cell_px * 0.15, Color(0.36, 0.25, 0.15))
 	_m_circle(verts, cols, b, cell_px * 0.15, Color(0.36, 0.25, 0.15))
 
+# Patch Pass 8 maze cell-label re-layout: pill wider than the
+# smallest cell, clamped inside the board, drawn after the walls
+# so START/EXIT stay legible at the highest level.
+func _cell_label(c: Control, text: String, ctr: Vector2, fsize: int,
+		fg: Color, bg: Color, board: Rect2, pill_w: float) -> void:
+	var ph: float = float(fsize) + 12.0
+	var px: float = clampf(ctr.x, board.position.x + pill_w / 2.0 + 2.0,
+		board.position.x + board.size.x - pill_w / 2.0 - 2.0)
+	var py: float = clampf(ctr.y, board.position.y + ph / 2.0 + 2.0,
+		board.position.y + board.size.y - ph / 2.0 - 2.0)
+	rrect(c, Rect2(px - pill_w / 2.0, py - ph / 2.0, pill_w, ph),
+		int(ph / 2.0), bg)
+	dtext(c, text, Vector2(px, py), fsize, fg)
+
 func draw_game(c: Control) -> void:
 	c.draw_set_transform(scene_off(), 0.0, Vector2.ONE)
 	_layout()
@@ -751,8 +765,7 @@ func draw_game(c: Control) -> void:
 	# Patch Pass 5 perf: static floor+litter is one batched mesh
 	_ensure_static_meshes()
 	c.draw_mesh(_floor_mesh, null)
-	dtext(c, "START", _center(start_cell) + Vector2(0, cell_px * 0.32),
-		14, Color(1, 1, 1, 0.70))
+	# START label drawn after the edge mesh below (Patch Pass 8)
 	# breadcrumb trail under its leaf piles
 	for k in trail.keys():
 		var tr: Dictionary = trail[k]
@@ -809,16 +822,19 @@ func draw_game(c: Control) -> void:
 		else:
 			c.draw_arc(sp, cell_px * 0.09, 0, TAU, 18,
 				Color(1, 1, 1, 0.45), 3.0, true)
-	rrect(c, Rect2(ec.x - 34, ec.y + cell_px * 0.30, 68, 30), 14,
-		Color(0, 0, 0, 0.55))
-	dtext(c, "HOME" if unlocked else "SHUT",
-		ec + Vector2(0, cell_px * 0.30 + 15.0), 17,
-		Color(0.65, 1.0, 0.68) if unlocked else Color(1, 1, 1, 0.70))
+	# HOME/SHUT label drawn after the edge mesh below (Patch 8)
 	for p2 in acorns.keys():
 		draw_acorn(c, _center(p2), cell_px * 0.92)
 	# hedge walls: autumn tree-lines along walled edges
 	# Patch Pass 5 perf: static edges are one batched mesh
 	c.draw_mesh(_edge_mesh, null)
+	_cell_label(c, "START", _center(start_cell)
+		+ Vector2(0, cell_px * 0.30), 24, Color.WHITE,
+		Color(0, 0, 0, 0.72), board, 100.0)
+	_cell_label(c, "HOME" if unlocked else "SHUT",
+		ec + Vector2(0, cell_px * 0.30 + 15.0), 24,
+		Color(0.65, 1.0, 0.68) if unlocked else Color.WHITE,
+		Color(0, 0, 0, 0.72), board, 98.0)
 	draw_squirrel(c, _pos_px(player_pos), cell_px * 0.92)
 	# falling leaves over everything
 	for lf_v in leaves_falling:
@@ -849,7 +865,7 @@ func draw_game(c: Control) -> void:
 		status = "Gust! Leaves lifting!"
 	elif msg_t > 0.0 and msg != "":
 		status = msg
-	dtext(c, status, Vector2(base_w() / 2.0, strip_y + 23), 25, Color.WHITE)
+	dtext(c, status, Vector2(base_w() / 2.0, strip_y + 23), 27, Color.WHITE)
 	# trail-buried meter
 	var total: int = maxi(trail.size(), 1)
 	var buried_frac: float = 0.0
@@ -862,8 +878,11 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(24, strip_y + 52,
 			(base_w() - 48) * clampf(buried_frac, 0.0, 1.0), 14), 7,
 			accent())
+	# Patch Pass 8: dark pill (white on the orange fill was CR 2.11)
+	rrect(c, Rect2(base_w() / 2.0 - 125, strip_y + 44, 250, 30), 15,
+		Color(0, 0, 0, 0.72))
 	dtext(c, "trail buried %d%%" % int(round(buried_frac * 100.0)),
-		Vector2(base_w() / 2.0, strip_y + 59), 15, Color.WHITE)
+		Vector2(base_w() / 2.0, strip_y + 59), 22, Color.WHITE)
 	# D-pad
 	var pad: Dictionary = _dpad_rects()
 	var arrows: Dictionary = {Vector2i(0, -1): "▲", Vector2i(0, 1): "▼",
@@ -1070,9 +1089,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		c.draw_line(afm_bur + Vector2(sin(afm_ra2) * 24.0, -8),
 			afm_bur + Vector2(sin(afm_ra2) * 38.0, 24),
 			Color(0.36, 0.25, 0.15), 5.0, true)
-	rrect(c, Rect2(afm_bur.x - 32, afm_bur.y + 34, 64, 28), 14,
+	rrect(c, Rect2(afm_bur.x - 46, afm_bur.y + 30, 80, 32), 16,
 		Color(0, 0, 0, 0.55))
-	dtext(c, "HOME", afm_bur + Vector2(0, 48), 17,
+	dtext(c, "HOME", afm_bur + Vector2(-6, 46), 20,
 		Color(0.65, 1.0, 0.68))
 	rrect(c, afm_panel, 30, Color(0, 0, 0, 0),
 		Color(0.36, 0.24, 0.14), 8)

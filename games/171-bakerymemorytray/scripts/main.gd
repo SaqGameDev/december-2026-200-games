@@ -515,16 +515,21 @@ func _draw_card(c: Control, i: int) -> void:
 			_draw_pastry(c, ctr + Vector2(0, -cell * 0.12), kind,
 				cell * 0.27)
 		if squash > 0.82:
+			var nfs: int = mini(26, maxi(19, int(cell * 0.16)))
+			while nfs > 15 and font_bold.get_string_size(
+					kind_names[kind], HORIZONTAL_ALIGNMENT_LEFT,
+					-1, nfs).x > rect.size.x + 8.0:
+				nfs -= 1
 			dtext(c, kind_names[kind],
 				Vector2(ctr.x, rect.end.y - cell * 0.11),
-				maxi(18, int(cell * 0.145)), Color(0.32, 0.20, 0.14))
+				nfs, Color(0.32, 0.20, 0.14))
 			if matched:
 				c.draw_polygon(star_points(
 					Vector2(rect.end.x - 20.0, rect.position.y + 20.0),
 					11, 5), PackedColorArray([accent()]))
 			elif wanted:
-				dtext(c, "ORDER!", Vector2(rect.position.x + 42.0,
-					rect.position.y + 20.0), 20, Color(0.85, 0.45, 0.10))
+				dtext(c, "ORDER!", Vector2(rect.position.x + 54.0,
+					rect.position.y + 20.0), 22, Color(0.68, 0.32, 0.06))
 	else:
 		rrect(c, r2, 18, Color(0.42, 0.24, 0.34),
 			Color(1.0, 0.72, 0.30, 0.75), 3)
@@ -563,7 +568,7 @@ func _draw_ticket(c: Control) -> void:
 	if frac > 0.01:
 		rrect(c, Rect2(44, 152, 148.0 * frac, 15), 7,
 			Color(0.95, 0.45, 0.35) if moves_left <= 3 else accent())
-	dtext(c, "Tips %d" % tips_total, Vector2(118, 188), 24,
+	dtext(c, "Tips %d" % tips_total, Vector2(118, 188), 26,
 		Color(1.0, 0.85, 0.45), false)
 	# Current order ticket, centre.
 	rrect(c, Rect2(214, 110, 292, 84), 16, Color(1.0, 0.96, 0.86),
@@ -571,28 +576,28 @@ func _draw_ticket(c: Control) -> void:
 	if wanted >= 0:
 		var pulse: float = 1.0 + sin(time_alive * 4.0) * 0.05
 		_draw_pastry(c, Vector2(252, 152), wanted, 28.0 * pulse)
-		dtext(c, "ORDER", Vector2(402, 128), 20,
-			Color(0.72, 0.45, 0.20))
+		dtext(c, "ORDER", Vector2(402, 128), 23,
+			Color(0.58, 0.33, 0.12))
 		var name_size: int = 28 if kind_names[wanted].length() <= 11 \
-			else 23
+			else 24
 		dtext(c, kind_names[wanted], Vector2(402, 156), name_size,
 			Color(0.32, 0.20, 0.14))
 		# tip coins
 		for k in 5:
 			var cp := Vector2(346.0 + float(k) * 28.0, 184.0)
 			if tip_now >= (k + 1) * 10:
-				c.draw_circle(cp, 9.5, Color(1.0, 0.80, 0.25))
-				c.draw_arc(cp, 9.5, 0, TAU, 20,
+				c.draw_circle(cp, 10.5, Color(1.0, 0.80, 0.25))
+				c.draw_arc(cp, 10.5, 0, TAU, 20,
 					Color(0.72, 0.50, 0.10), 3.0, true)
-				dtext(c, "10", cp, 13, Color(0.55, 0.38, 0.05))
+				dtext(c, "10", cp, 14, Color(0.42, 0.26, 0.02))
 			else:
-				c.draw_arc(cp, 9.5, 0, TAU, 20,
+				c.draw_arc(cp, 10.5, 0, TAU, 20,
 					Color(0.75, 0.68, 0.58), 3.0, true)
 	else:
 		dtext(c, "All orders served!", Vector2(360, 152), 28,
 			Color(0.32, 0.20, 0.14))
 	# Next orders, right column.
-	dtext(c, "NEXT", Vector2(600, 122), 21, Color(1, 1, 1, 0.8))
+	dtext(c, "NEXT", Vector2(600, 122), 24, Color(1, 1, 1, 0.95))
 	var nxt: Array = _next_orders(2)
 	for k in nxt.size():
 		var np := Vector2(556.0 + float(k) * 88.0, 166.0)
@@ -791,9 +796,9 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		Color(0.98, 0.45, 0.65))
 	c.draw_circle(center + Vector2(-148, -104), 8.0,
 		Color(1.0, 0.96, 0.86))
-	dtext(c, "ORDER", center + Vector2(-72, -122), 24,
-		Color(0.72, 0.45, 0.20))
-	dtext(c, "Donut", center + Vector2(-72, -96), 25,
+	dtext(c, "ORDER", center + Vector2(-72, -122), 26,
+		Color(0.58, 0.33, 0.12))
+	dtext(c, "Donut", center + Vector2(-72, -96), 27,
 		Color(0.32, 0.20, 0.14))
 	for bmt_coin in 3:
 		var bmt_cp: Vector2 = center + Vector2(
@@ -801,7 +806,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		c.draw_circle(bmt_cp, 14.0, Color(1.0, 0.80, 0.25))
 		c.draw_arc(bmt_cp, 14.0, 0, TAU, 22,
 			Color(0.72, 0.50, 0.10), 3.5, true)
-		dtext(c, "10", bmt_cp, 17, Color(0.55, 0.38, 0.05))
+		dtext(c, "10", bmt_cp, 19, Color(0.42, 0.26, 0.02))
 	# six tray cards, 3 x 2
 	for bmt_i in 6:
 		var bmt_ctr: Vector2 = center + Vector2(

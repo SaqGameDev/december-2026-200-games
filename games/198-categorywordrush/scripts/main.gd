@@ -390,8 +390,8 @@ func draw_game(c: Control) -> void:
 	var banner := Rect2(w / 2.0 - bw / 2.0, 104, bw, 128)
 	rrect(c, banner, 30, Color(0.10, 0.12, 0.30, 0.95),
 		_cat_col(), 4)
-	dtext(c, "NAME THE CATEGORY", Vector2(w / 2.0, 140), 24,
-		Color(1, 1, 1, 0.75))
+	dtext(c, "NAME THE CATEGORY", Vector2(w / 2.0, 140), 26,
+		Color(1, 1, 1, 0.92))
 	dtext(c, _cat_name().to_upper(), Vector2(w / 2.0, 192), 56,
 		_cat_col())
 	# clock bar
@@ -401,8 +401,9 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(40, 250, (w - 80) * frac, 26), 13,
 			Color(0.96, 0.40, 0.35) if time_left < 10.0
 			else accent())
+	rrect(c, Rect2(w / 2.0 - 46, 248, 92, 30), 15, Color(0, 0, 0, 0.55))
 	dtext(c, "%ds" % maxi(0, int(ceil(time_left))),
-		Vector2(w / 2.0, 263), 20, Color(0.16, 0.12, 0.05))
+		Vector2(w / 2.0, 263), 22, Color.WHITE)
 	# hearts left, streak flames centre, multiplier right
 	for i in 3:
 		c.draw_polygon(heart_points(
@@ -433,7 +434,9 @@ func draw_game(c: Control) -> void:
 			edge = Color(1.0, 0.45, 0.40)
 		rrect(c, rr, 24, fill, edge, 3)
 		var fsize: int = 36
-		if word.length() > 10:
+		if word.length() > 12:
+			fsize = 22
+		elif word.length() > 10:
 			fsize = 26
 		elif word.length() > 8:
 			fsize = 28
@@ -446,10 +449,10 @@ func draw_game(c: Control) -> void:
 	rrect(c, strip, 24, Color(0, 0, 0, 0.38),
 		Color(1, 1, 1, 0.18), 2)
 	dtext(c, "ALREADY NAMED %d/%d" % [correct_count, target],
-		Vector2(w / 2.0, 880), 21, accent())
+		Vector2(w / 2.0, 880), 24, accent())
 	if used_list.is_empty():
 		dtext(c, "nothing yet — start tapping!",
-			Vector2(w / 2.0, 926), 24, Color(1, 1, 1, 0.65))
+			Vector2(w / 2.0, 926), 26, Color(1, 1, 1, 0.85))
 	else:
 		var show: Array = used_list.slice(
 			maxi(0, used_list.size() - 12))
@@ -461,10 +464,18 @@ func draw_game(c: Control) -> void:
 				line1 = piece if line1 == "" else line1 + " · " + piece
 			else:
 				line2 = piece if line2 == "" else line2 + " · " + piece
-		dtext(c, line1, Vector2(w / 2.0, 916), 23,
+		var fs1: int = 23
+		while fs1 > 16 and font_bold.get_string_size(line1,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, fs1).x > 640.0:
+			fs1 -= 1
+		dtext(c, line1, Vector2(w / 2.0, 916), fs1,
 			Color(1, 1, 1, 0.92))
 		if line2 != "":
-			dtext(c, line2, Vector2(w / 2.0, 948), 23,
+			var fs2: int = 23
+			while fs2 > 16 and font_bold.get_string_size(line2,
+					HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x > 640.0:
+				fs2 -= 1
+			dtext(c, line2, Vector2(w / 2.0, 948), fs2,
 				Color(1, 1, 1, 0.92))
 	# status pill
 	var pill := Rect2(60, 992, w - 120, 54)
@@ -475,7 +486,7 @@ func draw_game(c: Control) -> void:
 	var status: String = "Tap a %s word!" % _cat_name()
 	if msg_t > 0.0 and msg != "":
 		status = msg
-	dtext(c, status, Vector2(w / 2.0, 1019), 26, Color.WHITE)
+	dtext(c, status, Vector2(w / 2.0, 1019), 27, Color.WHITE)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func selftest_step(i: int) -> void:
@@ -515,8 +526,8 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 	rrect(c, cwr_banner, 24, Color(0.10, 0.12, 0.30),
 		Color(0.35, 0.85, 0.45), 4)
 	dtext(c, "NAME THE CATEGORY",
-		center + Vector2(0, -114), 19,
-		Color(1, 1, 1, 0.75))
+		center + Vector2(0, -114), 21,
+		Color(1, 1, 1, 0.92))
 	dtext(c, "ANIMALS", center + Vector2(0, -84), 40,
 		Color(0.35, 0.85, 0.45))
 	# clock bar, draining with a pulse

@@ -646,7 +646,7 @@ func _draw_pond(c: Control, pond: Dictionary) -> void:
 			Color(1.0, 0.65, 0.80))
 	var pill := Rect2(ctr + Vector2(-52, ry - 6), Vector2(104, 36))
 	rrect(c, pill, 18, Color(0, 0, 0, 0.45))
-	dtext(c, "POND", pill.get_center(), 21, Color(0.80, 0.93, 1.0))
+	dtext(c, "POND", pill.get_center(), 24, Color(0.80, 0.93, 1.0))
 
 func _draw_wind(c: Control, w: Dictionary) -> void:
 	var ctr: Vector2 = w["pos"]
@@ -669,7 +669,7 @@ func _draw_wind(c: Control, w: Dictionary) -> void:
 	rrect(c, pill, 19, Color(0.55, 0.16, 0.12, 0.92) if warning
 		else Color(0, 0, 0, 0.45),
 		Color(1, 1, 1, 0.5), 2)
-	dtext(c, "GUST!" if warning else "WIND", pill.get_center(), 22,
+	dtext(c, "GUST!" if warning else "WIND", pill.get_center(), 24,
 		Color.WHITE)
 
 func _draw_trail(c: Control) -> void:
@@ -808,7 +808,7 @@ func _draw_lantern(c: Control, idx: int) -> void:
 	rrect(c, pill, 19, pill_col, Color(1, 1, 1, 0.5), 2)
 	dtext(c, "LIT ✓" if conn else ("DARK" if burnt
 		else "%ds" % int(ceil(float(l["timer"])))),
-		pill.get_center(), 24, Color.WHITE)
+		pill.get_center(), 26, Color.WHITE)
 
 # Patch Pass 4 viewport: fixed 720x1280 scene centred on tall/tablet
 # screens. draw_game draws at +_scene_off(), press/drag/release subtract
@@ -843,7 +843,7 @@ func draw_game(c: Control) -> void:
 			Color(0.95, 0.35, 0.42) if k < hearts
 			else Color(1, 1, 1, 0.20)]))
 	dtext(c, "OIL", Vector2(info.position.x + 356, info.get_center().y),
-		24, Color(1, 1, 1, 0.9))
+		26, Color(1, 1, 1, 0.9))
 	var oil_frac := clampf(1.0 - _oil_used() / maxf(oil_total, 1.0),
 		0.0, 1.0)
 	var oil_bar := Rect2(info.position.x + 396,
@@ -853,7 +853,9 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(oil_bar.position,
 			Vector2(oil_bar.size.x * oil_frac, oil_bar.size.y)), 15,
 			accent() if oil_frac > 0.25 else Color(0.98, 0.42, 0.36))
-	dtext(c, "%d%%" % int(oil_frac * 100.0), oil_bar.get_center(), 21,
+	rrect(c, Rect2(oil_bar.get_center() - Vector2(46, 13), Vector2(92, 26)),
+		13, Color(0, 0, 0, 0.68))
+	dtext(c, "%d%%" % int(oil_frac * 100.0), oil_bar.get_center(), 23,
 		Color.WHITE)
 	# garden board
 	var board := _board_rect()
@@ -887,7 +889,7 @@ func draw_game(c: Control) -> void:
 			30, Color(0.75, 0.92, 1.0, splash_t), 5.0, true)
 	# buttons
 	var labels := ["UNDO", "CLEAR", "HINT −30"]
-	var cols_btn: Array[Color] = [Color(0.72, 0.52, 0.14),
+	var cols_btn: Array[Color] = [Color(0.60, 0.42, 0.10),
 		Color(0.55, 0.30, 0.32), Color(0.16, 0.50, 0.42)]
 	for i in 3:
 		var r := _button_rect(i)
@@ -897,7 +899,7 @@ func draw_game(c: Control) -> void:
 		rrect(c, r, 20, cols_btn[i].darkened(0.45 if dim else 0.0),
 			Color(1, 1, 1, 0.55), 3)
 		dtext(c, labels[i], r.get_center(), 29,
-			Color(1, 1, 1, 0.45) if dim else Color.WHITE)
+			Color(1, 1, 1, 0.65) if dim else Color.WHITE)
 	var line := msg if msg_t > 0.0 else \
 		("All connected — watch the light run!" if win_t >= 0.0
 		else ("Start the trail on a lantern" if segments.is_empty()
@@ -907,7 +909,7 @@ func draw_game(c: Control) -> void:
 	var pill_w := 620.0
 	rrect(c, Rect2(w / 2.0 - pill_w / 2.0, 1086, pill_w, 52), 26,
 		Color(0, 0, 0, 0.42))
-	dtext(c, line, Vector2(w / 2.0, 1112), 25,
+	dtext(c, line, Vector2(w / 2.0, 1112), 26,
 		Color(1.0, 0.78, 0.62) if msg_t > 0.0 else Color.WHITE,
 		msg_t > 0.0)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
