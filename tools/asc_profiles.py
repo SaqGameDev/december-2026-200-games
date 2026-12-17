@@ -4,8 +4,9 @@
 Reads secrets from environment only (never files in the repo):
   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64
 Needs an Admin-role ASC API key (bundle ID + profile creation).
-Idempotent: reuses an existing bundle ID and an ACTIVE IOS_APP_STORE
-profile for it; creates what's missing. Writes the .mobileprovision
+Idempotent: reuses an existing bundle ID and an ACTIVE manual
+IOS_APP_STORE profile for it (Xcode-managed "iOS Team ..." profiles
+are skipped); creates what's missing. Writes the .mobileprovision
 to --out. The distribution certificate is found by type
 DISTRIBUTION (the team's shared cert); override with --cert-id.
 
@@ -55,12 +56,23 @@ def distribution_cert_id():
     return data[0]["id"]
 
 
+def is_xcode_managed(name):
+    # Xcode-managed profiles ("iOS Team Store Provisioning Profile: <id>",
+    # "iOS Team Provisioning Profile: <id>") bundle every team cert and
+    # break manual signing in CI; never reuse them.
+    return name.startswith("iOS Team ") and "Provisioning Profile" in name
+
+
 def ensure_profile(bundle_id, bid_id, cert_id):
     rel = call("GET", f"/bundleIds/{bid_id}/profiles?limit=200")["data"]
-    for p in rel:
-        a = p["attributes"]
-        if a["profileType"] == "IOS_APP_STORE" and a["profileState"] == "ACTIVE":
-            return a["profileContent"]
+    manual = [p for p in rel
+              if p["attributes"]["profileType"] == "IOS_APP_STORE"
+              and p["attributes"]["profileState"] == "ACTIVE"
+              and not is_xcode_managed(p["attributes"]["name"])]
+    # Prefer our own manual profile, then any other manual profile.
+    manual.sort(key=lambda p: p["attributes"]["name"] != f"{bundle_id} App Store")
+    if manual:
+        return manual[0]["attributes"]["profileContent"]
     body = {"data": {"type": "profiles",
                      "attributes": {"name": f"{bundle_id} App Store",
                                     "profileType": "IOS_APP_STORE"},
