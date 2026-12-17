@@ -51,7 +51,7 @@ func reset_game() -> void:
 	_layout()
 	moves_left = 24 + mini(level * 2, 8)
 	goal_type = (level - 1) % TYPES
-	goal_need = 12 + mini(level, 10) * 2
+	goal_need = 12 + mini(level, 7) * 2  # cap 26: 32 goal berries + 23 ice layers in 32 moves sat at the bot win/lose line (Pass 10)
 	goal_got = 0
 	selected = Vector2i(-1, -1)
 	busy = 0.0

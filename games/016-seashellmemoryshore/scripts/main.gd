@@ -399,7 +399,8 @@ func draw_game(c: Control) -> void:
 	if frac > 0.01:
 		rrect(c, Rect2(52.0, 168.0, (w - 104.0) * frac, 22.0), 11,
 			Color(1.0, 0.42, 0.38) if time_left < 12.0 else Color(0.45, 0.95, 0.62))
-	dtext(c, "%ds" % int(ceil(time_left)), Vector2(w / 2.0, 180.0), 22, Color(0.08, 0.20, 0.24))
+	rrect(c, Rect2(w / 2.0 - 38.0, 165.0, 76.0, 30.0), 15, Color(0, 0, 0, 0.58))
+	dtext(c, "%ds" % int(ceil(time_left)), Vector2(w / 2.0, 180.0), 26, Color.WHITE)
 	# wave meter: fills as the next wave approaches, flashes on warning
 	var wave_frac := 1.0
 	if wave_phase < 0.0:
@@ -412,13 +413,18 @@ func draw_game(c: Control) -> void:
 		wave_label = "Wave %ds" % int(ceil(wave_timer))
 	var warn_flash := wave_warned and wave_phase < 0.0 and int(time_alive * 5.0) % 2 == 0
 	dtext(c, wave_label, Vector2(w - 118.0, 208.0), 27,
-		Color(1.0, 0.55, 0.45) if warn_flash else Color(0.80, 0.94, 1.0))
+		Color(1.0, 0.85, 0.75) if warn_flash else Color(0.80, 0.94, 1.0))
+	if preview > 0.0 or streak >= 2:
+		rrect(c, Rect2(w / 2.0 - 160.0, board.position.y + board.size.y + 22.0,
+			320.0, 52.0), 26, Color(0, 0, 0, 0.78))
 	if preview > 0.0:
 		dtext(c, "Memorise! %d" % int(ceil(preview)),
-			Vector2(w / 2.0, board.position.y + board.size.y + 48.0), 38, accent())
+			Vector2(w / 2.0, board.position.y + board.size.y + 48.0), 38,
+			accent().lightened(0.35))
 	elif streak >= 2:
 		dtext(c, "Streak x%d" % streak,
-			Vector2(w / 2.0, board.position.y + board.size.y + 48.0), 34, accent())
+			Vector2(w / 2.0, board.position.y + board.size.y + 48.0), 34,
+			accent().lightened(0.35))
 	# shells
 	for i in cards.size():
 		var card: Dictionary = cards[i]

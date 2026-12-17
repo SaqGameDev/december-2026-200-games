@@ -37,7 +37,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Clock Tower Slider",
 		"subtitle": "Slide the hours around the rim.",
-		"howto": "Tap a numbered tile next to the empty slot to slide it in. The twelve hour tiles travel around the clock rim — and the rim wraps, so a tile can loop from 12 back to 1, or from 1 back to 12. There is no edge.\n\nSpokes cut across the face: early towers have a centre hub, later towers add inner rings of extra tiles. Put every tile on its matching ghost number before your moves run out. A gold frame means a tile is home; a warm glow means it sits next to home.\n\nEvery slide ticks the minute hand forward. Undo is free, Hint lights the next tile to slide, and beating par earns a bonus.",
+		"howto": "Tap a numbered tile next to the empty slot to slide it in. The twelve hour tiles travel around the clock rim — and the rim wraps, so a tile can loop from 12 back to 1, or from 1 back to 12. There is no edge.\n\nSpokes cut across the face: early towers have a centre hub, later towers add inner rings of extra tiles. Put every tile on its matching ghost number before your moves run out. A gold frame means a tile is home; a warm glow means it sits next to home.\n\nEvery slide ticks the minute hand forward. Undo refunds a move (score -5); Hint ×3 lights the next tile to slide (score -25). Beating par earns a bonus.",
 		"hint": "Tiles wrap from 12 back to 1",
 		"motif": "clocktower",
 		"has_levels": true,

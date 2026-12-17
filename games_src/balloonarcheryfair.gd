@@ -79,14 +79,14 @@ func reset_game() -> void:
 	_ensure_needed()
 
 func _spawn_balloon(force_ci: int, golden: bool, anywhere: bool = false) -> void:
-	var speed := (26.0 + level * 7.0) * rng.randf_range(0.7, 1.3)
+	var speed := (26.0 + mini(level, 12) * 7.0) * rng.randf_range(0.7, 1.3)  # cap balloon drift growth at L12 (Pass 10)
 	var ang := rng.randf_range(-0.5, 0.5) + (0.0 if rng.randf() < 0.5 else PI)
 	var p := Vector2(
 		rng.randf_range(BOOTH.position.x + 80, BOOTH.position.x + BOOTH.size.x - 70),
 		rng.randf_range(255, 535) + _oy() if anywhere else rng.randf_range(470, 550) + _oy())
 	if golden:
 		p = Vector2(BOOTH.position.x + 60, rng.randf_range(260, 420) + _oy())
-		speed = 120.0 + level * 8.0
+		speed = 120.0 + mini(level, 12) * 8.0  # cap golden balloon speed growth at L12 (Pass 10)
 		ang = rng.randf_range(-0.25, 0.25)
 	balloons.append({
 		"p": p,
@@ -409,8 +409,8 @@ func draw_game(c: Control) -> void:
 		_draw_balloon(c, p, float(b["r"]), int(b["ci"]), bool(b["golden"]), float(b["phase"]))
 	# sequence board: next three colours, first one biggest
 	rrect(c, Rect2(424, 84, 330, 62), 30, Color(0.10, 0.06, 0.24, 0.88), Color(1, 1, 1, 0.35), 2)
-	dtext(c, "POP", Vector2(466, 106), 24, Color(1, 0.9, 0.6))
-	dtext(c, "NEXT", Vector2(466, 130), 24, Color(1, 0.9, 0.6))
+	dtext(c, "POP", Vector2(466, 106), 26, Color(1, 0.9, 0.6))
+	dtext(c, "NEXT", Vector2(466, 130), 26, Color(1, 0.9, 0.6))
 	for i in queue.size():
 		var mp := Vector2(548 + i * 72, 115)
 		var mr := 25.0 if i == 0 else 18.0
@@ -437,7 +437,7 @@ func draw_game(c: Control) -> void:
 	var fw2 := clampf(wind * 0.42, -52.0, 52.0)
 	c.draw_polygon(PackedVector2Array([flag_p, flag_p + Vector2(fw2, 9 + sin(time_alive * 7.0) * 4.0),
 		flag_p + Vector2(0, 20)]), PackedColorArray([accent()]))
-	dtext(c, "wind", flag_p + Vector2(0, 44), 24, Color(1, 1, 1, 0.8))
+	dtext(c, "wind", flag_p + Vector2(0, 44), 26, Color.WHITE)
 	# archer + bow
 	var bow := _bow()
 	c.draw_circle(bow + Vector2(-30, 84), 46, Color(0, 0, 0, 0.22))

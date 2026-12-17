@@ -66,7 +66,7 @@ func reset_game() -> void:
 	dir_queue.clear()
 	colour = 0
 	eaten = 0
-	goal = 6 + level * 2
+	goal = 6 + mini(level, 12) * 2  # cap 30: 56 stars/45s beyond supply (Pass 10)
 	step_interval = maxf(0.075, 0.120 - level * 0.006)
 	step_timer = 0.0
 	time_total = maxf(45.0, 95.0 - level * 5.0)
@@ -314,13 +314,13 @@ func draw_game(c: Control) -> void:
 		c.draw_polyline(pts_top, Color(band_col.lightened(0.4),
 			0.85 if active else 0.45), 3.5, true)
 		# band name pill at the left edge
-		var pill := Rect2(origin.x + 8, top_y + cell - 17, 118, 34)
-		rrect(c, pill, 17, Color(0.03, 0.05, 0.14, 0.78),
+		var pill := Rect2(origin.x + 8, top_y + cell - 20, 172, 40)
+		rrect(c, pill, 20, Color(0.03, 0.05, 0.14, 0.78),
 			Color(band_col, 0.9 if active else 0.45), 2)
-		_glyph(c, pill.position + Vector2(22, 17), ci, 7.0,
+		_glyph(c, pill.position + Vector2(24, 20), ci, 7.0,
 			band_col.lightened(0.3))
-		dtext(c, band_names[ci], pill.position + Vector2(74, 17), 19,
-			Color(1, 1, 1, 0.95 if active else 0.65))
+		dtext(c, band_names[ci], pill.position + Vector2(102, 20), 24,
+			Color(1, 1, 1, 0.95 if active else 0.85))
 	# snowy ridge + pines along the bottom of the sky
 	var ridge := PackedVector2Array()
 	for k in 27:

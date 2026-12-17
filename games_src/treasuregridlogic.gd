@@ -33,10 +33,10 @@ var bot_stage: int = 0
 var popup_n: int = 0
 
 const VALUES: Array = [50, 150, 400]
-const CLUE_COLS: Array = [Color(0, 0, 0, 0), Color(0.10, 0.38, 0.85),
-	Color(0.08, 0.52, 0.22), Color(0.85, 0.30, 0.10), Color(0.45, 0.22, 0.75),
-	Color(0.90, 0.45, 0.05), Color(0.04, 0.52, 0.58), Color(0.60, 0.14, 0.30),
-	Color(0.30, 0.30, 0.34)]
+const CLUE_COLS: Array = [Color(0, 0, 0, 0), Color(0.04, 0.22, 0.58),
+	Color(0.03, 0.33, 0.12), Color(0.52, 0.14, 0.03), Color(0.32, 0.12, 0.54),
+	Color(0.46, 0.20, 0.01), Color(0.02, 0.29, 0.33), Color(0.44, 0.08, 0.20),
+	Color(0.20, 0.20, 0.24)]
 const GEM_COLS: Array = [Color(0.20, 0.85, 0.80), Color(0.98, 0.42, 0.62),
 	Color(0.62, 0.45, 0.98), Color(0.35, 0.90, 0.45)]
 
@@ -460,14 +460,14 @@ func draw_game(c: Control) -> void:
 	# mode line + toggle buttons
 	dtext(c, "FLAG mode — mark suspected traps" if mode_flag
 		else "DIG mode — hold a tile to flag",
-		Vector2(w / 2.0, H() - 228.0), 27, Color(1, 1, 1, 0.95))
+		Vector2(w / 2.0, H() - 228.0), 27, Color.WHITE)
 	_draw_mode_btn(c, _dig_btn(), false)
 	_draw_mode_btn(c, _flag_btn(), true)
 
 func _draw_mode_btn(c: Control, rect: Rect2, is_flag: bool) -> void:
 	var active: bool = mode_flag == is_flag
-	var base: Color = accent2().darkened(0.08) if (active and is_flag) else (
-		Color(0.85, 0.58, 0.12) if active else Color(0.08, 0.24, 0.27, 0.92))
+	var base: Color = accent2().darkened(0.38) if (active and is_flag) else (
+		Color(0.62, 0.40, 0.07) if active else Color(0.08, 0.24, 0.27, 0.92))
 	rrect(c, rect, 24, base, Color(1, 1, 1, 0.75 if active else 0.35),
 		3 if active else 2)
 	rrect(c, Rect2(rect.position + Vector2(8, 6), Vector2(rect.size.x - 16, 26)), 13,
@@ -516,9 +516,9 @@ func _draw_tile(c: Control, p: Vector2i) -> void:
 			var clue: int = _clue(p)
 			if clue > 0:
 				# small badge: treasure still neighbouring this find
-				var bp: Vector2 = r2.position + Vector2(r2.size.x - 13.0, 13.0)
-				c.draw_circle(bp, 12.0, Color(0.10, 0.16, 0.20, 0.88))
-				dtext(c, str(clue), bp, 19, Color.WHITE)
+				var bp: Vector2 = r2.position + Vector2(r2.size.x - 16.0, 16.0)
+				c.draw_circle(bp, 15.0, Color(0.10, 0.16, 0.20, 0.88))
+				dtext(c, str(clue), bp, 24, Color.WHITE)
 			_draw_pips(c, ctr, cell_px, _pips(p))
 		else:
 			var sand: Color = Color(0.88, 0.74, 0.50) if (p.x + p.y) % 2 == 0 \

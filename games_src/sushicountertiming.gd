@@ -69,7 +69,7 @@ func _fish_col(d: int) -> Color:
 	return [Color(0.98, 0.55, 0.38), Color(0.85, 0.28, 0.34), Color(0.96, 0.88, 0.80)][d]
 
 func _marker_speed() -> float:
-	return 0.62 + float(level - 1) * 0.07
+	return 0.62 + float(mini(level - 1, 7)) * 0.07  # cap marker speed at L8: perfect-cut window was 24ms at L25 (Pass 10)
 
 func _board_rect() -> Rect2:
 	return Rect2(190, 372, 620, 196)
@@ -82,7 +82,7 @@ func reset_game() -> void:
 	phase_t = 0.0
 	orders.clear()
 	served = 0
-	serve_target = 5 + level
+	serve_target = mini(5 + level, 18)  # cap: 30 in fixed 95s left ~3.2s/dish incl. 0.85s serve pause and 4-6 cuts (Pass 10)
 	perfect_cuts = 0
 	streak = 0
 	time_left = 95.0
@@ -309,7 +309,7 @@ func tick_game(delta: float) -> void:
 				marker_dir = 1.0
 		PH_FINISH:
 			if _front_dish() == D_SASHIMI:
-				garnish += garnish_dir * (0.85 + float(level - 1) * 0.08) * delta
+				garnish += garnish_dir * (0.85 + float(mini(level - 1, 7)) * 0.08) * delta  # cap garnish speed at L8: perfect window was 32ms at L25 (Pass 10)
 				if garnish >= 1.0:
 					garnish = 1.0
 					garnish_dir = -1.0
@@ -317,7 +317,7 @@ func tick_game(delta: float) -> void:
 					garnish = 0.0
 					garnish_dir = 1.0
 			elif holding:
-				pressure += delta * (0.52 + float(level - 1) * 0.035)
+				pressure += delta * (0.52 + float(mini(level - 1, 9)) * 0.035)  # cap pressure rate at L10: green hold window was ~100ms at L25 (Pass 10)
 				if pressure >= 1.0:
 					pressure = 1.0
 					holding = false

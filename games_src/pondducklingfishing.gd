@@ -514,15 +514,16 @@ func draw_game(c: Control) -> void:
 		c.draw_circle(aim_pos, 6.0, accent())
 		var label_y: float = aim_pos.y - 84.0 if aim_pos.y > 520.0 \
 			else aim_pos.y + 58.0
-		rrect(c, Rect2(aim_pos.x - 132, label_y, 264, 46), 22,
-			Color(0, 0, 0, 0.52))
+		var label_x: float = clampf(aim_pos.x, 182.0, 538.0)
+		rrect(c, Rect2(label_x - 174, label_y - 2, 348, 50), 24,
+			Color(0, 0, 0, 0.62))
 		dtext(c, "DUCKLINGS BUSY" if ducklings_distracted()
 			else ("CLEAR OF DUCKLINGS" if safe else "DUCKLINGS THERE!"),
-			Vector2(aim_pos.x, label_y + 23.0), 23,
+			Vector2(label_x, label_y + 23.0), 26,
 			Color(0.55, 1.0, 0.65) if safe
 			else Color(1.0, 0.65, 0.55))
 	if bread_mode:
-		rrect(c, Rect2(160, 238, 400, 52), 24, Color(0, 0, 0, 0.55))
+		rrect(c, Rect2(140, 238, 440, 52), 24, Color(0, 0, 0, 0.62))
 		dtext(c, "Tap the pond to toss bread",
 			Vector2(360, 264), 26, accent2())
 	if phase == PH_FLY:
@@ -777,7 +778,7 @@ func draw_dock(c: Control) -> void:
 
 func draw_hud_pills(c: Control) -> void:
 	# quota fish + casts under the core HUD
-	rrect(c, Rect2(24, 92, 252, 50), 24, Color(0, 0, 0, 0.45))
+	rrect(c, Rect2(24, 92, 252, 50), 24, Color(0, 0, 0, 0.58))
 	for i in quota:
 		var fp := Vector2(58.0 + float(i) * 42.0, 117.0)
 		var col: Color = accent2() if i < caught \
@@ -787,22 +788,22 @@ func draw_hud_pills(c: Control) -> void:
 		c.draw_polygon(PackedVector2Array([fp + Vector2(-15, 0),
 			fp + Vector2(-25, -8), fp + Vector2(-25, 8)]),
 			PackedColorArray([col]))
-	rrect(c, Rect2(292, 92, 196, 50), 24, Color(0, 0, 0, 0.45))
+	rrect(c, Rect2(292, 92, 196, 50), 24, Color(0, 0, 0, 0.58))
 	dtext(c, "Casts %d" % casts_left, Vector2(390, 117), 27, Color.WHITE)
-	rrect(c, Rect2(504, 92, 192, 50), 24, Color(0, 0, 0, 0.45))
+	rrect(c, Rect2(504, 92, 192, 50), 24, Color(0, 0, 0, 0.58))
 	dtext(c, "Bread %d" % bread_left, Vector2(600, 117), 27,
 		accent2() if bread_left > 0 else Color(1.0, 0.60, 0.52))
 	if msg_t > 0.0 and msg != "":
 		var mw: float = minf(660.0, 90.0 + float(msg.length()) * 13.5)
 		rrect(c, Rect2(360.0 - mw / 2.0, 156, mw, 50), 24,
-			Color(0, 0, 0, 0.52))
+			Color(0, 0, 0, 0.58))
 		dtext(c, msg, Vector2(360, 181), 26, Color.WHITE)
 	# bread button + duckling status, bottom row
 	var br: Rect2 = bread_rect()
 	var can_bread: bool = bread_left > 0 and not bread_active \
 		and bread_fly_t < 0.0
 	rrect(c, br, 28,
-		Color(0.78, 0.54, 0.20) if can_bread
+		Color(0.62, 0.40, 0.13) if can_bread
 		else Color(0.42, 0.40, 0.38),
 		Color(1.0, 0.92, 0.45) if bread_mode
 		else Color(1, 1, 1, 0.40),
@@ -811,7 +812,7 @@ func draw_hud_pills(c: Control) -> void:
 	dtext(c, "BREAD ×%d" % bread_left,
 		br.position + Vector2(196, 44), 34, Color.WHITE)
 	var status: String = "Ducklings with mum"
-	var status_col: Color = Color(1, 1, 1, 0.85)
+	var status_col: Color = Color.WHITE
 	if ducklings_distracted():
 		status = "Ducklings busy eating!"
 		status_col = Color(0.55, 1.0, 0.65)
@@ -821,16 +822,16 @@ func draw_hud_pills(c: Control) -> void:
 	elif phase == PH_WAIT or phase == PH_BITE:
 		if nearest_duckling(land_pos) < 90.0:
 			status = "Ducklings on the bobber!"
-			status_col = Color(1.0, 0.62, 0.52)
+			status_col = Color(1.0, 0.70, 0.60)
 		else:
 			status = "Ducklings coming..."
 			status_col = Color(1.0, 0.85, 0.55)
-	rrect(c, Rect2(360, 992, 324, 88), 28, Color(0, 0, 0, 0.45))
-	dtext(c, status, Vector2(522, 1036), 23, status_col)
+	rrect(c, Rect2(346, 992, 348, 88), 28, Color(0, 0, 0, 0.58))
+	dtext(c, status, Vector2(520, 1036), 26, status_col, false)
 	if phase == PH_WAIT:
-		rrect(c, Rect2(196, 928, 328, 44), 20, Color(0, 0, 0, 0.45))
-		dtext(c, "Tap water to reel in", Vector2(360, 950), 23,
-			Color(1, 1, 1, 0.9))
+		rrect(c, Rect2(186, 926, 348, 48), 22, Color(0, 0, 0, 0.58))
+		dtext(c, "Tap water to reel in", Vector2(360, 950), 26,
+			Color.WHITE)
 
 func selftest_step(_i: int) -> void:
 	if ended:

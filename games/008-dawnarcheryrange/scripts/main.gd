@@ -49,7 +49,7 @@ func _new_shot_setup() -> void:
 	target_pos = Vector2(W() * dist, H() * 0.46)
 	target_base_y = target_pos.y
 	target_r = maxf(64.0, 100.0 - level * 2.6)
-	wind = rng.randf_range(-1.0, 1.0) * (60.0 + level * 16.0)
+	wind = rng.randf_range(-1.0, 1.0) * (60.0 + mini(level, 12) * 16.0)  # cap wind growth at L12 (Pass 10)
 	if absf(wind) < 18.0:
 		wind = 18.0 * signf(wind if wind != 0.0 else 1.0)
 
@@ -83,7 +83,7 @@ func tick_game(delta: float) -> void:
 	msg_t = maxf(0.0, msg_t - delta)
 	# target sway from level 3
 	if level >= 3:
-		target_pos.y = target_base_y + sin(time_alive * (0.7 + level * 0.06)) * (16.0 + level * 2.0)
+		target_pos.y = target_base_y + sin(time_alive * (0.7 + mini(level, 12) * 0.06)) * (16.0 + mini(level, 12) * 2.0)  # cap sway at L12 (Pass 10)
 	if arrow.is_empty():
 		return
 	var p: Vector2 = arrow["p"]
@@ -146,7 +146,7 @@ func _miss(text: String) -> void:
 
 func _after_shot() -> void:
 	if arrows_left <= 0:
-		var need := 260 + level * 55
+		var need := 260 + mini(level, 10) * 55  # cap: 1635 at L25 needed inner-gold-or-better on ~all 10 arrows vs wind/sway (Pass 10)
 		if score >= need:
 			game_over(true, "Round %d complete: %d points, %d bullseyes." % [level, score, bullseyes])
 		else:

@@ -120,8 +120,10 @@ func reset_game() -> void:
 	aiming = false
 	aim_angle = -PI / 2.0
 	types = 5 if level <= 4 else 6
+	# Patch 10: cap quota growth — shots cap at 30 and only ~49
+	# bubbles start on the planet (supply ~84); L25 quota was 126.
 	quota = [30, 34, 38, 42, 46][mini(level, 5) - 1] \
-		+ maxi(0, level - 5) * 4
+		+ mini(maxi(0, level - 5), 2) * 4
 	shots_limit = [22, 22, 24, 26, 30][mini(level, 5) - 1]
 	rot_speed = minf(0.13, 0.045 + float(level - 1) * 0.014)
 	rot_dir = 1.0 if level % 2 == 1 else -1.0

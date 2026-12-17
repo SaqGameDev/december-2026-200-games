@@ -37,7 +37,7 @@ func _layout() -> void:
 func reset_game() -> void:
 	_layout()
 	eaten = 0
-	goal = 6 + level * 2
+	goal = mini(6 + level * 2, 24)  # cap: 56 apples = ~60-long worm on 234 cells, each apple needs a 3-side tree loop (Pass 10)
 	hearts = 3
 	base_interval = maxf(0.115, 0.192 - level * 0.007)
 	side_window = maxf(5.5, 8.8 - level * 0.3)

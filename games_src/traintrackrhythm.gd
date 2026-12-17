@@ -56,7 +56,7 @@ func _whistle_pos() -> Vector2: return Vector2(W() - 128.0, H() - 118.0)
 func _speed() -> float:
 	# pixels/sec the track scrolls; rises through the journey
 	var p: float = clampf(song_t / maxf(end_t, 1.0), 0.0, 1.0)
-	return lerpf(430.0, 800.0, p) + float(level - 1) * 22.0
+	return lerpf(430.0, 800.0, p) + float(mini(level - 1, 10)) * 22.0  # cap scroll speed growth at L11: 1328px/s at L25 gave <1s of note preview (Pass 10)
 func _note_x(hit_t: float) -> float:
 	return _marker_x() + (hit_t - song_t) * _speed()
 func _multiplier() -> int: return mini(4, 1 + combo / 10)

@@ -134,7 +134,7 @@ func reset_game() -> void:
 	best_word = ""
 	time_total = maxf(65.0, 95.0 - float(level - 1) * 3.0)
 	time_left = time_total
-	target_score = 800 + level * 120
+	target_score = 800 + mini(level, 6) * 120  # cap 1520: time floors at 65s; 3800 at L25 needed a 6+ letter word every ~4s incl. tapping (Pass 10)
 	golden_active = false
 	golden_t = 0.0
 	multiplier = 1

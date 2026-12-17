@@ -52,7 +52,7 @@ func game_config() -> Dictionary:
 	}
 
 func _freeze_rate() -> float:
-	return 0.085 + float(level - 1) * 0.012
+	return 0.085 + float(mini(level - 1, 11)) * 0.012  # cap freeze rate at L12: past it a 1-jig/s rhythm could not hold the ice off (Pass 10)
 
 func reset_game() -> void:
 	phase = PH_FISH
@@ -68,7 +68,7 @@ func reset_game() -> void:
 	hooked.clear()
 	bait = 9
 	time_left = 80.0
-	target_kg = 4.5 + float(level) * 1.0
+	target_kg = 4.5 + float(mini(level, 8)) * 1.0  # cap 12.5kg: 9 bait, heaviest fish 3.6kg; 29.5kg at L25 was 92% of the 32.4kg absolute max (Pass 10)
 	caught_kg = 0.0
 	caught_count = 0
 	streak = 0
@@ -289,7 +289,7 @@ func tick_game(delta: float) -> void:
 		f["spook"] = spook
 		interest = maxf(0.0, interest - delta * 0.045)
 		f["interest"] = interest
-		var speed := (34.0 + float(int(f["tier"])) * 9.0) * (1.0 + float(level - 1) * 0.06)
+		var speed := (34.0 + float(int(f["tier"])) * 9.0) * (1.0 + float(mini(level - 1, 10)) * 0.06)  # cap fish speed growth at L11 (Pass 10)
 		if spook > 0.0:
 			var away := (fp - hp).normalized()
 			vel = vel.lerp(away, delta * 2.4)
@@ -349,7 +349,7 @@ func tick_game(delta: float) -> void:
 					return
 		PH_REEL:
 			reel_time -= delta
-			var drag_back := 0.13 + float(int(hooked["tier"])) * 0.045 + float(level - 1) * 0.008
+			var drag_back := 0.13 + float(int(hooked["tier"])) * 0.045 + float(mini(level - 1, 8)) * 0.008  # cap reel drag at L9: past it landing beat the 5.2s reel clock only above ~6 taps/s (Pass 10)
 			reel_prog = maxf(0.0, reel_prog - drag_back * delta)
 			if reel_time <= 0.0:
 				_escape("It shook the hook under the ice…")

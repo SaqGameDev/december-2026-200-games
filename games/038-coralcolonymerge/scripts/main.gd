@@ -61,7 +61,7 @@ func reset_game() -> void:
 			row.append(0)
 		board.append(row)
 	goal_tier = mini(5 + (level + 1) / 2, MAX_TIER)
-	target_score = 1800 + level * 700
+	target_score = 1800 + mini(level, 12) * 700  # bound at L12 value: score is farmable, but levels run past 25 (Pass 10)
 	best_tier = 1
 	goal_announced = false
 	treasures = 0

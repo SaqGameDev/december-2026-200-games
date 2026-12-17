@@ -41,7 +41,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Starforge Merge Yard",
 		"subtitle": "Merge scrap. Launch ships.",
-		"howto": "Drag a part onto another part of the same tier — or tap one, then tap its partner — to merge them into the next tier up: scrap becomes plate, plate becomes gear, then engine, then hull. Merge two hulls and the finished ship launches in a blaze of glory, freeing its cells.\n\nEvery move brings fresh scrap deliveries to the yard, so space is always tight. Drag a part onto an empty cell to rearrange, or onto a different tier to swap places — but every move still brings more scrap.\n\nWatch the sky: a red target marks where a meteor will strike next move. Move anything precious out of the way — the rock that slams in blocks its cell for several moves before crumbling into scrap. Launch the goal number of ships before the yard jams with no merges left!",
+		"howto": "Drag a part onto another part of the same tier — or tap one, then tap its partner — to merge them into the next tier up: scrap becomes plate, plate becomes gear, then engine, then hull. Merge two hulls and the finished ship launches in a blaze of glory, freeing its cells.\n\nDeliveries keep the yard tight: merging brings TWO fresh parts (mostly scrap), while dragging a part onto an empty cell to rearrange, or onto a different tier to swap places, brings one.\n\nWatch the sky: a red target marks where a meteor will strike next move. Move anything precious out of the way — the rock that slams in blocks its cell for several moves before crumbling into scrap. Launch the goal number of ships before the yard jams with no merges left!",
 		"hint": "Merge two of a kind to build up",
 		"motif": "starforge",
 		"has_levels": true,
@@ -533,7 +533,7 @@ func draw_game(c: Control) -> void:
 	else:
 		dtext(c, "Meteor in", Vector2(720.0 - 118, 176), 26,
 			Color(1, 1, 1, 0.92))
-		dtext(c, "%d moves" % meteor_in, Vector2(720.0 - 118, 220), 27,
+		dtext(c, "%d moves" % (meteor_in + 1), Vector2(720.0 - 118, 220), 27,
 			Color(1.0, 0.80, 0.50))
 	# the yard: landing-pad grid
 	rrect(c, Rect2(origin - Vector2(14, 14),

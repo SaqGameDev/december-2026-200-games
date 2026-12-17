@@ -98,7 +98,9 @@ func reset_game() -> void:
 	dragging = false
 	sink_mode = false
 	served = 0
-	serve_goal = 8 + level * 2
+	# Patch 10: cap serve goal — 160s shift, arrivals floor at 7s
+	# (3.5s after a serve); guest supply tops out ~48, L25 asked 58.
+	serve_goal = mini(8 + level * 2, 20)
 	strikes = 0
 	shift_len = 160.0
 	time_left = shift_len

@@ -392,10 +392,10 @@ func draw_game(c: Control) -> void:
 	for k in words_goal:
 		var px: float = W() / 2 + (float(k) - float(words_goal - 1) / 2.0) * 44.0
 		if k < words_done:
-			c.draw_circle(Vector2(px, pip_y), 13.0, accent2())
-			dtext(c, "✓", Vector2(px, pip_y), 22, Color(0.10, 0.25, 0.14))
+			c.draw_circle(Vector2(px, pip_y), 15.0, accent2())
+			dtext(c, "✓", Vector2(px, pip_y), 25, Color(0.10, 0.25, 0.14))
 		else:
-			c.draw_arc(Vector2(px, pip_y), 13.0, 0, TAU, 24, Color(1, 1, 1, 0.55), 3.0, true)
+			c.draw_arc(Vector2(px, pip_y), 15.0, 0, TAU, 24, Color(1, 1, 1, 0.55), 3.0, true)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func _draw_word_strip(c: Control) -> void:
@@ -412,7 +412,7 @@ func _draw_word_strip(c: Control) -> void:
 		var fill: Color
 		var ink_col: Color
 		if i < word_idx:
-			fill = Color(0.24, 0.62, 0.34)
+			fill = Color(0.18, 0.50, 0.27)
 			ink_col = Color.WHITE
 		elif i == word_idx:
 			var pulse: float = 0.5 + 0.5 * sin(time_alive * 5.0)

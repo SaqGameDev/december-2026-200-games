@@ -301,7 +301,7 @@ func reset_game() -> void:
 	frame_no = 1
 	ball_no = 1
 	frames_total = 5
-	target_score = 240 + level * 40
+	target_score = 240 + mini(level, 4) * 40  # cap 400: 5-frame absolute max is 750; 720 at L12 was 96% of max, 1240 at L25 unwinnable (Pass 10)
 	msg = ""
 	msg_t = 0.0
 	slope_start_sign = 1.0 if rng.randf() < 0.5 else -1.0

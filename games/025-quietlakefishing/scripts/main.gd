@@ -63,7 +63,7 @@ func reset_game() -> void:
 	phase = PH_AIM
 	phase_t = 0.0
 	casts_left = 8
-	target_kg = 10.0 + float(level) * 2.0
+	target_kg = 10.0 + float(mini(level, 5)) * 2.0  # cap 20kg: 8 casts, heaviest fish 6.2kg; 60kg at L25 exceeded the 49.6kg absolute max (Pass 10)
 	caught_kg = 0.0
 	caught_count = 0
 	rings.clear()

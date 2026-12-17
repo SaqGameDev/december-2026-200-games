@@ -285,7 +285,7 @@ func reset_game() -> void:
 	frame_no = 1
 	ball_no = 1
 	frames_total = 5
-	target_score = 250 + level * 50
+	target_score = 250 + mini(level, 5) * 50  # cap 500: 5-frame absolute max is 1250 (lit-first strike every frame); 1500 at L25 was unwinnable (Pass 10)
 	msg = ""
 	msg_t = 0.0
 	stars.clear()

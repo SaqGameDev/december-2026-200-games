@@ -397,7 +397,7 @@ func draw_game(c: Control) -> void:
 	c.draw_circle(ball_p + Vector2(-5, -5), 5.5, Color(1, 1, 1, 0.9))
 	_draw_mark(c, ball_p + Vector2(3, 4), ball_colour, 6.5, Color(1, 1, 1, 0.95))
 	if serve_wait > 0.0:
-		dtext(c, COL_NAMES[ball_colour] + " ball ready…", Vector2(W() / 2, _paddle_y() - 92), 34, bcol.lightened(0.2))
+		dtext(c, COL_NAMES[ball_colour] + " ball ready…", Vector2(W() / 2, _paddle_y() - 92), 34, bcol.lightened(0.45))
 
 func _draw_backdrop(c: Control) -> void:
 	# rainbow arcs over the studio, easel legs, paint-pot shelf
@@ -477,7 +477,10 @@ func _draw_brick(c: Control, br: Dictionary) -> void:
 	c.draw_circle(Vector2(drip_x, rect.position.y + 33), 4.5, Color(1, 1, 1, 0.45))
 	_draw_mark(c, ctr + Vector2(rect.size.x * 0.30, 4), colour, 9.0, Color(1, 1, 1, 0.92))
 	if int(br["maxhp"]) > 1:
-		dtext(c, str(int(br["hp"])), ctr + Vector2(-rect.size.x * 0.34, 6), 22, Color(1, 1, 1, 0.95))
+		var hp_ctr := ctr + Vector2(-rect.size.x * 0.34, 6)
+		rrect(c, Rect2(hp_ctr - Vector2(17, 17), Vector2(34, 34)), 17,
+			Color(0, 0, 0, 0.58))
+		dtext(c, str(int(br["hp"])), hp_ctr, 25, Color.WHITE)
 	if dmg > 0.0:
 		c.draw_line(rect.position + Vector2(12, 8), ctr + Vector2(-4, 4),
 			Color(0.18, 0.14, 0.24, 0.7), 3.0, true)

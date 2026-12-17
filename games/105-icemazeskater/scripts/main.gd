@@ -52,7 +52,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Ice Maze Skater",
 		"subtitle": "Slide until snow or ice blocks stop you!",
-		"howto": "Swipe (or tap a direction) to send the skater sliding across the rink. She cannot stop or turn on bare ice: she slides until an ice block stops her, or she reaches a snow patch — snow is the only place she can halt mid-rink and choose a new direction.\n\nCollect every gold star, then slide to the EXIT arch. Par is the fewest slides the rink can be solved in; finish within the move limit, and beat par for a bonus.\n\nFrom level 3, watch for cracked thin ice: cross a crack once and it widens — cross it again and you fall through, lose a heart and restart from the start. Later rinks are bigger, with more stars and more cracks.",
+		"howto": "Swipe (or tap a direction) to send the skater sliding across the rink. She cannot stop or turn on bare ice: she slides until an ice block stops her, or she reaches a snow patch — snow is the only place she can halt mid-rink and choose a new direction.\n\nCollect every gold star, then slide to the EXIT arch. Par is the fewest slides the rink can be solved in; finish within the move limit, and match par for a bonus.\n\nFrom level 3, watch for cracked thin ice: cross a crack once and it widens — cross it again and you fall through, lose a heart and restart from the start (stars already collected stay collected). Later rinks are bigger, with more stars and more cracks.",
 		"hint": "Swipe to slide — snow stops you!",
 		"motif": "icemaze",
 		"has_levels": true,
@@ -384,8 +384,7 @@ func _stop_slide() -> void:
 			_popup_below("Finish bonus +%d" % bonus, accent())
 			burst(_center(exit_cell), accent(), 36, 380.0)
 			burst(_center(exit_cell), accent2(), 22, 280.0)
-			var verdict: String = "Par beaten!" if moves < par else \
-				("Exactly par!" if moves == par else "Solved!")
+			var verdict: String = "Exactly par!" if moves == par else "Solved!"
 			game_over(true, "%s %d slides (par %d), bonus +%d." % [
 				verdict, moves, par, bonus])
 			return

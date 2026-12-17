@@ -43,7 +43,7 @@ func reset_game() -> void:
 	_layout()
 	moves_left = 24 + mini(level, 10)
 	order_type = (level - 1) % TYPES
-	order_need = 11 + mini(level, 10) * 2
+	order_need = 11 + mini(level, 7) * 2  # cap 25: 31 order gems in 34 moves needed an order match nearly every move (bot got 27-32) (Pass 10)
 	order_got = 0
 	target_score = 2200 + mini(level, 10) * 650
 	selected = Vector2i(-1, -1)

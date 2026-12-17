@@ -545,7 +545,7 @@ func _draw_sack(c: Control, rect: Rect2, i: int) -> void:
 					Color(1.0, 0.96, 0.86, nalpha), Color(0.42, 0.30, 0.16, nalpha), 2)
 				dtext(c, spice_names[kind],
 					Vector2(ctr.x, rect.position.y + rect.size.y),
-					25, Color(0.30, 0.16, 0.08, nalpha))
+					26, Color(0.30, 0.16, 0.08, nalpha))
 			# scent swirls while sniffing / just flipped
 			if sniffing or big > 0.55:
 				for k in 3:
@@ -648,9 +648,9 @@ func _draw_panel(c: Control) -> void:
 			var t := float(s) / 6.0
 			pts.append(Vector2(sx + sin(t * 5.0) * 5.0, 142.0 - t * 30.0))
 		c.draw_polyline(pts, scol, 4.0, true)
-	dtext(c, "Moves %d" % moves, Vector2(140, 176), 24, Color(1, 1, 1, 0.8), false)
-	dtext(c, "Streak x%d" % maxi(streak, 1), Vector2(560, 176), 24,
-		accent() if streak >= 2 else Color(1, 1, 1, 0.7), false)
+	dtext(c, "Moves %d" % moves, Vector2(140, 176), 26, Color.WHITE, false)
+	dtext(c, "Streak x%d" % maxi(streak, 1), Vector2(560, 176), 26,
+		accent() if streak >= 2 else Color.WHITE, false)
 
 func draw_game(c: Control) -> void:
 	_layout()

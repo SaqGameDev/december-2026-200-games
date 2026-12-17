@@ -42,7 +42,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Harbour Night Fishing",
 		"subtitle": "Move the lamp. Gather the school.",
-		"howto": "Fish gather where the light is. DRAG to move your harbour lamp across the dark water and watch the school drift into its lit patch — the longer the lamp stays put, the more fish crowd in.\n\nTAP in the light to cast your hook there. Casting into darkness catches nothing. When a fish bites, tap again fast to hook it.\n\nDepth decides the catch: sprats in the shallows, mackerel mid-water, sea bass in the deep — and a golden koi may rise for a cast into the centre of a crowded patch.\n\nYour lamp battery drains as it burns (dragging it costs extra) and the tide turns soon. Fill the quota before either runs out.",
+		"howto": "Fish gather where the light is. DRAG to move your harbour lamp across the dark water and watch the school drift into its lit patch — the longer the lamp stays put, the more fish crowd in.\n\nTAP in the light to cast your hook there. Casting into darkness catches nothing. When a fish bites, tap again fast to hook it.\n\nDepth decides the catch: sprats in the shallows, mackerel mid-water, sea bass in the deep — and a golden koi may rise for a cast into the centre of a crowded patch.\n\nYour lamp battery drains as it burns (dragging it costs extra, each catch tops it up a little) and the tide turns soon. Fill the quota before either runs out.",
 		"hint": "Drag lamp, tap light to cast",
 		"motif": "harbournight",
 		"has_levels": true,
@@ -420,7 +420,7 @@ func draw_game(c: Control) -> void:
 	rrect(c, Rect2(472, 104, 184.0 * clampf(battery / 100.0, 0.0, 1.0), 24), 12, bcol)
 	rrect(c, Rect2(694, 92, 252, 48), 22, Color(0, 0, 0, 0.45))
 	dtext(c, "In light: %d" % gather, Vector2(820, 116), 27,
-		accent2() if gather >= 5 else Color.WHITE)
+		accent2() if gather >= 6 else Color.WHITE)
 	if msg_t > 0.0 and msg != "":
 		var mw := minf(640.0, 60.0 + float(msg.length()) * 15.0)
 		rrect(c, Rect2(w / 2.0 - mw / 2.0, 150, mw, 48), 22, Color(0, 0, 0, 0.52))

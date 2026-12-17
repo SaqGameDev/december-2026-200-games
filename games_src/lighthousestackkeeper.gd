@@ -48,7 +48,7 @@ func _beam_period() -> float: return maxf(2.9, 3.8 - float(mini(level, 6)) * 0.1
 func _lamp_pos() -> Vector2: return Vector2(_top_cx(), _seg_y(blocks.size() - 1) - 52.0)
 
 func reset_game() -> void:
-	goal = 6 + level * 6
+	goal = mini(6 + level * 6, 30)  # cap: 156 at L25; width only regrows on +-10px perfects at up to 740px/s, one miss ends it (Pass 10)
 	blocks = [{"x": W() / 2.0 - 180.0, "w": 360.0, "idx": 0}]
 	cur_w = 330.0
 	cur_x = 14.0

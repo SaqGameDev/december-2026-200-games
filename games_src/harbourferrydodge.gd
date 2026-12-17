@@ -73,7 +73,9 @@ func reset_game() -> void:
 	btn_dir = 0
 	hearts = 3
 	dist_m = 0.0
-	goal_m = 760.0 + float(level) * 150.0
+	# Patch 10: cap distance at L12 — speed/spawn cap at L8;
+	# uncapped L25 was 4510m on 3 hull hearts.
+	goal_m = 760.0 + float(mini(level, 12)) * 150.0
 	scroll = 0.0
 	ships.clear()
 	buoys.clear()

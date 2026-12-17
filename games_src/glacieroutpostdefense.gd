@@ -275,7 +275,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Glacier Outpost Defense",
 		"subtitle": "Ice towers melt by day, refreeze by night.",
-		"howto": "Raiders cross the glacier to your ice outpost. Tap a tower card, then tap a stone pad to build. Stop every wave before the outpost falls.\n\nYour towers are carved from ice. Odd waves are sunny: the sun timer melts them, cutting damage, range and ice integrity while they shrink into puddles. Even waves are night: towers refreeze to full strength, and fully frozen towers hit harder. A long wave flips phase when the timer runs out.\n\nFrost Spires are fast and slow foes, Glacier Cannons splash groups, Aurora Prisms chain lightning-ice at long range. Earn ice shards for every foe stopped; tap a tower to upgrade or sell it.",
+		"howto": "Raiders cross the glacier to your ice outpost. Tap a tower card, then tap a stone pad to build. Stop every wave before the outpost falls.\n\nYour towers are carved from ice. Odd waves are sunny: the sun timer melts them, cutting damage and range (watch the ice % meter) while they shrink — melted towers weaken but never collapse. Even waves are night: towers refreeze to full strength, and fully frozen towers hit harder. A long wave flips phase when the timer runs out.\n\nFrost Spires are fast and slow foes, Glacier Cannons splash groups, Aurora Prisms chain lightning-ice at long range. Earn ice shards for every foe stopped; tap a tower to upgrade or sell it.",
 		"hint": "Tap a card, then tap a pad",
 		"motif": "glacieroutpost",
 		"has_levels": true,
@@ -415,13 +415,13 @@ func tower_stats(type: String, lvl: int) -> Dictionary:
 	var base: Dictionary = {}
 	match type:
 		"spire":
-			base = {"cost": 60, "name": "Frost Spire", "role": "Fast shots, slows foes",
+			base = {"cost": 60, "name": "Frost Spire", "role": "Fast, slows foes",
 				"range": 205.0, "dmg": 13.0, "rate": 0.55, "splash": 0.0}
 		"cannon":
-			base = {"cost": 110, "name": "Glacier Cannon", "role": "Splashing ice bombs",
+			base = {"cost": 110, "name": "Glacier Cannon", "role": "Splash ice bombs",
 				"range": 225.0, "dmg": 34.0, "rate": 1.5, "splash": 86.0}
 		"prism":
-			base = {"cost": 90, "name": "Aurora Prism", "role": "Long range, chains",
+			base = {"cost": 90, "name": "Aurora Prism", "role": "Long-range chains",
 				"range": 285.0, "dmg": 30.0, "rate": 1.15, "splash": 0.0}
 	var dmg_mult: Array = [1.0, 1.75, 2.7]
 	var range_mult: Array = [1.0, 1.12, 1.25]
@@ -1393,13 +1393,13 @@ func draw_panel(c: Control) -> void:
 		_draw_card_icon(c, rect2.position + Vector2(46, 44), type,
 			1.0 if afford else 0.45)
 		var text_col: Color = ink_dark if afford else Color(0.55, 0.58, 0.64)
-		dtext_left(c, str(st2["name"]), rect2.position + Vector2(84, 22), 19,
+		dtext_left(c, str(st2["name"]), rect2.position + Vector2(70, 22), 15,
 			text_col)
-		dtext_left(c, str(st2["role"]), rect2.position + Vector2(88, 46), 15,
+		dtext_left(c, str(st2["role"]), rect2.position + Vector2(84, 46), 15,
 			Color(0.30, 0.42, 0.60) if afford else text_col)
 		dtext_left(c, "Stone pad", rect2.position + Vector2(88, 70), 17,
 			Color(0.30, 0.42, 0.60) if afford else text_col)
-		var coin_p: Vector2 = rect2.position + Vector2(232, 24)
+		var coin_p: Vector2 = rect2.position + Vector2(242, 24)
 		c.draw_circle(coin_p, 17.0, Color(0.78, 0.90, 1.0) if afford
 			else Color(0.78, 0.82, 0.88))
 		c.draw_arc(coin_p, 17.0, 0, TAU, 24, Color(0.36, 0.58, 0.85), 3.0, true)

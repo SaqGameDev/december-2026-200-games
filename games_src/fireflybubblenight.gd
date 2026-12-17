@@ -68,7 +68,7 @@ func reset_game() -> void:
 	offset_y = 0.0
 	types = mini(3 + (level - 1) / 2, 5)
 	var start_rows: int = mini(6 + (level - 1) / 2, 8)
-	score_target = 2400 + (level - 1) * 450
+	score_target = 2400 + mini(level - 1, 2) * 450  # cap 3300: 32 fixed shots + capped field hold ~100 bubbles; 13200 at L25 was unreachable (Pass 10)
 	shots_limit = 32
 	var r := RandomNumberGenerator.new()
 	r.seed = 4444 + level * 104729

@@ -335,7 +335,7 @@ func _shoot() -> void:
 	var dx := shot_pos.x - 640.0
 	match keeper_idx:
 		K_STAN:
-			saved = absf(dx) < 162.0 + float(level) * 6.0
+			saved = absf(dx) < 162.0 + float(mini(level, 8)) * 6.0  # cap: reach 210 < post 253, else Stan saves everything L16+ (Pass 10)
 			exploit = absf(dx) >= 200.0
 		K_EDDIE:
 			if _eddie_sprawled():
@@ -387,7 +387,7 @@ func tick_game(delta: float) -> void:
 				eddie_side = 1 if rng.randf() < 0.5 else -1
 		elif keeper_idx == K_WANDA:
 			var target := clampf(aim_pos.x, 412.0, 868.0) if aiming else 640.0
-			var rate := 2.1 + float(level) * 0.35
+			var rate := 2.1 + float(mini(level, 8)) * 0.35  # cap Wanda tracking (Pass 10)
 			wanda_x += (target - wanda_x) * (1.0 - exp(-rate * delta))
 	elif phase == PH_FLIGHT:
 		ball_t += delta / 0.48
@@ -679,25 +679,25 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(px - 30, 442, 60, 26), 10, Color(0.25, 0.40, 0.75))
 		rrect(c, Rect2(px - 24, 424, 48, 22), 9, accent())
 	# --- name plate (top left) + ladder panel (right)
-	rrect(c, Rect2(24, 196, 292, 104), 18, Color(0, 0, 0, 0.55))
-	dtext(c, NAMES[keeper_idx], Vector2(170, 228), 29, accent2())
+	rrect(c, Rect2(18, 196, 308, 104), 18, Color(0, 0, 0, 0.55))
+	dtext(c, NAMES[keeper_idx], Vector2(172, 228), 29, accent2())
 	dtext(c, "Score 2 to beat %s" % NAMES[keeper_idx].split(" ")[-1],
-		Vector2(170, 264), 23, Color.WHITE, false)
+		Vector2(172, 264), 26, Color.WHITE, false)
 	for i in 2:
 		var p := Vector2(132 + i * 76, 292 - 14)
 		c.draw_circle(p, 13, Color(0.35, 0.95, 0.55) if i < goals_this else Color(1, 1, 1, 0.30))
 		c.draw_arc(p, 13, 0, TAU, 24, Color.WHITE, 2.5, true)
-	var lp := Rect2(1004, 196, 252, 262)
+	var lp := Rect2(980, 196, 276, 262)
 	rrect(c, lp, 18, Color(0, 0, 0, 0.55))
-	dtext(c, "CUP LADDER", lp.get_center() + Vector2(0, -104), 25, accent2())
+	dtext(c, "CUP LADDER", lp.get_center() + Vector2(0, -104), 26, accent2())
 	for i in 5:
 		var ry := lp.position.y + 66.0 + i * 40.0
 		var cur := i == keeper_idx
 		if cur:
-			rrect(c, Rect2(lp.position.x + 10, ry - 17, 232, 34), 10, Color(accent(), 0.85))
+			rrect(c, Rect2(lp.position.x + 10, ry - 17, 256, 34), 10, Color(accent(), 0.85))
 		var mark := "✓" if keeper_state[i] == 1 else ("▶" if cur else "•")
-		dtext(c, "%s %s" % [mark, NAMES[i]], Vector2(lp.get_center().x, ry), 22,
-			Color.WHITE if cur or keeper_state[i] == 1 else Color(1, 1, 1, 0.65))
+		dtext(c, "%s %s" % [mark, NAMES[i]], Vector2(lp.get_center().x, ry), 24,
+			Color.WHITE if cur or keeper_state[i] == 1 else Color(1, 1, 1, 0.85))
 	# trophy waiting by the ladder
 	var tp := Vector2(1130, 522)
 	c.draw_polygon(PackedVector2Array([tp + Vector2(-34, -44), tp + Vector2(34, -44),

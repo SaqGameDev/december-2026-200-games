@@ -220,7 +220,8 @@ func tick_game(delta: float) -> void:
 			cur_off = lim
 			cur_dir = -1.0
 	# syrup physics: every layer above the plate keeps creeping
-	var syrup := (0.85 + float(cakes) * 0.10 + float(level - 1) * 0.16) \
+	# syrup creep level term capped at L12 (Pass 10)
+	var syrup := (0.85 + float(cakes) * 0.10 + float(mini(level - 1, 11)) * 0.16) \
 		* (0.20 if grip > 0.0 else 1.0)
 	var damp := 3.4 if grip > 0.0 else 1.05
 	var n := layers.size()

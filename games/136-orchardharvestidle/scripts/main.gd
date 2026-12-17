@@ -69,7 +69,9 @@ func reset_game() -> void:
 	apples = 0.0
 	cider = 0.0
 	earned = 0.0
-	goal = 1500 + 450 * (level - 1)
+	# Patch 10: cap goal at L12 value — head start caps by ~L13 and
+	# the year is fixed at 80s; uncapped L25 goal 12300 outran earn rate.
+	goal = 1500 + 450 * mini(level - 1, 11)
 	season = 0
 	season_t = 0.0
 	elapsed = 0.0

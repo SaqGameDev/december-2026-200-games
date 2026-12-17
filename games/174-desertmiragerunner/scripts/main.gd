@@ -77,7 +77,9 @@ func reset_game() -> void:
 	grounded = true
 	hearts = 3
 	dist_m = 0.0
-	goal_m = 780.0 + float(level) * 120.0
+	# Patch 10: cap distance at L12 — speed/spawn cap at L8;
+	# uncapped L25 was 3780m on 3 hearts.
+	goal_m = 780.0 + float(mini(level, 12)) * 120.0
 	scroll = 0.0
 	obstacles.clear()
 	drops.clear()

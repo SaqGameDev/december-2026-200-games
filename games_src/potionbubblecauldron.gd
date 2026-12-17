@@ -68,7 +68,7 @@ func reset_game() -> void:
 	shots = 0
 	brews = 0
 	offset_y = 0.0
-	score_target = 2100 + (level - 1) * 450
+	score_target = 2100 + mini(level - 1, 2) * 450  # cap 3000: 26 fixed drops + capped field hold ~89 bubbles (~40-60pts each); 12900 at L25 was unreachable (Pass 10)
 	brews_goal = 8 + mini(level - 1, 4)
 	shots_limit = 26
 	descend_every = 5 if level < 4 else 4

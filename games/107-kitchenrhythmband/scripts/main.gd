@@ -54,7 +54,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Kitchen Rhythm Band",
 		"subtitle": "Every recipe is a song. Play the pots.",
-		"howto": "Each dish is a rhythm track in three courses — starter, main and dessert. Ingredient notes travel along four lanes toward the stove, where the pot, pan, bowl and glass are your instruments, low to high.\n\nTap the right instrument as its note reaches the glowing ring. PERFECT and GOOD hits stoke the stove heat and build your combo; a MISS — or clattering the wrong instrument — cools the dish. Long simmer notes: press the instrument on the beat and keep holding until the steam tail passes.\n\nFinish the recipe with heat to spare. Later dishes play faster, with denser phrases, two-instrument chords and longer simmers.",
+		"howto": "Each dish is a rhythm track in three courses — starter, main and dessert. Ingredient notes travel along four lanes toward the stove, where the pot, pan, bowl and glass are your instruments, low to high.\n\nTap the right instrument on the stove as its note reaches the glowing ring. PERFECT and GOOD hits stoke the stove heat and build your combo; a MISS — or clattering the wrong instrument — cools the dish. Long simmer notes: press the instrument on the beat and keep holding until the steam tail passes.\n\nFinish the recipe with heat to spare. Later dishes play faster, with denser phrases, two-instrument chords and longer simmers.",
 		"hint": "Tap the pot as notes arrive",
 		"motif": "kitchenband",
 		"has_levels": true,
@@ -158,7 +158,7 @@ func _judge(lane: int, text: String, pts: int) -> void:
 func _spoil_check() -> void:
 	if heat <= 0.0 and not finished:
 		finished = true
-		game_over(false, "The %s went cold at note %d of %d. Best combo x%d." % [
+		game_over(false, "The %s went cold at note %d of %d. Best combo %d." % [
 			_dish(), _resolved(), total_notes, best_combo])
 
 func _miss(note: Dictionary, why: String) -> void:
@@ -258,7 +258,7 @@ func _check_end() -> void:
 	finished = true
 	var bonus := int(maxf(heat, 0.0)) * 3 + perfects * 10
 	add_score(bonus)
-	game_over(true, "%s served! %d perfect, %d good, %d missed. Best combo x%d, heat bonus +%d." % [
+	game_over(true, "%s served! %d perfect, %d good, %d missed. Best combo %d, heat bonus +%d." % [
 		_dish(), perfects, goods, misses, best_combo, bonus])
 
 func tick_game(delta: float) -> void:

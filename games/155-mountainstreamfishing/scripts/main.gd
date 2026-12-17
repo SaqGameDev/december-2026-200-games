@@ -497,9 +497,9 @@ func draw_game(c: Control) -> void:
 				52.0)
 			c.draw_arc(centre, rr, 0, TAU, 28,
 				Color(1, 1, 1, 0.35), 3.0, true)
-			rrect(c, Rect2(centre.x - 86, centre.y - 24, 172, 48), 22,
+			rrect(c, Rect2(centre.x - 102, centre.y - 24, 204, 48), 22,
 				Color(0, 0, 0, 0.55))
-			dtext(c, "SPOOKED %ds" % int(ceil(scared)), centre, 25,
+			dtext(c, "SPOOKED %ds" % int(ceil(scared)), centre, 26,
 				Color(1.0, 0.62, 0.50))
 		if warn.has(i):
 			var pulse := 0.65 + sin(clock * 9.0) * 0.35
@@ -553,11 +553,12 @@ func draw_game(c: Control) -> void:
 		c.draw_circle(aim_pos, 5.0, accent())
 		var label_y := aim_pos.y - 96.0 if aim_pos.y > 380.0 \
 			else aim_pos.y + 54.0
-		rrect(c, Rect2(aim_pos.x - 118, label_y, 236, 44), 20,
-			Color(0, 0, 0, 0.52))
+		var label_x := clampf(aim_pos.x, 170.0, W() - 170.0)
+		rrect(c, Rect2(label_x - 160, label_y, 320, 48), 22,
+			Color(0, 0, 0, 0.62))
 		dtext(c, "SHADOW CLEAR" if safe else "SHADOW CROSSES!",
-			Vector2(aim_pos.x, label_y + 22.0), 23,
-			accent2() if safe else Color(1.0, 0.58, 0.48))
+			Vector2(label_x, label_y + 24.0), 26,
+			accent2() if safe else Color(1.0, 0.68, 0.58))
 	# flying lure with its live shadow; then bobber in the pool
 	if phase == PH_FLY:
 		var t := clampf(phase_t / 0.85, 0.0, 1.0)
@@ -592,7 +593,7 @@ func draw_game(c: Control) -> void:
 	rrect(c, Rect2(370, 92, 270, 48), 22, Color(0, 0, 0, 0.45))
 	dtext(c, "Casts %d" % casts_left, Vector2(505, 116), 26, Color.WHITE)
 	rrect(c, Rect2(656, 92, 330, 48), 22, Color(0, 0, 0, 0.45))
-	dtext(c, "Clean streak x%d" % clean_streak, Vector2(821, 116), 25,
+	dtext(c, "Clean streak x%d" % clean_streak, Vector2(821, 116), 26,
 		accent2())
 	if msg_t > 0.0 and msg != "":
 		var mw := minf(720.0, 80.0 + float(msg.length()) * 14.0)

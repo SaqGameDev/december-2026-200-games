@@ -538,14 +538,14 @@ func draw_boat(c: Control) -> void:
 func draw_throttle_ui(c: Control) -> void:
 	var sr: Rect2 = slow_rect()
 	var fr: Rect2 = fast_rect()
-	var slow_col: Color = accent2().darkened(0.15) if throttle < 0 else panel_col()
-	var fast_col: Color = accent().darkened(0.10) if throttle > 0 else panel_col()
+	var slow_col: Color = accent2().darkened(0.45) if throttle < 0 else panel_col()
+	var fast_col: Color = accent().darkened(0.45) if throttle > 0 else panel_col()
 	rrect(c, sr, 22, slow_col, Color(1, 1, 1, 0.65), 3)
 	rrect(c, fr, 22, fast_col, Color(1, 1, 1, 0.65), 3)
-	dtext(c, "▼ SLOW", sr.get_center() + Vector2(0, -14.0), 32, Color.WHITE)
-	dtext(c, "lock speed", sr.get_center() + Vector2(0, 24.0), 22, Color(1, 1, 1, 0.85), false)
-	dtext(c, "FAST ▲", fr.get_center() + Vector2(0, -14.0), 32, Color.WHITE)
-	dtext(c, "open water", fr.get_center() + Vector2(0, 24.0), 22, Color(1, 1, 1, 0.85), false)
+	dtext(c, "▼ SLOW", sr.get_center() + Vector2(0, -16.0), 32, Color.WHITE)
+	dtext(c, "lock speed", sr.get_center() + Vector2(0, 26.0), 24, Color.WHITE, false)
+	dtext(c, "FAST ▲", fr.get_center() + Vector2(0, -16.0), 32, Color.WHITE)
+	dtext(c, "open water", fr.get_center() + Vector2(0, 26.0), 24, Color.WHITE, false)
 	# speed gauge between the buttons, with the next lock's limit tick
 	var gx: float = W() * 0.5
 	var gy: float = H() - 216.0

@@ -242,7 +242,9 @@ func reset_game() -> void:
 	frame_no = 1
 	ball_no = 1
 	frames_total = 6
-	target_score = 545 + (level - 1) * 45
+	# Patch 10: cap target — 6 frames max ~930 (pins+strike+chicken);
+	# uncapped passed the maximum at L12 (1040), L25 asked 1625.
+	target_score = 545 + mini(level - 1, 2) * 45
 	msg = ""
 	msg_t = 0.0
 	straw.clear()

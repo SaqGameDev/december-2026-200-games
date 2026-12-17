@@ -201,7 +201,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Garden Gnome Putt",
 		"subtitle": "Time the gnomes. Sink the putt.",
-		"howto": "Drag back from the ball to aim and set power, then release to putt.\n\nGarden gnomes guard the green, arms sweeping round like windmills. A swinging arm will block and deflect your ball, so time the putt for the gap — the ring under a gnome turns green when its arms clear your line to the cup.\n\nFlowerbeds grab the ball and slow it right down. Bank shots off the hedges to bend around trouble. Nine holes: sink each in as few strokes as you can and beat par for bonus points.",
+		"howto": "Drag back from the ball to aim and set power, then release to putt.\n\nGarden gnomes guard the green, arms sweeping round like windmills. A swinging arm will block and deflect your ball, so time the putt for the gap — the ring under a gnome turns green when its arms clear your line to the cup.\n\nFlowerbeds grab the ball and slow it right down. Bank shots off the hedges to bend around trouble. Play through to hole 9: sink each in as few strokes as you can and beat par for bonus points. Still out at five over par, your ball is picked up and you move on.",
 		"hint": "Time the gnome arms, then putt",
 		"motif": "gardengnome",
 		"has_levels": true,
@@ -494,7 +494,8 @@ func _sink() -> void:
 func _next_hole() -> void:
 	if hole >= 9:
 		_round_finish()
-		game_over(true, "Round complete: %d strokes over 9 holes." % total_strokes)
+		game_over(true, "Round complete: %d strokes over %d holes." \
+				% [total_strokes, 10 - _round_start])
 		return
 	hole += 1
 	level = hole

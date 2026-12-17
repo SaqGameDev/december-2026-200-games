@@ -33,8 +33,8 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Ember Tile Forge",
 		"subtitle": "Heat the tiles. Forge the ingots.",
-		"howto": "Swap neighbouring ore tiles to line up 3 or more of a kind. Forge the goal number of ingots before your moves run out.\n\nEvery tile carries heat. Tiles that survive beside a match soak up one heat level, and every cascade step heats them again — warm, hot, then red-hot, shown by the glow and the pips under each tile. Match a red-hot tile and it forges into an ingot worth big points.\n\nPush your luck too far and a red-hot tile that soaks up one heat too many cracks and locks: it cannot be swapped or matched. A match beside a cracked tile cools it free at once, or it cools on its own after a few turns. Heat the right tiles, strike while they glow, and never let the forge overheat!",
-		"hint": "Match red-hot tiles to forge",
+		"howto": "Swap neighbouring ore tiles to line up 3 or more of a kind. Forge the goal number of ingots before your moves run out.\n\nEvery tile carries heat. Tiles that survive beside a match soak up one heat level, and tiles beside each cascade match heat again — warm, hot, then red-hot, shown by the glow and the pips under each tile. Match a red-hot tile and it forges into an ingot worth big points.\n\nPush your luck too far and a red-hot tile that soaks up one heat too many cracks and locks: it cannot be swapped or matched. A match beside a cracked tile cools it free at once, or it cools on its own after a few turns (the badge counts them down). Heat the right tiles, strike while they glow, and never let the forge overheat!",
+		"hint": "Swap tiles — match red-hot to forge",
 		"motif": "embertile",
 		"has_levels": true,
 		"bg_top": Color(0.16, 0.07, 0.05), "bg_bot": Color(0.34, 0.13, 0.06),

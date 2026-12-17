@@ -30,7 +30,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Castle Wall Breaker",
 		"subtitle": "Silence the archers. Breach the wall.",
-		"howto": "Drag to move the battering-ram paddle and bounce the iron ball into the castle wall. Break every stone to breach the castle.\n\nARCHER bricks man the wall. Each archer flashes an aim line, then looses an arrow straight at your ram — dodge it, because a hit stuns the ram for over a second while the ball stays live. Break archer bricks first to stop the volleys, and catch falling shield crests: each crest blocks one arrow. An arrow that strikes the ball shatters for bonus points.\n\nTower stones take two hits, the portcullis gate and the keep take three. Higher levels: taller walls, more archers, faster volleys.",
+		"howto": "Drag to move the battering-ram paddle and bounce the iron ball into the castle wall. Break every stone to breach the castle — but you only have four iron balls, so do not let them roll into the moat.\n\nARCHER bricks man the wall. Each archer flashes an aim line, then looses an arrow straight at your ram — dodge it, because a hit stuns the ram for over a second while the ball stays live. Break archer bricks first to stop the volleys, and catch falling shield crests: each crest blocks one arrow. An arrow that strikes the ball shatters for bonus points.\n\nArcher and tower stones take two hits, the portcullis gate and the keep take three. Higher levels: taller walls, more archers, faster volleys.",
 		"hint": "Drag ram — dodge archer arrows!",
 		"motif": "castlewall",
 		"has_levels": true,
@@ -43,7 +43,7 @@ func _paddle_y() -> float:
 	return H() - 165.0
 
 func reset_game() -> void:
-	lives = 3
+	lives = 4
 	paddle_x = W() / 2.0
 	paddle_target = paddle_x
 	arrows.clear()
@@ -106,7 +106,7 @@ func _build_level() -> void:
 
 func _place_archers(r: RandomNumberGenerator) -> void:
 	# archers man plain stones in the upper wall so their arrows have room
-	var want: int = mini(2 + level, 7)
+	var want: int = mini(2 + level, 6)
 	var candidates: Array = []
 	for i in bricks.size():
 		var br: Dictionary = bricks[i]
@@ -139,7 +139,7 @@ func _serve() -> void:
 	arrows.clear()
 
 func _ball_speed() -> float:
-	return minf(900.0, 650.0 + float(level) * 24.0)
+	return minf(800.0, 640.0 + float(level) * 18.0)
 
 func press(pos: Vector2) -> void:
 	paddle_target = clampf(pos.x, paddle_w / 2.0 + 8.0, W() - paddle_w / 2.0 - 8.0)
@@ -179,7 +179,7 @@ func _update_archers(delta: float) -> void:
 			br["aim_t"] = float(br["aim_t"]) - delta
 			if float(br["aim_t"]) <= 0.0:
 				_loose_arrow(br)
-				br["shoot_cd"] = maxf(2.6, 5.2 - float(level) * 0.32) \
+				br["shoot_cd"] = maxf(3.8, 5.4 - float(level) * 0.28) \
 					+ rng.randf_range(0.0, 1.4)
 		else:
 			br["shoot_cd"] = float(br["shoot_cd"]) - delta
@@ -193,7 +193,7 @@ func _loose_arrow(br: Dictionary) -> void:
 	# aim at where the ram is now, leading it a touch if it is moving
 	var lead: float = clampf(paddle_target - paddle_x, -90.0, 90.0) * 0.45
 	var target := Vector2(paddle_x + lead, _paddle_y() + 14.0)
-	var vel: Vector2 = (target - from).normalized() * minf(640.0, 500.0 + float(level) * 18.0)
+	var vel: Vector2 = (target - from).normalized() * minf(520.0, 470.0 + float(level) * 12.0)
 	arrows.append({"p": from, "v": vel})
 	sfx("bounce", 1.7)
 

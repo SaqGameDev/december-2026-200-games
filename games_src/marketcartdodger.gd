@@ -533,7 +533,7 @@ func _draw_jar_panel(c: Control) -> void:
 			c.draw_arc(jp, 15.0, 0, TAU, 20, Color(1, 1, 1, 0.30), 3.0, true)
 			c.draw_line(jp + Vector2(-10, -10), jp + Vector2(10, 10),
 				Color(1.0, 0.50, 0.42, 0.8), 4.0, true)
-	dtext(c, "JAR STRESS", Vector2(258, 122), 19, Color(1, 1, 1, 0.92))
+	dtext(c, "JAR STRESS", Vector2(258, 120), 25, Color.WHITE)
 	var bar := Rect2(186, 138, 148, 18)
 	rrect(c, bar, 9, Color(0, 0, 0, 0.45))
 	var fill_col: Color = Color(0.45, 0.90, 0.45).lerp(Color(0.98, 0.35, 0.28),

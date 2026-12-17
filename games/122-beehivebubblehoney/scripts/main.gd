@@ -100,7 +100,9 @@ func reset_game() -> void:
 	last_say_t = -10.0
 	types = 5
 	var start_rows: int = mini(7 + int((level - 1) / 2), 9)
-	jar_quota = 15 + (level - 1) * 2
+	# Patch 10: cap quota — shots cap at 34 and honey supply is
+	# ~20 initial + ~28% of shots; uncapped L25 quota 63 outran it.
+	jar_quota = mini(15 + (level - 1) * 2, 27)
 	shots_limit = 28 + mini(level - 1, 6)
 	var r := RandomNumberGenerator.new()
 	r.seed = 12203 + level * 104729

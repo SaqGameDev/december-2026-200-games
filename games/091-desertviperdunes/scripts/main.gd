@@ -36,7 +36,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Desert Viper Dunes",
 		"subtitle": "Hunt beetles. Outlast the storm.",
-		"howto": "Swipe (or tap a side of the screen) to steer the viper across the dunes. Eat sun beetles to grow longer and reach the level goal; golden figs are worth triple.\n\nWatch the sky: a rising wind warns that a SANDSTORM is coming. While it blows, the beetles and your whole body vanish under the sand — only your head stays visible. A faint echo compass pulses from your head toward the hidden food, so steer by memory and by the echo. Catching food mid-storm pays a double bonus.\n\nDune rocks, the board edge and your own coils end the run. Higher levels: faster viper, more rocks, longer and more frequent storms.",
+		"howto": "Swipe, or tap toward where you want to turn, to steer the viper across the dunes. Eat sun beetles to grow longer and reach the level goal; golden figs are worth triple and grow you twice as much.\n\nWatch the sky: a rising wind warns that a SANDSTORM is coming. While it blows, the beetles and your whole body vanish under the sand — only your head stays visible (rocks show as faint shadows). A faint echo compass pulses from your head toward the hidden food, so steer by memory and by the echo. Catching food mid-storm pays a double bonus.\n\nDune rocks, the board edge and your own coils end the run. Higher levels: faster viper, more rocks, longer and more frequent storms.",
 		"hint": "Swipe to steer — storms hide all!",
 		"motif": "desertviper",
 		"has_levels": true,
@@ -67,7 +67,7 @@ func reset_game() -> void:
 	eaten = 0
 	goal = mini(6 + level, 13)
 	step_interval = maxf(0.115, 0.188 - float(level) * 0.008)
-	step_timer = 0.0
+	step_timer = -0.8  # brief grace to read the hint before the first step
 	# first storm comes early so the twist teaches itself, then cycles
 	phase = PH_CALM
 	phase_timer = 3.2

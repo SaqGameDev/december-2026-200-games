@@ -382,11 +382,11 @@ func draw_game(c: Control) -> void:
 	c.draw_rect(Rect2(0, 104, w, 8), Color(0.45, 0.28, 0.14))
 	# quota progress + strikes
 	var bar := Rect2(40, 212, w - 80, 30)
-	rrect(c, bar, 15, Color(0, 0, 0, 0.22))
+	rrect(c, bar, 15, Color(0, 0, 0, 0.58))
 	var frac := clampf(float(sorted_count) / float(maxi(goal, 1)), 0.0, 1.0)
 	if frac > 0.0:
-		rrect(c, Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)), 15, accent2())
-	dtext(c, "Sorted %d / %d" % [sorted_count, goal], bar.get_center(), 27, Color.WHITE)
+		rrect(c, Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)), 15, Color(0.10, 0.48, 0.25))
+	dtext(c, "Sorted %d / %d" % [sorted_count, goal], bar.get_center(), 28, Color.WHITE)
 	for i in 3:
 		var sp := Vector2(w / 2.0 + (i - 1) * 56.0, 272)
 		dtext(c, "✕" if i < strikes else "○", sp, 36,
@@ -407,11 +407,11 @@ func draw_game(c: Control) -> void:
 	dtext(c, "→", Vector2(22, _belt_y() - 22), 40, Color(1.0, 0.96, 0.86))
 	# legend
 	var legend_y := _belt_y() + 122.0
-	rrect(c, Rect2(30, legend_y, w - 60, 86), 18, Color(1.0, 0.97, 0.90, 0.88))
+	rrect(c, Rect2(18, legend_y, w - 36, 86), 18, Color(1.0, 0.97, 0.90, 0.88))
 	dtext(c, "Pale ring → Ripening tray   •   Brown spot → Juice bin",
-		Vector2(w / 2, legend_y + 27), 23, ink(), false)
+		Vector2(w / 2, legend_y + 27), 25, ink(), false)
 	dtext(c, "Golden ★ → any crate   •   Ripe → its own crate",
-		Vector2(w / 2, legend_y + 62), 23, ink(), false)
+		Vector2(w / 2, legend_y + 62), 25, ink(), false)
 	# crates
 	for i in 5:
 		_draw_crate(c, i)

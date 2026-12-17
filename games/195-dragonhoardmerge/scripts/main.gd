@@ -385,7 +385,7 @@ func tick_game(delta: float) -> void:
 		rate = 0.55
 	else:
 		rate = 1.1 + (fill - 0.62) * 15.0
-	rate *= 1.0 + float(level - 1) * 0.06
+	rate *= 1.0 + float(mini(level - 1, 9)) * 0.06  # Patch 10: cap wake-rate growth (was x2.44 at L25)
 	wake = clampf(wake + rate * delta, 0.0, 100.0)
 	if wake >= 100.0 and wake_anim <= 0.0:
 		_dragon_wakes()

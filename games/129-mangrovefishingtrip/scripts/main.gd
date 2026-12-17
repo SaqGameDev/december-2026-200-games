@@ -516,14 +516,15 @@ func draw_game(c: Control) -> void:
 		_fish_shape(c, fp, 30.0 + float(tier) * 6.0, fcol, -1.0,
 			time_alive * 11.0)
 		if running:
-			rrect(c, Rect2(fp.x - 118, fp.y - 112, 236, 46), 22,
+			var run_x: float = clampf(fp.x, 175.0, 1105.0)
+			rrect(c, Rect2(run_x - 165, fp.y - 112, 330, 46), 22,
 				Color(0, 0, 0, 0.55))
-			dtext(c, "RUNNING — LET GO!", Vector2(fp.x, fp.y - 89), 26,
+			dtext(c, "RUNNING — LET GO!", Vector2(run_x, fp.y - 89), 26,
 				Color(1.0, 0.55, 0.45))
 		# tension meter
 		rrect(c, Rect2(w / 2.0 - 190, 596, 380, 44), 22,
 			Color(0, 0, 0, 0.5))
-		dtext(c, "LINE", Vector2(w / 2.0 - 138, 618), 22, Color.WHITE)
+		dtext(c, "LINE", Vector2(w / 2.0 - 138, 618), 26, Color.WHITE)
 		rrect(c, Rect2(w / 2.0 - 92, 608, 256, 20), 10,
 			Color(1, 1, 1, 0.22))
 		var tcol := accent2()
@@ -541,7 +542,7 @@ func draw_game(c: Control) -> void:
 			time_alive * 4.0)
 	rrect(c, Rect2(356, 92, 330, 48), 22, Color(0, 0, 0, 0.45))
 	dtext(c, "Casts %d   Lures %d" % [casts_left, lures],
-		Vector2(521, 116), 25, Color.WHITE)
+		Vector2(521, 116), 26, Color.WHITE)
 	rrect(c, Rect2(702, 92, 300, 48), 22, Color(0, 0, 0, 0.45))
 	var tide_txt := "TIDE "
 	var chev2 := int(absf(drift) / 20.0)

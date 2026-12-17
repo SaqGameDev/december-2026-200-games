@@ -44,7 +44,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Snowglobe Bubble Pop",
 		"subtitle": "Pop bubbles. Mind the frost.",
-		"howto": "Drag to aim, release to shoot. Match 3 or more bubbles of a colour to pop them, and cut-off bubbles drop and shatter for bonus points.\n\nIt is cold in the globe. A bubble left sitting too long frosts over, then freezes solid — watch the pale rim creep in. A frozen bubble needs two matching hits: the first match cracks its ice, the second pops it. Cracked bubbles left alone will freeze again.\n\nTap Shake to swirl the snow and thaw one random frozen bubble outright. Shakes are limited, big pops earn more, and the globe needs a moment to settle between shakes. Reach the score target before the field sinks past the danger line!",
+		"howto": "Drag to aim, release to shoot. Match 3 or more bubbles of a colour to pop them, and cut-off bubbles drop and shatter for bonus points.\n\nIt is cold in the globe. A bubble left sitting too long frosts over, then freezes solid — watch the pale rim creep in. A frozen bubble needs two matching hits: the first match cracks its ice, the second pops it. Cracked bubbles left alone will freeze again.\n\nTap Shake to swirl the snow and thaw one random frozen bubble outright. Shakes are limited — a pop of 6 or more earns another — and the globe needs a moment to settle between shakes. Shots are limited too (watch the counter), and the field sinks a row every 12 shots. Reach the score target, or clear the globe, before the field sinks past the danger line or your shots run out!",
 		"hint": "Drag to aim — frozen need 2 hits",
 		"motif": "snowglobe",
 		"has_levels": true,
@@ -111,7 +111,7 @@ func reset_game() -> void:
 	last_say_t = -10.0
 	types = mini(3 + int((level - 1) / 2), 5)
 	var start_rows: int = mini(5 + int((level - 1) / 2), 7)
-	score_target = 2200 + mini(level - 1, 8) * 400
+	score_target = 2000 + mini(level - 1, 2) * 300
 	shots_limit = 30 + mini(level - 1, 6)
 	freeze_after = maxf(14.0, 24.0 - float(level - 1) * 1.2)
 	var r := RandomNumberGenerator.new()
@@ -409,7 +409,7 @@ func _land(p: Vector2) -> void:
 	else:
 		sfx("tap", 0.8)
 	# The field sinks a row every few shots.
-	if state == ST_PLAYING and shots % 10 == 0 and not grid.is_empty():
+	if state == ST_PLAYING and shots % 12 == 0 and not grid.is_empty():
 		offset_y += _row_h()
 		_say("The field sinks!", Color(1.0, 0.80, 0.55))
 		sfx("bounce", 0.7)

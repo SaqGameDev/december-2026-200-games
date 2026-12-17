@@ -184,8 +184,8 @@ func cave_index() -> int:
 
 func oil_drain() -> float:
 	# deeper caves (and repeat laps past cave 8) burn oil faster
-	return 2.0 + float(cave_index()) * 0.18 \
-		+ float(maxi(0, level - LEVELS.size())) * 0.10
+	return minf(2.0 + float(cave_index()) * 0.18 \
+		+ float(maxi(0, level - LEVELS.size())) * 0.10, 4.2)  # cap oil drain: lap term grew forever past L25 (Pass 10)
 
 func light_radius() -> float:
 	var flicker: float = sin(game_t * 11.0) * 5.0 + sin(game_t * 23.7) * 3.0

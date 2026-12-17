@@ -525,7 +525,7 @@ func draw_game(c: Control) -> void:
 	dtext(c, ["SONAR: tap water to reveal it",
 		"BUOY: mark channel / warning buoys",
 		"PING: reveal a cross safely (-75)"][mode],
-		Vector2(w / 2.0, board_bot + 66.0), 26, Color(1, 1, 1, 0.92))
+		Vector2(w / 2.0, board_bot + 66.0), 26, Color.WHITE)
 	for i in 3:
 		_draw_mode_btn(c, i)
 
@@ -539,15 +539,15 @@ func _draw_gate(c: Control, pos: Vector2, is_entry: bool) -> void:
 	c.draw_polygon(PackedVector2Array([pos + Vector2(-6.0 * dir, -8),
 		pos + Vector2(8.0 * dir, 0), pos + Vector2(-6.0 * dir, 8)]),
 		PackedColorArray([Color(0.03, 0.16, 0.24)]))
-	var lx: float = clampf(pos.x, 40.0, W() - 40.0)
-	rrect(c, Rect2(lx - 34.0, pos.y - 52.0, 68.0, 34.0), 17,
+	var lx: float = clampf(pos.x, 48.0, W() - 48.0)
+	rrect(c, Rect2(lx - 46.0, pos.y - 54.0, 92.0, 38.0), 19,
 		Color(0.02, 0.12, 0.20, 0.88), Color(col, 0.7), 2)
-	dtext(c, "PORT" if is_entry else "SEA", Vector2(lx, pos.y - 34.0), 20, col)
+	dtext(c, "PORT" if is_entry else "SEA", Vector2(lx, pos.y - 35.0), 25, col)
 
 func _draw_mode_btn(c: Control, i: int) -> void:
 	var rect: Rect2 = _btn_rect(i)
 	var active: bool = mode == i
-	var cols_btn: Array = [Color(0.10, 0.55, 0.62), Color(0.92, 0.58, 0.10),
+	var cols_btn: Array = [Color(0.07, 0.42, 0.50), Color(0.66, 0.37, 0.04),
 		Color(0.45, 0.35, 0.85)]
 	var base: Color = cols_btn[i] if active else Color(0.04, 0.22, 0.32, 0.94)
 	rrect(c, rect, 24, base, Color(1, 1, 1, 0.80 if active else 0.32), 3 if active else 2)
@@ -595,6 +595,8 @@ func _draw_tile(c: Control, p: Vector2i) -> void:
 			0.1 * PI, 0.9 * PI, 12, Color(1, 1, 1, 0.35), 3.5, true)
 		var clue: int = _clue(p)
 		if clue > 0:
+			c.draw_circle(ctr + Vector2(0, -3), cell_px * 0.38,
+				Color(0, 0, 0, 0.62))
 			dtext(c, str(clue), ctr + Vector2(0, -3), int(cell_px * 0.52), CLUE_COLS[clue])
 		elif _hash2(p.x, p.y, 9) < 0.4:
 			c.draw_circle(ctr + Vector2(cell_px * 0.24, -cell_px * 0.22),

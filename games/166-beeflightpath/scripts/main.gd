@@ -574,7 +574,7 @@ func _draw_hive(c: Control) -> void:
 		Color(0.24, 0.16, 0.08))
 	c.draw_line(ctr + Vector2(0, -cell * 0.52), ctr + Vector2(0, -cell * 0.36),
 		Color(0.42, 0.30, 0.16), 6.0, true)
-	dtext(c, "HIVE", ctr + Vector2(0, cell * 0.52), 21, Color.WHITE)
+	dtext(c, "HIVE", ctr + Vector2(0, cell * 0.52), 25, Color.WHITE)
 
 func _draw_bee(c: Control, ctr: Vector2, face: float) -> void:
 	var bob := sin(time_alive * 6.0) * 4.0
@@ -628,6 +628,8 @@ func draw_game(c: Control) -> void:
 	if frac > 0.01:
 		rrect(c, Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)),
 			17, accent() if time_left > 15.0 else Color(0.98, 0.42, 0.36))
+	rrect(c, Rect2(bar.get_center() - Vector2(118, 15), Vector2(236, 30)),
+		15, Color(0, 0, 0, 0.58))
 	dtext(c, "Dusk in %d:%02d" % [int(time_left) / 60, int(time_left) % 60],
 		bar.get_center(), 27, Color.WHITE)
 	# info row: progress + nectar drops
@@ -636,7 +638,7 @@ func draw_game(c: Control) -> void:
 	dtext(c, "Flowers %d/%d" % [path.size(), flowers.size()],
 		Vector2(info.position.x + 128, info.get_center().y), 27, Color.WHITE)
 	dtext(c, "nectar", Vector2(info.position.x + 300, info.get_center().y),
-		24, Color(1, 1, 1, 0.85))
+		26, Color.WHITE)
 	for k in nectar_total:
 		var dx := info.position.x + 356.0 + float(k) * 17.0
 		if dx > info.end.x - 16.0:
@@ -684,7 +686,7 @@ func draw_game(c: Control) -> void:
 		rrect(c, board, 24, Color(0.95, 0.25, 0.20, trap_t * 0.30))
 	# buttons
 	var labels := ["UNDO −1◆", "CLEAR −3◆", "HINT −30"]
-	var cols_btn: Array[Color] = [Color(0.72, 0.52, 0.14),
+	var cols_btn: Array[Color] = [Color(0.55, 0.38, 0.08),
 		Color(0.55, 0.30, 0.32), Color(0.16, 0.50, 0.42)]
 	for i in 3:
 		var r := _button_rect(i)
@@ -695,7 +697,7 @@ func draw_game(c: Control) -> void:
 		rrect(c, r, 20, cols_btn[i].darkened(0.45 if dim else 0.0),
 			Color(1, 1, 1, 0.55), 3)
 		dtext(c, labels[i], r.get_center(), 28,
-			Color(1, 1, 1, 0.45) if dim else Color.WHITE)
+			Color(1, 1, 1, 0.75) if dim else Color.WHITE)
 	var line := msg if msg_t > 0.0 else \
 		("No revisits — plan the whole route" if path.size() < 3
 		else "%d flower%s to go — keep the stroke alive"
@@ -704,7 +706,7 @@ func draw_game(c: Control) -> void:
 	var pill_w := 620.0
 	rrect(c, Rect2(w / 2.0 - pill_w / 2.0, 1070, pill_w, 52), 26,
 		Color(0, 0, 0, 0.42))
-	dtext(c, line, Vector2(w / 2.0, 1096), 25,
+	dtext(c, line, Vector2(w / 2.0, 1096), 26,
 		Color(1.0, 0.78, 0.62) if msg_t > 0.0 else Color.WHITE, msg_t > 0.0)
 
 func selftest_step(_i: int) -> void:

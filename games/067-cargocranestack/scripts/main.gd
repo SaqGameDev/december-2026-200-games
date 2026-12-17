@@ -316,8 +316,9 @@ func _draw_container(c: Control, cx: float, cy: float, heavy: bool,
 		rrect(c, Rect2(cx + 70.0, cy - 19.0, 58.0, 38.0), 7,
 			Color(0.96, 0.94, 0.88, 0.92), Color(0, 0, 0, 0.35), 2)
 		dtext(c, "8t", Vector2(cx + 99.0, cy), 29, Color(0.12, 0.12, 0.14))
-		dtext(c, "LIGHT", Vector2(cx - 86.0, cy - 2.0), 25,
-			Color(1, 1, 1, 0.88))
+		rrect(c, Rect2(cx - 138.0, cy - 21.0, 104.0, 38.0), 19,
+			Color(0, 0, 0, 0.55))
+		dtext(c, "LIGHT", Vector2(cx - 86.0, cy - 2.0), 26, Color.WHITE)
 
 func _draw_port(c: Control) -> void:
 	var w := W()
@@ -452,14 +453,14 @@ func _draw_panel(c: Control) -> void:
 			Vector2(ax - dir * 14.0, 140.0), Vector2(ax + dir * 16.0, 152.0),
 			Vector2(ax - dir * 14.0, 164.0)]), PackedColorArray([acol]))
 	if absf(wind_target - wind) > 0.65:
-		dtext(c, "gust!", Vector2(452, 158), 24, Color(1.0, 0.62, 0.4))
+		dtext(c, "gust!", Vector2(452, 158), 26, Color(1.0, 0.62, 0.4))
 	# current box chip under the panel
 	var chip := "HEAVY 24t · sways less, overhang x2" if cur_heavy \
 		else "LIGHT 8t · wind pushes it wide"
-	var chip_w := 470.0 if cur_heavy else 420.0
+	var chip_w := 560.0 if cur_heavy else 480.0
 	rrect(c, Rect2(w / 2.0 - chip_w / 2.0, 190, chip_w, 38), 19,
 		Color(0, 0, 0, 0.45), accent() if cur_heavy else accent2(), 2)
-	dtext(c, chip, Vector2(w / 2.0, 209), 25,
+	dtext(c, chip, Vector2(w / 2.0, 209), 26,
 		accent() if cur_heavy else Color(1, 1, 1, 0.92))
 
 func draw_game(c: Control) -> void:

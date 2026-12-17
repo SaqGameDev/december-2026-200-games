@@ -66,7 +66,9 @@ func reset_game() -> void:
 	houses = mini((level - 1) / 4, 3)
 	lp = 15.0 + 25.0 * float(mini(level - 1, 10))
 	earned = 0.0
-	goal = mini(8 + (level - 1), 20)
+	# Patch 10: goal cap 20->16 — ships spawn every 5.6s (floor) in a
+	# 130s night = ~23 ships; 20 was >90% of total supply.
+	goal = mini(8 + (level - 1), 16)
 	guided = 0
 	wrecks = 0
 	night_len = 100.0 + float(mini(level - 1, 6)) * 5.0
@@ -266,7 +268,7 @@ func tick_game(delta: float) -> void:
 			flash.erase(k)
 	# fog banks
 	if fog_hp <= 0 and elapsed >= fog_next:
-		fog_hp = 7 + level
+		fog_hp = 7 + mini(level, 10)  # Patch 10: cap fog taps (was 32 at L25)
 		fog_next = elapsed + rng.randf_range(34.0, 44.0) - float(mini(level, 8))
 		_popup_low("Fog bank! Tap the fog!", Color(0.85, 0.92, 1.0))
 		sfx("fail", 0.7)

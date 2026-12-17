@@ -58,7 +58,9 @@ func reset_game() -> void:
 	light = 100.0
 	hearts = 3
 	dist_m = 0.0
-	goal_m = 820.0 + float(level) * 160.0
+	# Patch 10: cap distance at L12 — speed/drain/spawn cap at L8;
+	# uncapped L25 was a 67s run on 3 hearts.
+	goal_m = 820.0 + float(mini(level, 12)) * 160.0
 	scroll = 0.0
 	speed_px = 320.0 + float(mini(level, 8)) * 16.0
 	obstacles.clear()

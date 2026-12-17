@@ -317,7 +317,9 @@ func reset_game() -> void:
 	frame_no = 1
 	ball_no = 1
 	frames_total = 6
-	target_score = 470 + (level - 1) * 40
+	# Patch 10: cap target — 6 frames max 840 (10 pins + strike 40);
+	# uncapped passed the maximum at L12 (910), L25 asked 1430.
+	target_score = 470 + mini(level - 1, 3) * 40
 	clock_t = 0.0
 	msg = ""
 	msg_t = 0.0

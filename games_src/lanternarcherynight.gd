@@ -82,7 +82,9 @@ func reset_game() -> void:
 
 func _roll_wind(r: RandomNumberGenerator = null) -> void:
 	var rr: RandomNumberGenerator = rng if r == null else r
-	var mag: float = (34.0 + float(level) * 13.0) * rr.randf_range(0.45, 1.0)
+	# Patch 10: cap wind growth at L8 — count/hit-radius cap by L6, and
+	# uncapped wind (359 px/s^2 at L25) made even the search bot score 0.
+	var mag: float = (34.0 + float(mini(level, 8)) * 13.0) * rr.randf_range(0.45, 1.0)
 	wind = mag if rr.randf() < 0.5 else -mag
 
 func _lantern_pos(i: int) -> Vector2:
@@ -125,10 +127,10 @@ func tick_game(delta: float) -> void:
 		end_t -= delta
 		if end_t < 0.0:
 			if end_win:
-				game_over(true, "Night %d lit: %d lanterns, best chain x%d." \
+				game_over(true, "Night %d lit: %d lanterns, best chain %d." \
 					% [level, lit_count, best_chain])
 			else:
-				game_over(false, "Lit %d of %d lanterns. Best chain x%d." \
+				game_over(false, "Lit %d of %d lanterns. Best chain %d." \
 					% [lit_count, lanterns.size(), best_chain])
 		return
 	if arrow.is_empty():
@@ -185,8 +187,8 @@ func _light(tp: Vector2, dist: float) -> void:
 		end_t = 1.2
 	else:
 		add_score(pts, tp + Vector2(0, 72), Color(1.0, 0.85, 0.42))
-		msg = ("◎ Centre hit! Chain x%d" if dist < 17.0 \
-			else "✦ Lit! Chain x%d — next revealed") % chain
+		msg = ("◎ Centre hit! Chain %d" if dist < 17.0 \
+			else "✦ Lit! Chain %d — next revealed") % chain
 		msg_t = 1.9
 		_roll_wind()
 

@@ -188,7 +188,7 @@ func _apple_phys(p: Vector2, v: Vector2, dt: float) -> Array:
 			event = "bounce"
 		else:
 			v.y = 0.0
-			var fric: float = 56.0 + float(level) * 5.0
+			var fric: float = 56.0 + float(mini(level, 10)) * 5.0  # Patch 10: cap roll friction
 			v.x = move_toward(v.x, 0.0, fric * dt)
 			if absf(v.x) < 26.0:
 				v.x = 0.0

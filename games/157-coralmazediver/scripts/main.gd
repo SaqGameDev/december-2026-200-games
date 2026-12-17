@@ -605,7 +605,7 @@ func _enter_cell(cell: Vector2i) -> void:
 			% int(air) + "%d pearls. Bonus +%d." % [pearls_got, bonus])
 
 func _air_drain() -> float:
-	var base: float = 3.4 + float(level - 1) * 0.22
+	var base: float = 3.4 + float(mini(level - 1, 9)) * 0.22  # Patch 10: cap air drain (maze/vents cap at L4; was 41 cells/tank at L25)
 	return base if move_target.x >= 0 else base * 0.45
 
 func tick_game(delta: float) -> void:

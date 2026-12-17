@@ -69,7 +69,7 @@ func reset_game() -> void:
 		board.append(row)
 		unstable.append(urow)
 	goal_tier = mini(6 + (level + 1) / 2, MAX_TIER)
-	target_score = 1600 + level * 600
+	target_score = 1600 + mini(level, 12) * 600  # bound at L12 value: score is farmable, but levels run past 25 (Pass 10)
 	best_tier = 1
 	tier_announced = false
 	moves_made = 0

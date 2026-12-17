@@ -545,7 +545,7 @@ func _draw_plot(c: Control, rect: Rect2, i: int) -> void:
 			r2.position.y + r2.size.y - 32.0, pill_w, 30.0), 15,
 			Color(0.30, 0.19, 0.10, 0.92))
 		dtext(c, fossil_names[kind],
-			Vector2(ctr.x, r2.position.y + r2.size.y - 17.0), 23,
+			Vector2(ctr.x, r2.position.y + r2.size.y - 17.0), 25,
 			Color(1.0, 0.92, 0.76))
 		if bool(card["matched"]):
 			c.draw_polygon(star_points(Vector2(r2.position.x + r2.size.x - 17.0,
@@ -712,10 +712,10 @@ func _draw_panel(c: Control) -> void:
 		c.draw_polygon(PackedVector2Array([Vector2(bx - 8.0, 132.0),
 			Vector2(bx + 8.0, 132.0), Vector2(bx + 3.0, 152.0),
 			Vector2(bx - 3.0, 152.0)]), PackedColorArray([bcol]))
-	dtext(c, "Dug %d" % digs_used, Vector2(140, 172), 24,
-		Color(1, 1, 1, 0.8), false)
-	dtext(c, "Streak x%d" % maxi(streak, 1), Vector2(560, 172), 24,
-		accent() if streak >= 2 else Color(1, 1, 1, 0.7), false)
+	dtext(c, "Dug %d" % digs_used, Vector2(140, 172), 26,
+		Color.WHITE, false)
+	dtext(c, "Streak x%d" % maxi(streak, 1), Vector2(560, 172), 26,
+		accent() if streak >= 2 else Color.WHITE, false)
 
 func draw_game(c: Control) -> void:
 	_layout()

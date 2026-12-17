@@ -59,7 +59,9 @@ func reset_game() -> void:
 	moves_left = 18 + mini(level, 4)
 	moves_made = 0
 	wind = 0
-	wind_goal = 110 + level * 20
+	# Patch 10: cap wind goal — moves cap at 22 (L4) and a move
+	# winds ~4-9; uncapped L25 needed 27.7/move, L12 15.9/move.
+	wind_goal = mini(110 + level * 20, 140)
 	dir_sign = 1
 	next_ring = 0
 	selected = Vector2i(-1, -1)

@@ -59,7 +59,7 @@ func reset_game() -> void:
 	earned = 0.0
 	var g1: int = mini(level - 1, 11)
 	var g2: int = mini(maxi(level - 12, 0), 8)
-	var g3: int = maxi(level - 20, 0)
+	var g3: int = mini(maxi(level - 20, 0), 5)  # cap target growth at its L25 rate; levels run past 25 and producers only grow linearly (Pass 10)
 	target = round(900.0 * pow(1.38, float(g1)) * pow(1.25, float(g2))
 		* pow(1.13, float(g3)) / 10.0) * 10.0
 	day_len = 90.0 + float(mini(level - 1, 6)) * 5.0

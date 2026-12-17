@@ -83,7 +83,7 @@ func _serve() -> void:
 	serve_wait = 0.55
 
 func _ball_speed() -> float:
-	return (560.0 + level * 22.0) * (0.62 if slow_timer > 0.0 else 1.0)
+	return minf(560.0 + level * 22.0, 860.0) * (0.62 if slow_timer > 0.0 else 1.0)  # cap: 1110px/s at L25 (and rising past it) outran human paddle tracking (Pass 10)
 
 func press(pos: Vector2) -> void:
 	paddle_x = clampf(pos.x, paddle_w / 2.0 + 8, W() - paddle_w / 2.0 - 8)

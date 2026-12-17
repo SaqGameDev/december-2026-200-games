@@ -52,7 +52,7 @@ func reset_game() -> void:
 	lives = 3
 	broken = 0
 	signals_broken = 0
-	quota = 6 + (level - 1) * 3
+	quota = 6 + mini(level - 1, 10) * 3  # cap 36: difficulty caps L9, quota was pure endurance (Pass 10)
 	advance_speed = minf(20.0, 8.0 + (level - 1) * 1.6)
 	pause_len = maxf(3.5, 6.5 - level * 0.3)
 	pause_timer = 0.0
@@ -335,8 +335,8 @@ func draw_game(c: Control) -> void:
 				c.draw_circle(dp, 6.5,
 					dot_cols[di] if lit else dot_cols[di].darkened(0.62))
 		elif int(br["maxhp"]) > 1:
-			dtext(c, str(br["hp"]), rect.get_center(), 24,
-				Color(1, 1, 1, 0.92))
+			c.draw_circle(rect.get_center(), 15.0, Color(0, 0, 0, 0.55))
+			dtext(c, str(br["hp"]), rect.get_center(), 26, Color.WHITE)
 		if dmg > 0.0:
 			c.draw_line(rect.position + Vector2(8, 6),
 				rect.position + Vector2(rect.size.x * 0.5, rect.size.y - 6),
@@ -352,10 +352,10 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(dash_x, dy), Vector2(dash_x + 34, dy),
 			Color(1.0, 0.35, 0.30, 0.85), 5.0, true)
 		dash_x += 52.0
-	var tag := Rect2(W() - 158, dy - 40, 128, 34)
-	rrect(c, tag, 17, Color(0.34, 0.10, 0.08, 0.92),
+	var tag := Rect2(W() - 174, dy - 42, 144, 38)
+	rrect(c, tag, 19, Color(0.34, 0.10, 0.08, 0.92),
 		Color(1.0, 0.45, 0.38, 0.8), 2)
-	dtext(c, "DANGER", tag.get_center(), 21, Color(1.0, 0.78, 0.70))
+	dtext(c, "DANGER", tag.get_center(), 25, Color(1.0, 0.78, 0.70))
 	# tracks under the cart
 	for k in 13:
 		var sx := 44.0 + k * 54.0

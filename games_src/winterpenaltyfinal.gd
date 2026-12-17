@@ -216,7 +216,7 @@ func tick_game(delta: float) -> void:
 		# find some rhythm — deeper snow at higher levels
 		power = minf(1.0, power + delta * (0.40 + power * 0.78) / _snow_depth())
 		if power > 0.72:
-			footing -= delta * (1.45 + float(level) * 0.16)
+			footing -= delta * (1.45 + float(mini(level, 8)) * 0.16)  # Patch 10: cap footing drain (release window was 0.18s at L25)
 			if footing <= 0.0 or power >= 1.0:
 				footing = 0.0
 				_shoot(true)

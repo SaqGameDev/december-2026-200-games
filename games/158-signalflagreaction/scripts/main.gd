@@ -105,7 +105,9 @@ func _layout_panel() -> void:
 func reset_game() -> void:
 	srng.seed = 158000 + level * 97
 	hearts = 3
-	signals_needed = 8 + level * 2
+	# Patch 10: cap signals at L10 value — panel/pairs/timer cap by
+	# ~L11; uncapped L25 was 58 signals on 3 hearts (pure endurance).
+	signals_needed = mini(8 + level * 2, 28)
 	signals_done = 0
 	streak = 0
 	best_streak = 0

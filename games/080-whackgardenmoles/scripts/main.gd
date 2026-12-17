@@ -351,9 +351,9 @@ func _draw_hog(c: Control, center: Vector2, s: float, dizzy: bool, seed_v: float
 			Color(0.96, 0.62, 0.58, 0.8))
 	# warning badge so the rule reads at a glance
 	var bp: Vector2 = p + Vector2(s * 0.48, -s * 0.52)
-	c.draw_circle(bp, s * 0.17, Color(0.92, 0.30, 0.28))
+	c.draw_circle(bp, s * 0.17, Color(0.78, 0.20, 0.18))
 	c.draw_arc(bp, s * 0.17, 0, TAU, 24, Color(1, 1, 1), 3.5, true)
-	dtext(c, "✕", bp, int(s * 0.30), Color(1, 1, 1))
+	dtext(c, "✕", bp, int(s * 0.32), Color(1, 1, 1))
 
 func _draw_hole(c: Control, center: Vector2, i: int) -> void:
 	# soil mound + dark hole; grass tufts and the odd flower
@@ -458,27 +458,31 @@ func draw_game(c: Control) -> void:
 		dtext(c, "x%d" % _mult(), Vector2(W() - 62.0, 130), 34, accent())
 	# --- bottom bars: bonk progress + clock ---
 	var bar_y: float = 1024.0
-	var pbar := Rect2(60, bar_y, W() - 120.0, 32.0)
+	var pbar := Rect2(60, bar_y, W() - 120.0, 38.0)
 	rrect(c, pbar, 16, Color(0.05, 0.16, 0.09, 0.92), Color(1, 1, 1, 0.35), 2)
 	var pfrac: float = clampf(float(bonks) / float(target_bonks), 0.0, 1.0)
 	if pfrac > 0.02:
 		rrect(c, Rect2(pbar.position + Vector2(3, 3),
 			Vector2((pbar.size.x - 6.0) * pfrac, pbar.size.y - 6.0)), 13,
 			Color(0.45, 0.90, 0.45))
-	dtext(c, "◎ %d/%d bonks" % [bonks, target_bonks], pbar.get_center(), 24,
-		Color(1, 1, 1, 0.97))
-	var tbar := Rect2(60, bar_y + 46.0, W() - 120.0, 26.0)
+	rrect(c, Rect2(pbar.get_center() - Vector2(124, 15), Vector2(248, 30)),
+		15, Color(0, 0, 0, 0.58))
+	dtext(c, "◎ %d/%d bonks" % [bonks, target_bonks], pbar.get_center(), 26,
+		Color.WHITE)
+	var tbar := Rect2(60, bar_y + 48.0, W() - 120.0, 34.0)
 	rrect(c, tbar, 13, Color(0.05, 0.16, 0.09, 0.92), Color(1, 1, 1, 0.35), 2)
 	var tfrac: float = clampf(time_left / total_time, 0.0, 1.0)
 	if tfrac > 0.02:
 		rrect(c, Rect2(tbar.position + Vector2(3, 3),
 			Vector2((tbar.size.x - 6.0) * tfrac, tbar.size.y - 6.0)), 10,
 			Color(1.0, 0.80, 0.30) if time_left > 8.0 else Color(1.0, 0.42, 0.32))
-	dtext(c, "◷ %ds" % int(ceil(time_left)), tbar.get_center(), 22, Color(1, 1, 1, 0.97))
+	rrect(c, Rect2(tbar.get_center() - Vector2(62, 15), Vector2(124, 30)),
+		15, Color(0, 0, 0, 0.58))
+	dtext(c, "◷ %ds" % int(ceil(time_left)), tbar.get_center(), 26, Color.WHITE)
 	if msg_t > 0.0 and msg != "":
-		rrect(c, Rect2(W() / 2.0 - 250.0, bar_y + 84.0, 500.0, 48.0), 22,
+		rrect(c, Rect2(W() / 2.0 - 250.0, bar_y + 90.0, 500.0, 48.0), 22,
 			Color(0, 0, 0, 0.50))
-		dtext(c, msg, Vector2(W() / 2.0, bar_y + 108.0), 26, accent())
+		dtext(c, msg, Vector2(W() / 2.0, bar_y + 114.0), 26, accent())
 
 func draw_menu_art(c: Control) -> void:
 	var center := Vector2(W() * 0.5, H() * 0.365)

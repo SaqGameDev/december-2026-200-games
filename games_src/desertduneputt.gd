@@ -576,7 +576,8 @@ func draw_game(c: Control) -> void:
 			var d := sr.randf_range(0.1, 0.9)
 			c.draw_circle(p + Vector2(cos(a) * rx * d, sin(a) * ry * d), 3.0,
 				Color(0.62, 0.36, 0.16, 0.8))
-		dtext(c, "DEEP SAND", p, 21, Color(1, 0.92, 0.75, 0.9))
+		rrect(c, Rect2(p.x - 92, p.y - 19, 184, 38), 19, Color(0, 0, 0, 0.55))
+		dtext(c, "DEEP SAND", p, 25, Color(1, 0.92, 0.75))
 	# cacti bumpers
 	for ct in cacti:
 		_draw_cactus(c, ct)
@@ -589,7 +590,7 @@ func draw_game(c: Control) -> void:
 	c.draw_line(cup, cup + Vector2(0, -106), Color(1, 1, 1), 5.0, true)
 	c.draw_polygon(PackedVector2Array([cup + Vector2(0, -106), cup + Vector2(60, -91 + wave),
 		cup + Vector2(0, -74)]), PackedColorArray([accent()]))
-	dtext(c, str(hole), cup + Vector2(25, -91), 26, Color.WHITE)
+	dtext(c, str(hole), cup + Vector2(25, -91), 26, Color(0.25, 0.12, 0.04))
 	# aim guide: honest starting line only — the slope does the rest
 	if aiming and ball_v.length() <= 4.0 and not sunk:
 		var pull := aim_from - aim_to

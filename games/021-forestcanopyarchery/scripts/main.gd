@@ -45,7 +45,7 @@ func _floor_y() -> float:
 	return H() - 74.0
 
 func _need() -> int:
-	return 480 + level * 80
+	return 480 + mini(level, 5) * 80  # cap 880: 2480 at L25 beat even perfect sever+bonus pairs on all 10 arrows (~2375) (Pass 10)
 
 func reset_game() -> void:
 	arrows_left = 10

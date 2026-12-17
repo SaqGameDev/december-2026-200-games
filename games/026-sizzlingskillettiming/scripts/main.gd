@@ -80,7 +80,7 @@ func reset_game() -> void:
 	orders.clear()
 	steam.clear()
 	time_left = 65.0
-	target_score = 850 + level * 150
+	target_score = 850 + mini(level, 10) * 150  # cap 2350: fixed 65s, 5 slots cap throughput; 4600 at L25 needed ~42 perfect serves (Pass 10)
 	combo = 0
 	served = 0
 	perfects = 0

@@ -69,7 +69,9 @@ func _mult() -> int:
 	return mini(1 + chain / 8, 3)
 
 func reset_game() -> void:
-	target_score = 500 + level * 125
+	# Patch 10: cap target at L12 — spawn/volley/unripe all cap by
+	# ~L9 in a fixed 60s; uncapped L25 asked 3625.
+	target_score = 500 + mini(level, 12) * 125
 	total_time = 60.0
 	time_left = total_time
 	elapsed = 0.0
@@ -108,7 +110,7 @@ func _spawn_volley() -> void:
 	if level >= 4 and rng.randf() < 0.16:
 		count = 4
 	var unripe_chance: float = minf(0.16 + float(level) * 0.025, 0.34)
-	var speed_up: float = 1.0 + float(level - 1) * 0.045
+	var speed_up: float = 1.0 + float(mini(level - 1, 9)) * 0.045  # Patch 10: cap toss speed (was x2.08 at L25)
 	for k in count:
 		var x: float = rng.randf_range(W() * 0.14, W() * 0.86)
 		if count > 1:

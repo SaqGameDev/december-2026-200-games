@@ -83,7 +83,7 @@ func _next_round() -> void:
 		wait_cars.append({"lane": lane, "col": car_cols[rng.randi() % car_cols.size()],
 			"off": rng.randf_range(0.0, 60.0)})
 	var roll: float = rng.randf()
-	if roll < 0.26 + float(level) * 0.02:
+	if roll < minf(0.26 + float(level) * 0.02, 0.76):  # cap fake-countdown rate at its L25 value; levels run past 25 (Pass 10)
 		# fake countdown 3-2-1 that stalls on red, then (maybe a fake) green
 		for n in [3, 2, 1]:
 			plan.append({"ph": PH_RED, "dur": 0.34, "count": n})

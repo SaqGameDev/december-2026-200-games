@@ -69,7 +69,7 @@ func reset_game() -> void:
 	earned = 0.0
 	nectar = 0.0
 	var g1: int = mini(level - 1, 11)
-	var g2: int = maxi(0, level - 12)
+	var g2: int = mini(maxi(0, level - 12), 1)  # cap target ~26240: jar prices/conversion do not scale like #32/#84; 285260 at L25 was ~8x bot earnings (37444) (Pass 10)
 	target = round(1200.0 * pow(1.30, float(g1)) * pow(1.22, float(g2)) / 10.0) * 10.0
 	season_len = 16.0 + float(mini(level - 1, 8)) * 0.75
 	time_left = season_len * 4.0

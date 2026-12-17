@@ -238,7 +238,8 @@ func tick_game(delta: float) -> void:
 			cur_dir = -1.0
 	# melting: bottom blocks thin fastest, faster as the tower grows
 	var n := layers.size()
-	var base_rate := (0.006 + float(level) * 0.0012 \
+	# cap melt growth (Pass 10)
+	var base_rate := (0.006 + float(mini(level, 12)) * 0.0012 \
 		+ float(n) * 0.0004) * (0.05 if cold_t > 0.0 else 1.0)
 	var gone := -1
 	for i in n:
@@ -539,7 +540,7 @@ func _draw_panel(c: Control) -> void:
 	var base_melt := 1.0
 	if not layers.is_empty():
 		base_melt = float(layers[0]["melt"])
-	dtext(c, "Base ice", Vector2(94, 166), 23, ink())
+	dtext(c, "Base ice", Vector2(92, 166), 25, ink())
 	rrect(c, Rect2(gx, 156, gw, 16), 8, Color(0, 0, 0, 0.45))
 	var melt_frac := clampf((base_melt - MELT_GONE) / (1.0 - MELT_GONE),
 		0.0, 1.0)
@@ -551,10 +552,10 @@ func _draw_panel(c: Control) -> void:
 			bar_col = Color(0.98, 0.72, 0.25)
 		rrect(c, Rect2(gx, 156, gw * melt_frac, 16), 8, bar_col)
 	if cold_t > 0.0:
-		dtext(c, "COLD SNAP %ds" % int(ceil(cold_t)), Vector2(588, 166), 24,
+		dtext(c, "COLD SNAP %ds" % int(ceil(cold_t)), Vector2(588, 166), 25,
 			accent2())
 	else:
-		dtext(c, "Chill", Vector2(536, 166), 23, ink())
+		dtext(c, "Chill", Vector2(534, 166), 26, ink())
 		for i in 3:
 			var sp := Vector2(592.0 + float(i) * 38.0, 164.0)
 			var scol := accent() if i < chill else Color(1, 1, 1, 0.22)

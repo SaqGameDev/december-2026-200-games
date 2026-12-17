@@ -75,7 +75,9 @@ func reset_game() -> void:
 	show_lv = mini((level - 1) / 4, 2)
 	coins = 40.0 + 35.0 * float(mini(level - 1, 10))
 	earned = 0.0
-	goal = 1000 + 380 * (level - 1)
+	# Patch 10: cap goal at L12 value — head start/glazes cap by
+	# ~L13 and the day is fixed at 90s; uncapped L25 goal was 10120.
+	goal = 1000 + 380 * mini(level - 1, 11)
 	elapsed = 0.0
 	finished = false
 	shelf.clear()

@@ -240,7 +240,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Ice Lane Bowling",
 		"subtitle": "Spin beats power on the ice.",
-		"howto": "Bowling on a frozen lane with almost no friction. The ball barely slows down, so power is nearly useless: throw it hard and it skids straight past before your spin can bite — or rockets into the snow gutter.\n\nSpin is the real control. Tap to position the ball, SWIPE UP to bowl, curving the swipe for spin — then keep DRAGGING left and right while the ball glides to steer its curl all the way down the ice. A gentle throw with strong spin bends far more than a fast one.\n\nPins slide forever on the ice, so one good clip starts long chain reactions worth +5 a pin, and sliding pins bounce off the rink boards back into the rack.\n\n10 pins, two balls per frame. Strike = +40, spare = +25. Beat the target over 5 frames.",
+		"howto": "Bowling on a frozen lane with almost no friction. The ball barely slows down, so power is nearly useless: throw it hard and it skids straight past before your spin can bite — or rockets into the snow gutter.\n\nSpin is the real control. Tap to position the ball, SWIPE UP to bowl, curving the swipe for spin — then keep DRAGGING left and right while the ball glides to steer its curl all the way down the ice. A gentle throw with strong spin bends far more than a fast one.\n\nPins slide forever on the ice, so one good clip starts long chain reactions worth +5 a pin, and sliding pins bounce off the rink boards back into the rack.\n\n10 pins at 10 points each, two balls per frame. Strike = +40, spare = +25. Beat the target over 5 frames.",
 		"hint": "Gentle throw, steer the spin",
 		"motif": "icelane",
 		"has_levels": true,
@@ -271,7 +271,9 @@ func reset_game() -> void:
 	frame_no = 1
 	ball_no = 1
 	frames_total = 5
-	target_score = 260 + level * 45
+	# Patch 10: cap target — 5 frames max ~925 (10x10+chain5+strike40
+	# per frame); uncapped L25 target 1385 was unwinnable.
+	target_score = 260 + mini(level, 6) * 45
 	msg = ""
 	msg_t = 0.0
 	scratches.clear()

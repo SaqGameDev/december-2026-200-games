@@ -68,8 +68,10 @@ func _spot() -> Vector2:
 # wait. This one number drives the visual wobble, the aim ring and
 # the real scatter applied to the shot on release.
 func _amp() -> float:
-	var start := 46.0 + float(level) * 4.0
-	var tau := 1.02 + float(level) * 0.07
+	# Patch 10: cap shimmer growth at L8 — crowd timer floors at 5s,
+	# uncapped scatter was still ~27px when the timer emptied at L25.
+	var start := 46.0 + float(mini(level, 8)) * 4.0
+	var tau := 1.02 + float(mini(level, 8)) * 0.07
 	return 3.0 + start * exp(-aim_t / tau)
 
 func _crowd_total() -> float:

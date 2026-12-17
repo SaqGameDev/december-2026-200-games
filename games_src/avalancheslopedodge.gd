@@ -38,7 +38,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Avalanche Slope Dodge",
 		"subtitle": "Carve turns. The snow wall hates them.",
-		"howto": "Drag to steer your skier down the slope and reach the distance goal before the avalanche catches you.\n\nWatch the gap meter: the snow wall gains fast while you ski straight, but slows and falls back while you carve hard turns — so keep weaving. Shave close past trees and rocks for a risky-line boost that pushes the wall back, and thread the flag gates for points.\n\nCrashing is a stumble: you slow down and the wall jumps closer. If the gap hits zero, the snow takes you.",
+		"howto": "Drag to steer your skier down the slope and reach the distance goal before the avalanche catches you.\n\nWatch the gap meter: the snow wall gains fast while you ski straight, but slows and falls back while you carve hard turns — so keep weaving. Shave close past trees and rocks for a risky-line boost that pushes the wall back, and thread the flag gates for points — gates push the wall back a little too.\n\nCrashing is a stumble: you slow down and the wall jumps closer. If the gap hits zero, the snow takes you.",
 		"hint": "Drag to carve, slow the wall",
 		"motif": "avalanche",
 		"has_levels": true,
@@ -66,7 +66,7 @@ func reset_game() -> void:
 	skier_vx = 0.0
 	dragging = false
 	dist_m = 0.0
-	goal_m = 850.0 + float(mini(level, 10)) * 160.0
+	goal_m = 850.0 + float(mini(level, 8)) * 150.0
 	speed_px = 450.0 + float(mini(level, 8)) * 22.0
 	gap_m = 68.0
 	carve = 0.0
@@ -136,9 +136,9 @@ func tick_game(delta: float) -> void:
 		add_score(5)
 	# THE TWIST: wall pressure vs carving. Straight = wall gains fast;
 	# hard carve = wall slows and falls back.
-	var pressure: float = 2.2 + float(mini(level, 8)) * 0.28 \
-		+ (dist_m / goal_m) * 1.7
-	var gap_rate: float = -pressure + carve * 6.4
+	var pressure: float = 1.7 + float(mini(level, 8)) * 0.22 \
+		+ (dist_m / goal_m) * 1.4
+	var gap_rate: float = -pressure + carve * 7.0
 	if boost_t > 0.0:
 		gap_rate += 2.2
 	if stumble_t > 0.0:
@@ -237,12 +237,12 @@ func _step_obstacles(dt: float) -> void:
 			stumbles += 1
 			invuln_t = 1.5
 			stumble_t = 0.85
-			gap_m = maxf(0.0, gap_m - 15.0)
+			gap_m = maxf(0.0, gap_m - 6.0)
 			skier_vx = -skier_vx * 0.35
 			burst(Vector2(skier_x, sy), Color(1, 1, 1), 30, 360.0)
 			burst(p, Color(0.55, 0.75, 0.45) if str(o["kind"]) == "tree" \
 				else Color(0.62, 0.64, 0.70), 18, 300.0)
-			popup(Vector2(skier_x, sy - 150.0), "STUMBLE! WALL +15m", accent())
+			popup(Vector2(skier_x, sy - 150.0), "STUMBLE! WALL +6m", accent())
 			sfx("hit", 0.85)
 			do_shake(10.0)
 			buzz(70)
@@ -560,7 +560,7 @@ func _draw_meters(c: Control) -> void:
 	# dark backing behind the white/red core HUD labels so the snow
 	# piste cannot swallow the Score/distance text (Patch 5)
 	rrect(c, Rect2(14.0, 10.0, W() - 132.0, 64.0), 20,
-		Color(0.10, 0.20, 0.38, 0.88), Color(1, 1, 1, 0.45), 2)
+		Color(0.94, 0.97, 1.0, 0.88), Color(0.10, 0.20, 0.38, 0.55), 2)
 	# distance progress bar under the HUD
 	var bar := Rect2(96.0, 104.0, W() - 192.0, 22.0)
 	rrect(c, bar, 11, Color(0.10, 0.20, 0.38, 0.75), Color(1, 1, 1, 0.55), 2)

@@ -48,7 +48,7 @@ func _layout() -> void:
 func reset_game() -> void:
 	_layout()
 	moves_left = 24 + mini(level, 6)
-	target_score = 4000 + mini(level, 6) * 1100
+	target_score = 4000 + mini(level, 4) * 1100  # cap 8400: 10600 in 30 moves sat at the bot median (9575-18045), above human reach (Pass 10)
 	launch_goal = 3 + mini(level / 2, 5)
 	launched = 0
 	selected = Vector2i(-1, -1)

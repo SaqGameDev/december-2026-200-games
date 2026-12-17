@@ -31,7 +31,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Campfire Cooking Timing",
 		"subtitle": "Turn the skewers. Mind the wind.",
-		"howto": "Four skewers roast over the campfire. Only the side facing the flames cooks — the top side just rests. TAP a skewer to turn it over, and tap SERVE when BOTH sides are in the golden zone on its meters.\n\nThe bottom skewer hugs the fire and cooks fastest; the top one is gentle. Leave a side too long and it burns: serving burnt food is a strike, and three strikes end the night.\n\nWatch the leaves: drifting leaves warn that a wind gust is coming. When it hits, the flames flare and every skewer cooks more than twice as fast, so golden windows pass in a blink. Turn early or serve before the gust.\n\nServe the target number before the fire dies down.",
+		"howto": "Four skewers roast over the campfire. Only the side facing the flames cooks — the top side just rests. TAP a skewer to turn it over, and tap SERVE when BOTH sides are in the golden zone on its meters.\n\nThe bottom skewer hugs the fire and cooks fastest; the top one is gentle. Leave a side too long and it burns: serving burnt food is a strike, and three strikes end the night.\n\nWatch the leaves: drifting leaves warn that a wind gust is coming. When it hits, the flames flare and every skewer cooks more than twice as fast, so golden windows pass in a blink. Turn early or serve before the gust.\n\nOnly golden serves count toward the target — serve that many before the fire dies down.",
 		"hint": "Tap skewer to turn, serve golden",
 		"motif": "campfirecook",
 		"has_levels": true,
@@ -60,7 +60,9 @@ func reset_game() -> void:
 		skewers.append({"down": starts[i][0], "up": starts[i][1],
 			"seed": rng.randf() * TAU, "flip_t": 0.0, "warned": false})
 	time_left = 95.0
-	target_served = 6 + level * 2
+	# Patch 10: cap target — 4 skewers in 95s, cook rates cap +36%
+	# (~L7); golden throughput ~30/95s, uncapped L25 asked 56.
+	target_served = mini(6 + level * 2, 24)
 	served = 0
 	strikes = 0
 	combo = 0
@@ -127,7 +129,8 @@ func _serve(i: int) -> void:
 		pts += mini(combo, 6) * 15
 	else:
 		combo = 0
-	served += 1
+	if both_gold:
+		served += 1  # Patch 10: raw/underdone serves don't count (no SERVE spam)
 	add_score(pts, Vector2(960, y - 58.0), accent())
 	if burnt:
 		strikes += 1
@@ -142,7 +145,7 @@ func _serve(i: int) -> void:
 		buzz(35)
 		burst(Vector2(560, y), accent(), 26, 300.0)
 	else:
-		popup(Vector2(960, y + 14.0), "Served", Color.WHITE)
+		popup(Vector2(960, y + 14.0), "Not golden — no count", Color.WHITE)
 		sfx("pop", 0.9)
 		burst(Vector2(560, y), Color(1.0, 0.85, 0.55), 14, 210.0)
 	# a fresh raw skewer takes its place
@@ -337,7 +340,7 @@ func draw_game(c: Control) -> void:
 		rrect(c, sr, 24, Color(0.12, 0.50, 0.23) if ready else Color(0.30, 0.34, 0.42),
 			accent2() if ready else Color(1, 1, 1, 0.35), 3)
 		dtext(c, "SERVE", sr.get_center() + Vector2(0, -14), 30, Color.WHITE)
-		dtext(c, "golden!" if ready else "tap = turn", sr.get_center() + Vector2(0, 22),
+		dtext(c, "golden!" if ready else "not golden", sr.get_center() + Vector2(0, 22),
 			23, Color.WHITE)
 	# campfire: stone ring, logs, leaning flames
 	for i in 9:

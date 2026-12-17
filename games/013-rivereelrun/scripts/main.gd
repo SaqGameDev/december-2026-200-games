@@ -51,7 +51,7 @@ func reset_game() -> void:
 	dir = Vector2i(0, -1)
 	next_dir = dir
 	eaten = 0
-	goal = 8 + level * 2
+	goal = mini(8 + level * 2, 28)  # cap: 58 fish = ~62-long eel on a 300-cell river at 10 steps/s, one-hit death (Pass 10)
 	base_interval = maxf(0.115, 0.205 - level * 0.008)
 	drift_interval = maxf(2.0, 3.2 - level * 0.12)
 	step_timer = 0.0

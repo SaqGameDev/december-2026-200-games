@@ -170,7 +170,7 @@ func _shoot() -> void:
 	var inside := g.has_point(shot_pos)
 	# keeper reach grows with readiness and level; a sweet-band strike
 	# is struck cleanly and trims his reach, a dribbler feeds it
-	var reach := 66.0 + readiness * 92.0 + float(level - 1) * 5.0
+	var reach := 66.0 + readiness * 92.0 + float(mini(level - 1, 9)) * 5.0  # cap keeper reach growth at L10, as #75 (Pass 10)
 	if power >= 0.34 and power <= 0.60:
 		reach -= 14.0
 	elif power < 0.24:
@@ -202,7 +202,7 @@ func tick_game(delta: float) -> void:
 	if phase == PH_AIM:
 		# waiting calms the ball a little, but readies the keeper more
 		bobble = maxf(0.0, bobble - delta * 0.045)
-		readiness = minf(1.0, readiness + delta * (0.045 + float(level) * 0.008))
+		readiness = minf(1.0, readiness + delta * (0.045 + float(mini(level, 10)) * 0.008))  # cap readiness rate growth at L10 (Pass 10)
 		if holding:
 			power = minf(1.0, power + delta * 1.25)
 	elif phase == PH_FLIGHT:

@@ -52,7 +52,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Lightning Reflex Storm",
 		"subtitle": "Tap the strike before the ring closes!",
-		"howto": "Lightning is striking over the rooftops. When a bolt hits, a thunder ring closes in on the strike point — tap inside the glowing circle before the ring shuts.\n\nEvery hit chains the storm faster: the next strike comes sooner and its ring closes quicker, and your combo multiplier grows. Miss a strike, or tap a pale sheet-lightning glow (no bolt, no ring — those are decoys), and you lose a heart and your chain. Tapping empty sky breaks the chain too.\n\nReach the strike target before the storm clock runs out. Later levels start faster, chain harder and throw more decoys.",
+		"howto": "Lightning is striking over the rooftops. When a bolt hits, a thunder ring closes in on the strike point — tap inside the glowing circle before the ring shuts.\n\nEvery hit chains the storm faster: the next strike comes sooner and its ring closes quicker, and your combo multiplier grows. Miss a strike, or tap a pale sheet-lightning glow (no bolt, no ring — those are decoys), and you lose a heart and your chain. Tapping empty sky breaks the chain and costs points too.\n\nReach the strike target before the storm clock runs out. Later levels start faster, chain harder and throw more decoys.",
 		"hint": "Tap the bolt before ring closes!",
 		"motif": "lightningstorm",
 		"has_levels": true,
@@ -72,8 +72,10 @@ func _gap_for_chain() -> float:
 	return maxf(0.13, 0.46 - float(level) * 0.02 - float(chain) * 0.022)
 
 func reset_game() -> void:
-	target_hits = 11 + level * 3
-	total_time = 55.0 + float(level) * 5.0
+	# Patch 10: cap target+clock at L12 — window/gap/decoys all cap
+	# by ~L8; uncapped meant 86 hits in a 180s session at L25.
+	target_hits = 11 + mini(level, 12) * 3
+	total_time = 55.0 + float(mini(level, 12)) * 5.0
 	time_left = total_time
 	hits = 0
 	hearts = 3
