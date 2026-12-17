@@ -755,7 +755,7 @@ func draw_game(c: Control) -> void:
 	dtext(c, "Lv %d %s  •  Moves %d/%d  •  Par %d" %
 		[level, DISTRICTS[(level - 1) % DISTRICTS.size()], moves,
 		move_limit, par],
-		Vector2(base_w() / 2.0, bar.position.y + 27.0), 29, accent())
+		Vector2(base_w() / 2.0, bar.position.y + 27.0), 26, accent(), false)
 	for line in 3:
 		var chip_x: float = base_w() / 2.0 + (float(line) - 1.0) * 216.0
 		var chip_y: float = bar.position.y + 63.0
@@ -826,7 +826,7 @@ func draw_game(c: Control) -> void:
 				var pulse2: float = 0.5 + 0.5 * sin(time_alive * 5.0)
 				c.draw_circle(tp, 31.0 + pulse2 * 4.0,
 					Color(_line_color(line), 0.35))
-			c.draw_circle(tp, 26.0, _line_color(line))
+			c.draw_circle(tp, 26.0, _line_color(line).darkened(0.25))
 			c.draw_arc(tp, 26.0, 0, TAU, 36, Color(1, 1, 1), 4.0, true)
 			dtext(c, LINE_LETTERS[line], tp, 30, Color(1, 1, 1))
 	# Buttons.
@@ -844,13 +844,13 @@ func draw_game(c: Control) -> void:
 	dtext(c, "New map", new_rect.get_center(), 32, ink())
 	var ly: float = undo_rect.position.y + 118.0
 	dtext(c, "Glowing stretch = linked to a terminal",
-		Vector2(base_w() / 2.0, ly), 26, Color(0.85, 0.90, 1.0), false)
+		Vector2(base_w() / 2.0, ly), 27, Color(0.85, 0.90, 1.0), false)
 	if move_limit - moves <= 10 and state == ST_PLAYING:
 		dtext(c, "%d moves left!" % (move_limit - moves),
 			Vector2(base_w() / 2.0, ly + 38.0), 28, Color(1.0, 0.62, 0.55))
 	else:
 		dtext(c, "Double ring = interchange station",
-			Vector2(base_w() / 2.0, ly + 38.0), 25, accent(), false)
+			Vector2(base_w() / 2.0, ly + 38.0), 27, accent(), false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func selftest_step(i: int) -> void:

@@ -13,7 +13,7 @@ Pop bubbles before they freeze — shake the globe to thaw one!
 ## Full description
 Snowglobe Bubble Pop is a bubble shooter inside a snow globe, over a tiny cabin, pine trees and drifting snow. Drag to aim, release to shoot, and match three or more bubbles of a colour to pop them. Bubbles cut off from the cluster drop and shatter on the snow for bonus points.
 
-It is cold in the globe. A bubble left sitting too long frosts over — watch the pale rim creep in — then freezes solid under a cap of snow. A frozen bubble needs two matching hits: the first match cracks its ice, the second pops it, and a cracked bubble left alone freezes again. When the frost closes in, shake the globe: the snow swirls and one random frozen bubble thaws outright. Shakes are limited, big pops earn more, and the globe needs a moment to settle between shakes. Later levels freeze faster, add colours and sink the field toward the danger line.
+It is cold in the globe. A bubble left sitting too long frosts over — watch the pale rim creep in — then freezes solid under a cap of snow. A frozen bubble needs two matching hits: the first match cracks its ice, the second pops it, and a cracked bubble left alone freezes again. When the frost closes in, shake the globe: the snow swirls and one random frozen bubble thaws outright. Shakes are limited — a pop of 6 or more earns another shake — and the globe needs a moment to settle between shakes. Shots are limited too, and the field sinks a row every 12 shots. Later levels freeze faster, add colours and sink the field toward the danger line.
 
 • Bubbles frost, then freeze solid if left sitting
 • Frozen bubbles need two hits — crack, then pop

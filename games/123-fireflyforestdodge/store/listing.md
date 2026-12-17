@@ -1,7 +1,7 @@
 # Firefly Forest Dodge — Google Play listing draft
 
 - Package: `com.msp.fireflyforestdodge`
-- Price: **$0.99** (paid, one-time; tier by content depth — Quick-session score chase, no campaign.)
+- Price: **$0.99** (paid, one-time; tier by content depth — Level progression, light-management dodging.)
 - Category: Games > Arcade
 - Tags: firefly, forest, dodge, dark, offline
 - Orientation: landscape

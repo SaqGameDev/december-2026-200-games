@@ -456,8 +456,8 @@ func draw_game(c: Control) -> void:
 		"CW" if _ring_dir(next_ring) > 0 else "CCW"],
 		Vector2(W() - 118, 172), 27, Color(1.0, 0.85, 0.50))
 	var flip_in := FLIP_EVERY - (moves_made % FLIP_EVERY)
-	dtext(c, "Flip in %d" % flip_in, Vector2(W() - 118, 220), 25,
-		Color(1.0, 0.75, 0.45) if flip_in == 1 else Color(1, 1, 1, 0.70))
+	dtext(c, "Flip in %d" % flip_in, Vector2(W() - 118, 220), 27,
+		Color(1.0, 0.75, 0.45) if flip_in == 1 else Color.WHITE)
 	# the movement: brass plate, rings shaded so the gears read
 	rrect(c, Rect2(origin - Vector2(14, 14),
 		Vector2(cell * COLS + 28, cell * ROWS + 28)), 28,
@@ -522,8 +522,8 @@ func draw_game(c: Control) -> void:
 		hint = "Escapement flips after this move!"
 	elif moves_left <= 5:
 		hint = "Few moves - chase gear cascades!"
-	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 186), 25,
-		Color(1, 1, 1, 0.85), false)
+	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 186), 27,
+		Color.WHITE, false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func selftest_step(i: int) -> void:

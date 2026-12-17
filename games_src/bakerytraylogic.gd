@@ -37,9 +37,9 @@ var popup_n: int = 0
 var deny_t: float = 0.0
 
 const HEAT_COLS: Array = [
-	Color(0.45, 0.62, 0.42), Color(0.16, 0.62, 0.34),
-	Color(0.78, 0.62, 0.08), Color(0.88, 0.48, 0.10),
-	Color(0.84, 0.22, 0.16), Color(0.72, 0.14, 0.30),
+	Color(0.45, 0.62, 0.42), Color(0.10, 0.48, 0.24),
+	Color(0.50, 0.38, 0.02), Color(0.62, 0.30, 0.04),
+	Color(0.74, 0.16, 0.12), Color(0.72, 0.14, 0.30),
 	Color(0.55, 0.16, 0.48), Color(0.38, 0.20, 0.62),
 	Color(0.20, 0.16, 0.55),
 ]
@@ -451,7 +451,7 @@ func draw_game(c: Control) -> void:
 			c.draw_line(sp + Vector2(7, -7), sp + Vector2(-7, 7),
 				Color.WHITE, 4.5, true)
 		else:
-			dtext(c, "–", sp, 26, Color(0.55, 0.48, 0.44))
+			dtext(c, "–", sp, 26, Color(0.30, 0.24, 0.20))
 	dtext(c, _fmt_time(game_t), Vector2(w - 92.0, py), 32, INK)
 	# oven glow behind the tray
 	var board := Rect2(origin, Vector2(cell_px * float(cols),
@@ -480,7 +480,7 @@ func draw_game(c: Control) -> void:
 	for i in 3:
 		_draw_btn(c, i)
 	dtext(c, "Tap a number to chord-check its neighbours",
-		Vector2(w / 2.0, H() - 140.0), 25, Color(1.0, 0.90, 0.76, 0.95), false)
+		Vector2(w / 2.0, H() - 140.0), 27, Color(1.0, 0.90, 0.76, 0.95), false)
 
 func _draw_btn(c: Control, i: int) -> void:
 	var rect: Rect2 = _btn_rect(i)
@@ -488,14 +488,14 @@ func _draw_btn(c: Control, i: int) -> void:
 	var taste_ready: bool = i == 2 and tastes > 0 and not finished
 	var base: Color = Color(0.30, 0.18, 0.11, 0.95)
 	if active:
-		base = Color(0.78, 0.50, 0.14) if i == 0 else Color(0.78, 0.28, 0.24)
+		base = Color(0.62, 0.38, 0.09) if i == 0 else Color(0.72, 0.25, 0.21)
 	elif taste_ready:
-		base = Color(0.20, 0.55, 0.34)
+		base = Color(0.14, 0.44, 0.26)
 	rrect(c, rect, 24, base, Color(1, 1, 1, 0.75 if (active or taste_ready)
 		else 0.35), 3 if (active or taste_ready) else 2)
 	rrect(c, Rect2(rect.position + Vector2(8, 6),
 		Vector2(rect.size.x - 16, 26)), 13,
-		Color(1, 1, 1, 0.20 if (active or taste_ready) else 0.08))
+		Color(1, 1, 1, 0.12 if (active or taste_ready) else 0.08))
 	var ctr: Vector2 = rect.get_center()
 	if i == 0:
 		_draw_roll(c, ctr + Vector2(-64.0, 6.0), 54.0, false, 3, 3)

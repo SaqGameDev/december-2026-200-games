@@ -40,9 +40,9 @@ var deny_t: float = 0.0
 var hop_t: float = 0.0
 
 const CLUE_COLS: Array = [
-	Color(0.35, 0.55, 0.62), Color(0.10, 0.45, 0.78),
-	Color(0.08, 0.62, 0.52), Color(0.72, 0.58, 0.06),
-	Color(0.88, 0.48, 0.10), Color(0.84, 0.22, 0.16),
+	Color(0.24, 0.42, 0.50), Color(0.08, 0.38, 0.68),
+	Color(0.05, 0.44, 0.37), Color(0.48, 0.38, 0.03),
+	Color(0.62, 0.31, 0.06), Color(0.72, 0.17, 0.12),
 	Color(0.72, 0.14, 0.30), Color(0.55, 0.16, 0.48),
 	Color(0.30, 0.18, 0.62),
 ]
@@ -514,7 +514,7 @@ func draw_game(c: Control) -> void:
 		_draw_explorer(c, Vector2(sx, _near_shore().get_center().y - 16.0), 74.0)
 	# mode line + buttons + footer
 	var mode_y: float = minf(_near_shore().position.y + 84.0, H() - 282.0)
-	rrect(c, Rect2(w / 2.0 - 300.0, mode_y - 24.0, 600.0, 48.0), 24,
+	rrect(c, Rect2(w / 2.0 - 320.0, mode_y - 24.0, 640.0, 48.0), 24,
 		Color(0.05, 0.16, 0.30, 0.88), Color(1, 1, 1, 0.25), 2)
 	var mode_text: Array = ["STEP mode — tap a neighbouring floe",
 		"FLAG mode — mark thin ice, lay planks",
@@ -524,7 +524,7 @@ func draw_game(c: Control) -> void:
 	for i in 3:
 		_draw_btn(c, i)
 	dtext(c, "Flags lay planks over thin ice",
-		Vector2(w / 2.0, H() - 140.0), 25, Color(0.88, 0.96, 1.0, 0.95), false)
+		Vector2(w / 2.0, H() - 140.0), 26, Color(0.88, 0.96, 1.0), false)
 
 func _draw_shore(c: Control, rect: Rect2, far: bool) -> void:
 	var ready: bool = far and pos.y == 0 and not finished
@@ -554,13 +554,13 @@ func _draw_btn(c: Control, i: int) -> void:
 	var active: bool = mode == i
 	var base: Color = Color(0.10, 0.26, 0.44, 0.95)
 	if active:
-		base = [Color(0.12, 0.55, 0.78), Color(0.80, 0.32, 0.26),
-			Color(0.16, 0.58, 0.42)][i]
+		base = [Color(0.09, 0.42, 0.62), Color(0.68, 0.25, 0.20),
+			Color(0.10, 0.42, 0.30)][i]
 	rrect(c, rect, 24, base, Color(1, 1, 1, 0.75 if active else 0.35),
 		3 if active else 2)
 	rrect(c, Rect2(rect.position + Vector2(8, 6),
 		Vector2(rect.size.x - 16, 26)), 13,
-		Color(1, 1, 1, 0.20 if active else 0.08))
+		Color(1, 1, 1, 0.12 if active else 0.08))
 	var ctr: Vector2 = rect.get_center()
 	if i == 0:
 		_draw_explorer(c, ctr + Vector2(-66.0, 2.0), 58.0)
@@ -570,7 +570,7 @@ func _draw_btn(c: Control, i: int) -> void:
 		dtext(c, "FLAG", ctr + Vector2(30.0, 0), 33, Color.WHITE)
 	else:
 		dtext(c, "PROBE x%d" % probes, ctr, 31,
-			Color.WHITE if probes > 0 else Color(1, 1, 1, 0.55))
+			Color.WHITE if probes > 0 else Color(1, 1, 1, 0.75))
 
 func _draw_cell(c: Control, p: Vector2i) -> void:
 	var ctr: Vector2 = _center(p)
@@ -600,7 +600,9 @@ func _draw_cell(c: Control, p: Vector2i) -> void:
 		_draw_planks(c, ctr, cell_px * 0.96)
 		_draw_flag(c, ctr + Vector2(cell_px * 0.30, -cell_px * 0.18), cell_px * 0.62)
 		if visited.has(p) and p != pos:
-			_draw_clue(c, ctr + Vector2(-cell_px * 0.30, cell_px * 0.30), p, 0.34)
+			c.draw_circle(ctr + Vector2(-cell_px * 0.30, cell_px * 0.30),
+				cell_px * 0.24, Color(0.94, 0.99, 1.0, 0.92))
+			_draw_clue(c, ctr + Vector2(-cell_px * 0.30, cell_px * 0.30), p, 0.42)
 	elif flagged.has(p):
 		_draw_flag(c, ctr, cell_px * 0.96)
 		if finished:
@@ -748,7 +750,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 				PackedColorArray([Color(0.12, 0.42, 0.30)]))
 			c.draw_circle(center + Vector2(ifl_tx, ifl_ty - 38),
 				5.0, Color.WHITE)
-	dtext(c, "FAR SHORE", center + Vector2(0, -130), 24,
+	dtext(c, "FAR SHORE", center + Vector2(0, -130), 26,
 		Color(0.10, 0.24, 0.38))
 	# floe grid 5x3 with clues, cracks and planks
 	var ifl_clues: Array = ["1", "2", "", "1", "3",
@@ -794,8 +796,8 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 						Color(0.35, 0.62, 0.85), 3.0, true)
 			elif ifl_ch != "":
 				dtext(c, ifl_ch, ifl_p, 36,
-					[Color(0.10, 0.45, 0.78), Color(0.08, 0.62, 0.52),
-					Color(0.88, 0.48, 0.10)][int(ifl_ch) - 1])
+					[Color(0.08, 0.38, 0.68), Color(0.05, 0.44, 0.37),
+					Color(0.48, 0.38, 0.03)][int(ifl_ch) - 1])
 	# footprint trail from near shore to the explorer
 	for ifl_fk in 4:
 		var ifl_fp: Vector2 = center + Vector2(

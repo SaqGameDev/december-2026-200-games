@@ -248,8 +248,8 @@ func draw_game(c: Control) -> void:
 	var pfrac: float = clampf(float(score) / float(maxi(target_score, 1)), 0.0, 1.0)
 	if pfrac > 0.02:
 		rrect(c, Rect2(prog.position + Vector2(3, 3), Vector2((prog.size.x - 6.0) * pfrac, prog.size.y - 6.0)),
-			14, Color(0.30, 0.90, 0.55))
-	dtext(c, "Target %d / %d" % [score, target_score], prog.get_center(), 25, Color.WHITE)
+			14, Color(0.10, 0.48, 0.25))
+	dtext(c, "Target %d / %d" % [score, target_score], prog.get_center(), 27, Color.WHITE)
 	# timer bar above the word card
 	var tbar := Rect2(w / 2.0 - 300.0, 306.0, 600.0, 26.0)
 	rrect(c, tbar, 13, Color(0.06, 0.07, 0.14, 0.92), Color(1, 1, 1, 0.30), 2)
@@ -285,8 +285,8 @@ func draw_game(c: Control) -> void:
 		if phase == PH_RESULT and not is_answer:
 			fill = fill.darkened(0.45)
 		rrect(c, rect, 30, fill, Color(1, 1, 1, 0.65), 3)
-		var label_col: Color = Color(0.16, 0.13, 0.02) if colour_idx == 3 else Color.WHITE
-		var shape_col: Color = Color(0.16, 0.13, 0.02, 0.85) if colour_idx == 3 else Color(1, 1, 1, 0.95)
+		var label_col: Color = Color.WHITE if (phase == PH_RESULT and not is_answer) else Color(0.16, 0.13, 0.02)
+		var shape_col: Color = Color(1, 1, 1, 0.95) if (phase == PH_RESULT and not is_answer) else Color(0.16, 0.13, 0.02, 0.85)
 		_draw_shape(c, colour_idx, rect.get_center() + Vector2(0, -26), 76.0, shape_col)
 		dtext(c, str(COLOUR_NAMES[colour_idx]), rect.get_center() + Vector2(0, 54), 36, label_col)
 		if phase == PH_RESULT and is_answer:
@@ -300,7 +300,7 @@ func draw_game(c: Control) -> void:
 	dtext(c, "Correct %d   •   Best streak x%d" % [correct, best_streak],
 		Vector2(w / 2.0, 1086.0), 28, Color(1, 1, 1, 0.88))
 	dtext(c, "Shapes: ● RED   ■ BLUE   ▲ GREEN   ★ YELLOW",
-		Vector2(w / 2.0, 1130.0), 26, Color(1, 1, 1, 0.70), false)
+		Vector2(w / 2.0, 1130.0), 27, Color(1, 1, 1, 0.90), false)
 	if flash_t > 0.0:
 		var fc: Color = flash_col
 		fc.a = flash_col.a * clampf(flash_t / 0.28, 0.0, 1.0)

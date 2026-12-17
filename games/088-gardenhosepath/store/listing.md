@@ -11,7 +11,7 @@
 Lay one hose through every flower bed — no crossings allowed!
 
 ## Full description
-Garden Hose Path is a calm garden puzzle. Drag from the garden tap to lay your hose across the beds, cell by cell. The single hose must pass through every flower bed, it can never cross itself, rocks block the way, and you only have so much hose — the length meter shows what is left.
+Garden Hose Path is a calm garden puzzle. Drag from the garden tap to lay your hose across the beds, cell by cell. The single hose must pass through every flower bed, it can never cross itself, rocks block the way, and you only have so much hose — the length meter shows hose used against your limit.
 
 Drag back over your own hose to undo the tail, or use the Undo and Clear buttons. When the route looks right, press WATER and watch the flow run along the hose, blooming each bed it reaches. If some beds stay dry you lose one of your three tankfuls; run dry and the garden wilts. Shorter hoses and spare tankfuls earn bonus points, and later gardens grow bigger with more beds, more rocks and less slack. Every garden is generated around a real solution, so a route always exists.
 

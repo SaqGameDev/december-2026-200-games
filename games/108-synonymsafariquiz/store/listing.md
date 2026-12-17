@@ -13,7 +13,7 @@ Pick synonyms. Drive the safari jeep.
 ## Full description
 Synonym Safari Quiz puts your vocabulary in the driving seat. Each signpost shows a word in a sentence; tap the option that is its closest synonym and the safari jeep drives one checkpoint closer to the waterhole — or the lodge on even levels.
 
-A wrong answer attracts curious meerkats that block the track and burns 5 seconds of safari time. While they block the way, a correct answer only scatters one meerkat instead of moving the jeep, so mistakes cost extra questions. The bank holds 74 hand-checked words, from happy and brave to deliberate and sufficient, each with exactly one right answer in context.
+A wrong answer attracts a curious meerkat that blocks the track (up to three at once) and burns 5 seconds of safari time. While they block the way, a correct answer only scatters one meerkat instead of moving the jeep, so mistakes cost extra questions. The bank holds 74 hand-checked words, from happy and brave to deliberate and sufficient, each with exactly one right answer in context.
 
 • 74 synonym questions in context, easy to tricky
 • Jeep checkpoints, streaks and speed bonuses

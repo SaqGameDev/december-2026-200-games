@@ -13,7 +13,7 @@ Stock the shelves before opening. Day-old goes in the basket.
 ## Full description
 Bakery Shelf Sorting is a cosy morning rush. The baking tray is full of croissants, muffins and berry tarts, and the shop opens soon. Tap a pastry, then tap where it goes — or drag it straight there.
 
-Each of the three shelves holds one pastry type: the first fresh pastry you place labels the shelf. Shelf space is limited and every batch is a different size, so check the fresh counts and give each type a shelf big enough for its whole batch. A mis-labelled shelf can be cleared back to the tray, but it costs ten seconds of opening time. Day-old pastries look dull and carry an OLD tag: they belong in the discount basket, never on a shelf, and fresh stock in the basket is wasted. Either mistake is a strike — three strikes, or opening time with a messy tray, ends the morning.
+Each of the three shelves holds one pastry type: the first fresh pastry you place labels the shelf. Shelf space is limited and every batch is a different size, so check the fresh counts and give each type a shelf big enough for its whole batch. A mis-labelled shelf can be cleared back to the tray, but it costs ten seconds of opening time. Day-old pastries look dull and carry an OLD tag: they belong in the discount basket, never on a shelf, and fresh stock in the basket earns a strike and stays on the tray. Either mistake is a strike — three strikes, or opening time with a messy tray, ends the morning.
 
 • Three shelves, one pastry type each
 • Match batch sizes to shelf space

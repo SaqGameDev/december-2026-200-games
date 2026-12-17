@@ -13,7 +13,7 @@ Merge mushrooms in the hollow. Spores seed babies as you play.
 ## Full description
 Mushroom Hollow Merge is a merge puzzle in a spore-dusted hollow. Drag a mushroom onto another of the same tier — or tap one, then tap its partner — to grow the next tier up: button becomes cap, then toadstool, amanita, and finally the glowing mooncap. Merge two mooncaps and the hollow blooms, popping every baby button mushroom for bonus points.
 
-Every merge shakes spores loose, and they seed baby mushrooms in empty cells — bigger merges shake loose more spores. A slow spore drift also seeds a new baby every few seconds, faster on later levels, so dawdling fills the board all by itself. Merging briskly holds the drift back, while shuffling mushrooms around disturbs the hollow and brings it sooner. Bloom the goal number of times before the hollow fills with no merges left.
+Every merge shakes spores loose, and they seed baby mushrooms in empty cells — merges into tier four or higher, and blooms, shake loose two spores; smaller merges seed one. A slow spore drift also seeds a new baby every few seconds, faster on later levels, so dawdling fills the board all by itself. Merging briskly holds the drift back, while shuffling mushrooms around disturbs the hollow and brings it sooner. Bloom the goal number of times before the hollow fills with no merges left.
 
 • Five mushroom tiers, from button to mooncap
 • Merges shake spores loose into empty cells

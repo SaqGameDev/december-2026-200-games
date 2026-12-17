@@ -818,10 +818,10 @@ func draw_door(c: Control) -> void:
     c.draw_polygon(ellipse_pts(Vector2(dx, dy - 88.0),
         33.0, 74.0),
         PackedColorArray([Color(1.0, 0.92, 0.64)]))
-    rrect(c, Rect2(dx - 76, dy - 252, 152, 42), 21,
+    rrect(c, Rect2(dx - 126, dy - 254, 252, 46), 23,
         Color(0.06, 0.14, 0.24, 0.90),
         Color(1, 1, 1, 0.55), 2)
-    dtext(c, "LANTERN TREE", Vector2(dx, dy - 231.0), 25, accent())
+    dtext(c, "LANTERN TREE", Vector2(dx, dy - 231.0), 27, accent())
 
 func draw_dew(c: Control, p: Vector2, gold: bool) -> void:
     var body: Color = Color(1.0, 0.84, 0.30) if gold \
@@ -950,9 +950,9 @@ func draw_controls(c: Control) -> void:
         else panel_col(), Color(1, 1, 1, 0.65), 3)
     rrect(c, jr, 24, accent2().darkened(0.15) if on_ground
         else panel_col(), Color(1, 1, 1, 0.75), 3)
-    dtext(c, "◀", lr.get_center(), 52, Color.WHITE)
-    dtext(c, "▶", rr.get_center(), 52, Color.WHITE)
-    dtext(c, "JUMP", jr.get_center(), 38, Color.WHITE)
+    dtext(c, "◀", lr.get_center(), 52, Color(0.16, 0.12, 0.02) if held_left else Color.WHITE)
+    dtext(c, "▶", rr.get_center(), 52, Color(0.16, 0.12, 0.02) if held_right else Color.WHITE)
+    dtext(c, "JUMP", jr.get_center(), 38, Color(0.03, 0.16, 0.10) if on_ground else Color.WHITE)
     # lit-step pips beside the jump button
     var lit: int = firefly_steps().size()
     for i in MAX_STEPS:

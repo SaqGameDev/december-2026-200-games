@@ -395,8 +395,8 @@ func _draw_buoy(c: Control, i: int) -> void:
 		c.draw_circle(bp + Vector2(0, -10), 74, Color(1.0, 0.2, 0.2, bad * 0.35))
 		dtext(c, "✕", bp + Vector2(0, -10), 58, Color(1, 1, 1, bad))
 	# name pill under the buoy
-	rrect(c, Rect2(p.x - 52, p.y + 92, 104, 40), 20, Color(0, 0, 0, 0.45))
-	dtext(c, str(buoy_names[i]), p + Vector2(0, 112), 25, Color(1, 1, 1, 0.95), false)
+	rrect(c, Rect2(p.x - 52, p.y + 92, 104, 40), 20, Color(0, 0, 0, 0.58))
+	dtext(c, str(buoy_names[i]), p + Vector2(0, 112), 26, Color(1, 1, 1), false)
 
 func draw_game(c: Control) -> void:
 	var w := W()
@@ -446,8 +446,8 @@ func draw_game(c: Control) -> void:
 	c.draw_polygon(PackedVector2Array([lh + Vector2(0, -162),
 		beam_tip + Vector2(0, -52), beam_tip + Vector2(0, 52)]),
 		PackedColorArray([Color(1.0, 0.88, 0.45, 0.13)]))
-	rrect(c, Rect2(576, 190, 128, 42), 20, panel_col(), Color(1, 1, 1, 0.30), 2)
-	dtext(c, "HARBOUR", Vector2(640, 211), 24, accent())
+	rrect(c, Rect2(552, 190, 160, 42), 20, panel_col(), Color(1, 1, 1, 0.30), 2)
+	dtext(c, "HARBOUR", Vector2(632, 211), 26, accent())
 	# ship + rings under buoys
 	_draw_ship(c, _ship_pos())
 	for rp in rings:

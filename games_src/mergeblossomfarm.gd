@@ -274,8 +274,9 @@ func draw_game(c: Control) -> void:
 	rrect(c, Rect2(28, 100, W() - 56, 196), 26, panel_col(), Color(1, 1, 1, 0.22), 2)
 	_draw_plant(c, Vector2(118, 196), goal_tier, 62.0)
 	dtext(c, "Grow a %s" % tier_names[goal_tier], Vector2(W() / 2 + 44, 158), 40, ink())
-	dtext(c, "Best so far: %s" % tier_names[best_tier], Vector2(W() / 2 + 44, 212), 30, Color(1, 1, 1, 0.88), false)
+	dtext(c, "Best so far: %s" % tier_names[best_tier], Vector2(W() / 2 + 44, 212), 30, Color(1, 1, 1), false)
 	if rain_t > 0.0:
+		rrect(c, Rect2(W() / 2 + 44 - 210, 238, 420, 44), 22, Color(0, 0, 0, 0.45))
 		dtext(c, "● Double points! %ds" % int(ceil(rain_t)), Vector2(W() / 2 + 44, 260), 30, Color(0.65, 0.88, 1.0))
 		# rain streaks
 		for i in 42:
@@ -300,17 +301,19 @@ func draw_game(c: Control) -> void:
 				rrect(c, Rect2(ctr - sz / 2, sz), 22, tier_cols[tier].lerp(Color(1, 0.98, 0.94), 0.62),
 					tier_cols[tier], 3)
 				_draw_plant(c, ctr + Vector2(0, 4), tier, cell * 0.40 * pop)
-				dtext(c, tier_names[tier], ctr + Vector2(0, cell * 0.40), 24, Color(0.24, 0.34, 0.22))
+				dtext(c, tier_names[tier], ctr + Vector2(0, cell * 0.40),
+					23 if tier_names[tier].length() > 7 else 26,
+					Color(0.24, 0.34, 0.22), false)
 	# tool buttons
 	var by := origin.y + cell * N + 34.0
 	rrect(c, Rect2(W() / 2 - 300, by, 276, 84), 24,
-		Color(0.30, 0.55, 0.85) if undo_left > 0 else Color(0.45, 0.48, 0.52), Color(1, 1, 1, 0.5), 2)
+		Color(0.20, 0.42, 0.70) if undo_left > 0 else Color(0.38, 0.41, 0.45), Color(1, 1, 1, 0.5), 2)
 	dtext(c, "↩ Undo (%d)" % undo_left, Vector2(W() / 2 - 162, by + 42), 32, Color.WHITE)
 	rrect(c, Rect2(W() / 2 + 24, by, 276, 84), 24,
-		Color(0.25, 0.70, 0.55) if water_left > 0 else Color(0.45, 0.48, 0.52), Color(1, 1, 1, 0.5), 2)
+		Color(0.16, 0.52, 0.40) if water_left > 0 else Color(0.38, 0.41, 0.45), Color(1, 1, 1, 0.5), 2)
 	dtext(c, "≋ Water (%d)" % water_left, Vector2(W() / 2 + 162, by + 42), 32, Color.WHITE)
 	if watering:
-		dtext(c, "Tap a tile to remove it", Vector2(W() / 2, by - 26), 30, Color(0.20, 0.45, 0.70))
+		dtext(c, "Tap a tile to remove it", Vector2(W() / 2, by - 26), 30, Color(0.08, 0.28, 0.48))
 
 func selftest_step(i: int) -> void:
 	if i % 3 != 0:

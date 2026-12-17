@@ -41,7 +41,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Bakery Shelf Sorting",
 		"subtitle": "Stock the shelves before opening.",
-		"howto": "The baking tray is full and the shop opens soon. Tap a pastry, then tap where it goes — or drag it there.\n\nEach of the three shelves holds ONE pastry type: the first fresh pastry you place labels the shelf. Shelf space is limited, so check the fresh counts and give each type a shelf big enough for its whole batch. Tap a shelf's CLEAR tag to send its pastries back to the tray, but that costs 10 seconds.\n\nDay-old pastries look dull and carry an OLD tag. They must go in the discount basket, never on a shelf — and fresh pastries in the basket are wasted. Either mistake is a strike. Three strikes, or opening time with a messy tray, ends the morning!",
+		"howto": "The baking tray is full and the shop opens soon. Tap a pastry, then tap where it goes — or drag it there.\n\nEach of the three shelves holds ONE pastry type: the first fresh pastry you place labels the shelf. Shelf space is limited, so check the fresh counts and give each type a shelf big enough for its whole batch. Tap a shelf's CLEAR tag to send its pastries back to the tray, but that costs 10 seconds.\n\nDay-old pastries look dull and carry an OLD tag. They must go in the discount basket, never on a shelf — and fresh pastries must never go in the basket. Either mistake is a strike (the pastry stays on the tray). Three strikes, or opening time with a messy tray, ends the morning!",
 		"hint": "Fresh to shelves, OLD to basket",
 		"motif": "bakeryshelf",
 		"has_levels": true,
@@ -286,7 +286,7 @@ func _clear_shelf(i: int) -> void:
 	items.clear()
 	shelf["type"] = -1
 	combo = 0
-	time_left = maxf(1.0, time_left - 10.0)
+	time_left = maxf(0.0, time_left - 10.0)  # Patch 11: floor of 1.0 let clear/place cycles farm time+score
 	_say("Shelf cleared — 10 seconds gone.")
 	sfx("tap", 0.75)
 	buzz(30)

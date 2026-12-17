@@ -1,7 +1,7 @@
 # Train Window Memory — Google Play listing draft
 
 - Package: `com.msp.trainwindowmemory`
-- Price: **$0.99** (paid, one-time; tier by content depth — Quick-session score chase, no campaign.)
+- Price: **$0.99** (paid, one-time; tier by content depth — Level quotas, quick memory sessions.)
 - Category: Games > Puzzle
 - Tags: memory, train, pairs, journey, offline
 - Orientation: landscape

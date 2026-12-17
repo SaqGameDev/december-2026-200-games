@@ -646,7 +646,7 @@ func draw_game(c: Control) -> void:
 				c.draw_circle(badge, cell * 0.16, Color(0.16, 0.13, 0.12, 0.95))
 				c.draw_arc(badge, cell * 0.16, 0, TAU, 20,
 					Color(1.0, 0.72, 0.40), 2.5, true)
-				dtext(c, str(cr), badge, 24, Color(1.0, 0.85, 0.55))
+				dtext(c, str(cr), badge, 26, Color(1.0, 0.85, 0.55))
 			var flash := float(cool_flash.get("%d,%d" % [x, y], 0.0))
 			if flash > 0.0:
 				rrect(c, tile_rect, 14, Color(0.75, 0.90, 1.0, flash * 0.55))
@@ -658,8 +658,8 @@ func draw_game(c: Control) -> void:
 		hint = "Match beside cracked tiles"
 	elif moves_left <= 5:
 		hint = "Few moves left - strike now!"
-	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 186), 25,
-		Color(1, 1, 1, 0.85), false)
+	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 186), 26,
+		Color(1, 1, 1), false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func selftest_step(i: int) -> void:

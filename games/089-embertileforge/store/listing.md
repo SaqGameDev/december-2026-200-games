@@ -13,7 +13,7 @@ Heat ore tiles red-hot and match them to forge ingots!
 ## Full description
 Ember Tile Forge is a match-3 puzzle at a blacksmith's forge. Swap neighbouring ore tiles — iron, copper, gold, jade and amethyst — to line up three or more of a kind, and forge the goal number of ingots before your moves run out.
 
-Every tile carries heat. Tiles that survive beside a match soak up one heat level, and every cascade step heats them again: warm, hot, then glowing red-hot. Match a red-hot tile and it forges into an ingot worth big points. But push your luck too far and a red-hot tile that soaks up one heat too many cracks and locks — it cannot be swapped or matched until a neighbouring match cools it free, or a few turns pass. Heat the right tiles, strike while they glow, and never let the forge overheat. Later levels ask for more ingots and start with cracked tiles already on the board.
+Every tile carries heat. Tiles that survive beside a match soak up one heat level, and tiles beside each cascade match heat again: warm, hot, then glowing red-hot. Match a red-hot tile and it forges into an ingot worth big points. But push your luck too far and a red-hot tile that soaks up one heat too many cracks and locks — it cannot be swapped or matched until a neighbouring match cools it free, or a few turns pass. Heat the right tiles, strike while they glow, and never let the forge overheat. Later levels ask for more ingots and start with cracked tiles already on the board.
 
 • Heat levels on every tile, rising with each cascade
 • Red-hot matches forge ingots toward the level goal

@@ -13,9 +13,9 @@ Putt along the harbour pier. Mind gaps and tide wash.
 ## Full description
 Harbour Pier Putt is mini golf along a wooden pier over the harbour. Drag back from the ball and putt down the planks, banking shots off crates, barrels and mooring posts towards the flag.
 
-Missing planks leave gaps in the deck: roll into one and your ball splashes into the water, costing a penalty stroke before it is fished back to where you played from. Every few seconds the tide washes over one third of the pier — the wet planks turn slippery and the ball barely slows until they dry. Watch the warning foam, wait for dry boards, or use the slick section to reach a far cup. Nine pier holes to master: finish within the par allowance to win.
+Missing planks leave gaps in the deck: roll into one and your ball splashes into the water, costing a penalty stroke before it is fished back to where you played from. Every few seconds the tide washes over one third of the pier — the wet planks turn slippery and the ball barely slows until they dry. Watch the warning foam, wait for dry boards, or use the slick section to reach a far cup. Pier holes from your starting hole to hole nine to master: finish within the par allowance to win.
 
-• Nine pier holes of putting to master
+• Pier holes from your starting hole to hole nine of putting to master
 • Missing-plank gaps that splash your ball
 • Tide wash turns one section slippery
 • Crates, barrels, mooring posts and a lifebuoy

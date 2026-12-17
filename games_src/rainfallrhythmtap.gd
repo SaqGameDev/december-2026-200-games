@@ -301,7 +301,7 @@ func draw_game(c: Control) -> void:
 	# info bar: combo, calm meter, song progress
 	rrect(c, Rect2(24, 100, w - 48, 66), 22, panel_col(), Color(1, 1, 1, 0.25), 2)
 	dtext(c, "Combo %d x%d" % [combo, _multiplier()], Vector2(138, 133), 29, accent2() if combo >= 8 else ink())
-	dtext(c, "Calm", Vector2(w * 0.47, 122), 24, Color(1, 1, 1, 0.85), false)
+	dtext(c, "Calm", Vector2(w * 0.47, 122), 26, Color(1, 1, 1), false)
 	rrect(c, Rect2(w * 0.47 - 92, 136, 184, 20), 10, Color(0, 0, 0, 0.45))
 	var calm_frac := clampf(calm / 100.0, 0.0, 1.0)
 	if calm_frac > 0.01:
@@ -376,7 +376,7 @@ func draw_game(c: Control) -> void:
 			ring.append(Vector2(lx, pad_y) + Vector2(cos(a) * 64.0 * pulse, sin(a) * 21.0 * pulse))
 		c.draw_polyline(ring, Color(1, 0.3, 0.3, bad) if bad > 0.03 else colr, 6.0, true)
 		c.draw_circle(Vector2(lx, pad_y), 7.0, colr)
-		dtext(c, str(lane_names[i]), Vector2(lx, h - 24), 24, Color(1, 1, 1, 0.8), false)
+		dtext(c, str(lane_names[i]), Vector2(lx, h - 24), 26, Color(1, 1, 1), false)
 	# splash ripples
 	for rp in ripples:
 		var t := float(rp["t"]) / 0.6

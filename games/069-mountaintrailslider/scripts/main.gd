@@ -583,7 +583,7 @@ func draw_game(c: Control) -> void:
 		Vector2(720.0 / 2.0, bar.get_center().y - 15.0), 31, accent())
 	dtext(c, "Moves %d/%d  •  Par %d  •  Trail %d%%" \
 		% [moves, move_limit, par, _trail_pct()],
-		Vector2(720.0 / 2.0, bar.get_center().y + 19.0), 25, ink(), false)
+		Vector2(720.0 / 2.0, bar.get_center().y + 19.0), 26, ink(), false)
 	# Summit flag above the exit column, base-camp tent below entry.
 	var exit_x: float = origin.x + (float(exit_col) + 0.5) * cell
 	var entry_x: float = origin.x + (float(entry_col) + 0.5) * cell
@@ -595,8 +595,8 @@ func draw_game(c: Control) -> void:
 		Vector2(exit_x, flag_y - 26), Vector2(exit_x + 46, flag_y - 15 + wave),
 		Vector2(exit_x, flag_y - 4)]), PackedColorArray([Color(0.95, 0.30, 0.28)]))
 	var summit_lbl := Vector2(clampf(exit_x + 118.0, 118.0, 720.0 - 118.0), flag_y - 12.0)
-	rrect(c, Rect2(summit_lbl - Vector2(62, 19), Vector2(124, 38)), 19, Color(0.05, 0.10, 0.22, 0.88))
-	dtext(c, "SUMMIT", summit_lbl, 25, Color(1.0, 0.88, 0.55))
+	rrect(c, Rect2(summit_lbl - Vector2(68, 19), Vector2(136, 38)), 19, Color(0.05, 0.10, 0.22, 0.88))
+	dtext(c, "SUMMIT", summit_lbl, 26, Color(1.0, 0.88, 0.55))
 	var camp_y: float = origin.y + board_h + 30.0
 	c.draw_polygon(PackedVector2Array([
 		Vector2(entry_x - 40, camp_y + 22), Vector2(entry_x + 40, camp_y + 22),
@@ -605,8 +605,8 @@ func draw_game(c: Control) -> void:
 		Vector2(entry_x - 13, camp_y + 22), Vector2(entry_x + 13, camp_y + 22),
 		Vector2(entry_x, camp_y - 6)]), PackedColorArray([Color(0.35, 0.20, 0.10)]))
 	var camp_lbl := Vector2(clampf(entry_x + 118.0, 118.0, 720.0 - 118.0), camp_y + 2.0)
-	rrect(c, Rect2(camp_lbl - Vector2(72, 19), Vector2(144, 38)), 19, Color(0.05, 0.10, 0.22, 0.88))
-	dtext(c, "BASE CAMP", camp_lbl, 25, Color(0.75, 1.0, 0.82))
+	rrect(c, Rect2(camp_lbl - Vector2(94, 19), Vector2(188, 38)), 19, Color(0.05, 0.10, 0.22, 0.88))
+	dtext(c, "BASE CAMP", camp_lbl, 26, Color(0.75, 1.0, 0.82))
 	# Wooden frame + recess.
 	var frame := Rect2(origin - Vector2(20, 20), Vector2(board_w + 40, board_h + 40))
 	rrect(c, frame, 26, Color(0.30, 0.20, 0.12), Color(0.55, 0.38, 0.22), 3)
@@ -651,12 +651,12 @@ func draw_game(c: Control) -> void:
 	rrect(c, undo_rect, 24, Color(0.22, 0.38, 0.52) if can_undo
 		else Color(0.20, 0.24, 0.32), Color(1, 1, 1, 0.55), 2)
 	dtext(c, "↩ Undo", undo_rect.get_center(), 34,
-		Color(1, 1, 1, 1.0 if can_undo else 0.55))
+		Color(1, 1, 1, 1.0 if can_undo else 0.75))
 	var can_hint: bool = hints_left > 0
 	rrect(c, hint_rect, 24, Color(0.52, 0.36, 0.14) if can_hint
 		else Color(0.20, 0.24, 0.32), Color(1, 1, 1, 0.55), 2)
 	dtext(c, "Hint ×%d" % hints_left, hint_rect.get_center(), 34,
-		Color(1, 1, 1, 1.0 if can_hint else 0.55))
+		Color(1, 1, 1, 1.0 if can_hint else 0.75))
 	rrect(c, new_rect, 24, Color(0.16, 0.44, 0.30), Color(1, 1, 1, 0.55), 2)
 	dtext(c, "New trail", new_rect.get_center(), 32, ink())
 	var ly: float = undo_rect.position.y + 120.0

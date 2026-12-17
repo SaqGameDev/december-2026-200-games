@@ -577,7 +577,7 @@ func draw_game(c: Control) -> void:
 		hint = "Ice clear! Collect the berries"
 	elif moves_left <= 5:
 		hint = "Few moves left - thaw fast!"
-	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 206), 25, Color(1, 1, 1, 0.85), false)
+	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 206), 27, Color.WHITE, false)
 
 func selftest_step(i: int) -> void:
 	if i % 7 != 0 or busy > 0.0:

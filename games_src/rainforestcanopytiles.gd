@@ -678,8 +678,8 @@ func draw_game(c: Control) -> void:
 	var vines := _vine_count()
 	dtext(c, "Vines %d/%d" % [vines, VINE_LIMIT], Vector2(W() - 118, 172), 27,
 		Color(1.0, 0.55, 0.45) if vines >= 12 else Color(0.75, 1.0, 0.60))
-	dtext(c, "Grow in %d" % _growth_in(), Vector2(W() - 118, 220), 25,
-		Color(1.0, 0.85, 0.50) if _growth_in() == 1 else Color(1, 1, 1, 0.70))
+	dtext(c, "Grow in %d" % _growth_in(), Vector2(W() - 118, 220), 27,
+		Color(1.0, 0.85, 0.50) if _growth_in() == 1 else Color.WHITE)
 	# the canopy board: deep green shade, tiles in the light
 	rrect(c, Rect2(origin - Vector2(14, 14),
 		Vector2(cell * COLS + 28, cell * ROWS + 28)), 28,
@@ -725,8 +725,8 @@ func draw_game(c: Control) -> void:
 		hint = "Vines grow next move - tend them"
 	elif moves_left <= 5:
 		hint = "Few moves left - free tiles!"
-	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 186), 25,
-		Color(1, 1, 1, 0.85), false)
+	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 186), 27,
+		Color.WHITE, false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 
 func selftest_step(i: int) -> void:

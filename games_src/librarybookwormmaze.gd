@@ -62,8 +62,8 @@ func reset_game() -> void:
 	next_dir = dir
 	grow_pending = 0
 	words_done = 0
-	words_goal = mini(2 + (level - 1) / 2, 5)
-	step_interval = maxf(0.118, 0.196 - float(level) * 0.009)
+	words_goal = mini(2 + (level - 1) / 2, 4)  # Patch 11: 5 long words = overlong worm, bot 2/6
+	step_interval = maxf(0.135, 0.196 - float(level) * 0.008)  # Patch 11: bot 2/6 wins at old floor
 	step_timer = 0.0
 	wrong_flash = 0.0
 	last_word = ""

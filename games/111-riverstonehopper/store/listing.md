@@ -11,7 +11,7 @@
 Stones sink under you. Frogs bounce you.
 
 ## Full description
-River Stone Hopper is a river-crossing platformer where most stones sink under you. Sinking stones start going down the moment you land on them — a ring above the stone shows how long you have left, and cracked stones sink almost twice as fast. The current also drags the stone you stand on downstream, so you cannot stop to plan your next hop.
+River Stone Hopper is a river-crossing platformer where most stones sink under you. Sinking stones start going down the moment you land on them — a ring above the stone shows how long you have left, and cracked stones sink almost twice as fast. The current also drags the stone you stand on downstream, so you logs are safe rest checkpoints your next hop.
 
 Stones with a frog sitting on them are bounce pads: land on the frog and it launches you high across the wide gaps. Catch dragonflies for points, rest on driftwood-log checkpoints, and reach the far-bank flag of all eight rivers. Falling in costs one of your three hearts, and each new river sinks faster with a stronger current.
 

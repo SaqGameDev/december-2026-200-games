@@ -13,7 +13,7 @@ Paddle-steer the rapids. Dodge the rocks.
 ## Full description
 River Raft Racing is a white-water race with no steering wheel — you paddle. Tap the left side to paddle on the left and the raft turns right; tap the right side to turn left. Every stroke pushes you faster, alternating left-right strokes build a rhythm boost, and repeated strokes on one side turn you harder.
 
-Whirlpools grab the raft, spin it round and drag it toward the centre. While you spin, your strokes push you in the direction you face, so time them with the spin to sling yourself out for bonus points. Thread the orange buoy gates for points and extra time, shave past rocks for near-miss bonuses, and reach the finish banner before the race clock runs out. Three rock hits break the raft up.
+Whirlpools grab the raft, spin it round and drag it toward the centre. While you spin, your strokes push you in the direction you face, so time them with the spin to sling yourself out for bonus points. Thread the orange buoy gates for points and extra time, shave past rocks for near-miss bonuses, and reach the finish banner with the score target met before the race clock runs out. Three rock hits break the raft up.
 
 • Paddle-steering: left tap turns right
 • Alternating strokes build a rhythm boost

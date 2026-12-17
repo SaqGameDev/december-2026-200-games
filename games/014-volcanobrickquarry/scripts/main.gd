@@ -463,8 +463,8 @@ func _draw_heat_meter(c: Control) -> void:
 		label = "PADDLE HEAT — SHRUNK!"
 	elif heat > 5.0:
 		label = "PADDLE HEAT — cooling…"
-	dtext(c, label, Vector2(W() / 2.0, 118), 24,
-		Color(1.0, 0.55, 0.40) if heat > 60.0 else Color(1, 1, 1, 0.92))
+	dtext(c, label, Vector2(W() / 2.0, 118), 26,
+		Color(1.0, 0.68, 0.55) if heat > 60.0 else Color(1, 1, 1))
 	rrect(c, Rect2(52, 130, W() - 104, 12), 6, Color(1, 1, 1, 0.16))
 	if frac > 0.01:
 		var hc := Color(0.45, 0.90, 0.55).lerp(Color(1.0, 0.35, 0.18), frac)
@@ -521,7 +521,8 @@ func _draw_brick(c: Control, br: Dictionary) -> void:
 		c.draw_line(rect.position + Vector2(rect.size.x * 0.5, rect.size.y - 6),
 			rect.position + Vector2(rect.size.x - 11, 8), Color(0, 0, 0, 0.45), 2.5, true)
 	if int(br["maxhp"]) > 1:
-		dtext(c, str(br["hp"]), rect.get_center(), 25, Color(1, 1, 1, 0.92))
+		c.draw_circle(rect.get_center(), 15.0, Color(0, 0, 0, 0.58))
+		dtext(c, str(br["hp"]), rect.get_center(), 26, Color(1, 1, 1))
 
 func _draw_falling(c: Control) -> void:
 	var labels := {"cool": "C", "wide": "W", "multi": "M", "slow": "S", "life": "+"}

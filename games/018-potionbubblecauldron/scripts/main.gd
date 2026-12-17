@@ -480,12 +480,12 @@ func _draw_cauldron(c: Control) -> void:
 	rrect(c, Rect2(flask + Vector2(-13, -52), Vector2(26, 44)), 8, Color(0.75, 0.90, 1.0, 0.35))
 	rrect(c, Rect2(flask + Vector2(-16, -62), Vector2(32, 14)), 5, Color(0.55, 0.38, 0.22))
 	_draw_drop(c, flask + Vector2(0, 30), next_b, cell * 0.34)
-	dtext(c, "Next", flask + Vector2(0, -84), 26, Color(1, 1, 1, 0.88), false)
+	dtext(c, "Next", flask + Vector2(0, -84), 26, Color(1, 1, 1), false)
 	var left_pos := Vector2(cx - 196.0, H() - 150.0)
-	dtext(c, "Drops", left_pos + Vector2(0, -44), 26, Color(1, 1, 1, 0.88), false)
+	dtext(c, "Drops", left_pos + Vector2(0, -44), 26, Color(1, 1, 1), false)
 	dtext(c, str(maxi(0, shots_limit - shots)), left_pos + Vector2(0, 2), 52,
 		Color(1.0, 0.62, 0.55) if shots_limit - shots <= 5 else ink())
-	dtext(c, "left", left_pos + Vector2(0, 44), 24, Color(1, 1, 1, 0.75), false)
+	dtext(c, "left", left_pos + Vector2(0, 44), 26, Color(1, 1, 1), false)
 
 func draw_game(c: Control) -> void:
 	_layout()
@@ -502,7 +502,7 @@ func draw_game(c: Control) -> void:
 	var frac: float = clampf(float(score) / float(maxi(1, score_target)), 0.0, 1.0)
 	if frac > 0.01:
 		rrect(c, Rect2(bar.position + Vector2(5, 5), Vector2((bar.size.x - 10.0) * frac, bar.size.y - 10.0)),
-			13, Color(accent2(), 0.55))
+			13, Color(accent2(), 0.35))
 	dtext(c, "Target %d  •  Brew %d/%d  •  Drops %d" % [score_target, brews, brews_goal,
 		maxi(0, shots_limit - shots)], bar.get_center(), 28, ink())
 	# danger line
@@ -511,7 +511,8 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(x, drop_line_y), Vector2(minf(x + 26.0, W() - 20.0), drop_line_y),
 			Color(1.0, 0.45, 0.40, 0.75), 4.0, true)
 		x += 44.0
-	dtext(c, "DANGER", Vector2(W() - 86.0, drop_line_y - 22.0), 24, Color(1.0, 0.55, 0.50))
+	rrect(c, Rect2(W() - 156.0, drop_line_y - 41.0, 140, 38), 19, Color(0, 0, 0, 0.72))
+	dtext(c, "DANGER", Vector2(W() - 86.0, drop_line_y - 22.0), 26, Color(1.0, 0.68, 0.60))
 	# hanging drops
 	for k in grid.keys():
 		_draw_drop(c, _center(k), int(grid[k]), cell * 0.47)

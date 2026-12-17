@@ -522,8 +522,10 @@ func _draw_brick(c: Control, br: Dictionary) -> void:
 		"archer":
 			_draw_archer(c, br, ctr)
 	if int(br["maxhp"]) > 1 and kind != "archer":
+		c.draw_circle(ctr + Vector2(rect.size.x * 0.36, rect.size.y * 0.30),
+			15.0, Color(0, 0, 0, 0.58))
 		dtext(c, str(int(br["hp"])), ctr + Vector2(rect.size.x * 0.36, rect.size.y * 0.30),
-			22, Color(1, 1, 1, 0.9))
+			26, Color(1, 1, 1))
 	if dmg > 0.0:
 		c.draw_line(rect.position + Vector2(12, 8), ctr + Vector2(-4, 4),
 			Color(0.14, 0.15, 0.22, 0.7), 3.0, true)
@@ -551,7 +553,8 @@ func _draw_archer(c: Control, br: Dictionary, ctr: Vector2) -> void:
 		var glint: float = 0.6 + 0.4 * sin(time_alive * 16.0)
 		c.draw_polygon(star_points(bow_ctr + Vector2(10, -14), 11.0 * glint, 4.5),
 			PackedColorArray([Color(1.0, 0.92, 0.55)]))
-		dtext(c, "!", ctr + Vector2(-26, -14), 30, Color(1.0, 0.45, 0.38))
+		c.draw_circle(ctr + Vector2(-26, -14), 16.0, Color(0, 0, 0, 0.62))
+		dtext(c, "!", ctr + Vector2(-26, -14), 30, Color(1.0, 0.62, 0.55))
 	# hp pips under the archer
 	for k in int(br["maxhp"]):
 		var pip: Vector2 = ctr + Vector2(-10.0 + float(k) * 20.0, 20)

@@ -310,7 +310,8 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(x, drop_line_y), Vector2(minf(x + dash, W() - 20), drop_line_y),
 			Color(1.0, 0.45, 0.40, 0.75), 4.0, true)
 		x += dash * 1.7
-	dtext(c, "DANGER", Vector2(W() - 86, drop_line_y - 22), 24, Color(1.0, 0.55, 0.50))
+	rrect(c, Rect2(W() - 156, drop_line_y - 41, 140, 38), 19, Color(0, 0, 0, 0.72))
+	dtext(c, "DANGER", Vector2(W() - 86, drop_line_y - 22), 26, Color(1.0, 0.68, 0.60))
 	# bubbles
 	for k in grid.keys():
 		_draw_bubble(c, _center(k), int(grid[k]), cell * 0.47)
@@ -332,9 +333,11 @@ func draw_game(c: Control) -> void:
 		sh + Vector2(38, -6), sh + Vector2(-38, -6)]), PackedColorArray([accent()]))
 	c.draw_arc(sh + Vector2(0, 44), 62, PI, TAU, 28, Color(1, 1, 1, 0.7), 4.0, true)
 	_draw_bubble(c, sh, current, cell * 0.47)
-	dtext(c, "Next", sh + Vector2(150, -6), 26, Color(1, 1, 1, 0.85), false)
+	rrect(c, Rect2(sh + Vector2(102, -26), Vector2(96, 40)), 20, Color(0, 0, 0, 0.58))
+	dtext(c, "Next", sh + Vector2(150, -6), 26, Color(1, 1, 1), false)
 	_draw_bubble(c, sh + Vector2(150, 52), next_b, cell * 0.36)
-	dtext(c, "Shots %d" % shots, sh + Vector2(-168, 24), 28, Color(1, 1, 1, 0.85), false)
+	rrect(c, Rect2(sh + Vector2(-242, 2), Vector2(148, 44)), 22, Color(0, 0, 0, 0.58))
+	dtext(c, "Shots %d" % shots, sh + Vector2(-168, 24), 28, Color(1, 1, 1), false)
 
 func selftest_step(i: int) -> void:
 	if not flying.is_empty():

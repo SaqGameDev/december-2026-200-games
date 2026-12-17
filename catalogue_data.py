@@ -1104,7 +1104,7 @@ CATALOGUE = [
         'theme': 'Garden',
         'orientation': 'landscape',
         'price': 0.99,
-        'price_reason': 'Short endless sessions, simple scope.',
+        'price_reason': 'Nine-hole rounds, simple scope.',
     },
     {
         'n': 101,
@@ -1126,7 +1126,7 @@ CATALOGUE = [
         'theme': 'Ice rink',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Level targets with rising difficulty, quick sessions.',
     },
     {
         'n': 103,
@@ -1137,7 +1137,7 @@ CATALOGUE = [
         'theme': 'Harbour night',
         'orientation': 'landscape',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Level progression, lamp-light fishing mechanic.',
     },
     {
         'n': 104,
@@ -1159,7 +1159,7 @@ CATALOGUE = [
         'theme': 'Ice maze',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Level mazes with rising difficulty, quick sessions.',
     },
     {
         'n': 106,
@@ -1170,7 +1170,7 @@ CATALOGUE = [
         'theme': 'Thunderstorm',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Short endless sessions, simple scope.',
+        'price_reason': 'Level targets, faster strikes each level.',
     },
     {
         'n': 107,
@@ -1302,7 +1302,7 @@ CATALOGUE = [
         'theme': 'Art studio',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Level progression, colour-match brick breaking.',
     },
     {
         'n': 119,
@@ -1324,7 +1324,7 @@ CATALOGUE = [
         'theme': 'Train journey',
         'orientation': 'landscape',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Level quotas, quick memory sessions.',
     },
     {
         'n': 121,
@@ -1342,7 +1342,7 @@ CATALOGUE = [
         'name': 'Beehive Bubble Honey',
         'xyz': 'beehivebubblehoney',
         'system': 'bubbleshooter',
-        'twist': 'Honey bubbles stick to neighbours when popped, pulling one extra bubble down with them.',
+        'twist': 'Honey bubbles stick to neighbours when popped, pulling up to two extra bubbles down with them.',
         'theme': 'Beehive',
         'orientation': 'portrait',
         'price': 0.99,
@@ -1357,7 +1357,7 @@ CATALOGUE = [
         'theme': 'Dark forest',
         'orientation': 'landscape',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Level progression, light-management dodging.',
     },
     {
         'n': 124,
@@ -1368,7 +1368,7 @@ CATALOGUE = [
         'theme': 'Coral reef',
         'orientation': 'landscape',
         'price': 2.99,
-        'price_reason': 'Larger scope: campaign, upgrades and endgame modes.',
+        'price_reason': 'Tower-defense levels with changing currents.',
     },
     {
         'n': 125,
@@ -1401,7 +1401,7 @@ CATALOGUE = [
         'theme': 'Desert oasis',
         'orientation': 'landscape',
         'price': 0.99,
-        'price_reason': 'Short endless sessions, simple scope.',
+        'price_reason': 'Six-kick penalty matches, shimmer timing.',
     },
     {
         'n': 128,

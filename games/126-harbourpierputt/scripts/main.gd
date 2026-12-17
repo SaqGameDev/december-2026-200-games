@@ -213,7 +213,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Harbour Pier Putt",
 		"subtitle": "Mind the gaps. Ride the tide.",
-		"howto": "Drag back from the ball to aim and set power, then release to putt along the pier.\n\nMissing planks leave gaps in the deck — roll into one and your ball splashes into the harbour, costing a penalty stroke before it is fished back to where you played from. Bank shots off crates, barrels and mooring posts.\n\nEvery few seconds the tide washes over one third of the pier. Wet planks are slippery and the ball barely slows until they dry, so watch the warning foam: wait for dry boards, or use the slick section to reach a far cup. Nine holes — finish at or under the par allowance to win.",
+		"howto": "Drag back from the ball to aim and set power, then release to putt along the pier.\n\nMissing planks leave gaps in the deck — roll into one and your ball splashes into the harbour, costing a penalty stroke before it is fished back to where you played from. Bank shots off crates, barrels and mooring posts.\n\nEvery few seconds the tide washes over one third of the pier. Wet planks are slippery and the ball barely slows until they dry, so watch the warning foam: wait for dry boards, or use the slick section to reach a far cup. Play through to hole 9 — finish at or under the par allowance (six over par in total) to win. Still out at five over par on a hole, your ball is picked up and you move on.",
 		"hint": "Mind gaps and the tide wash",
 		"motif": "harbourpier",
 		"has_levels": true,
@@ -531,12 +531,14 @@ func _next_hole() -> void:
 	if hole >= 9:
 		_round_finish()
 		var allowance: int = total_par + 6
+		# Patch 11: report holes actually played (level = start hole)
+		var played: int = 10 - _round_start
 		if total_strokes <= allowance:
-			game_over(true, "Round complete: %d strokes (par %d)." \
-				% [total_strokes, total_par])
+			game_over(true, "Round complete: %d strokes over %d holes (par %d)." \
+				% [total_strokes, played, total_par])
 		else:
-			game_over(false, "Round complete: %d strokes, over the %d allowance." \
-				% [total_strokes, allowance])
+			game_over(false, "Round complete: %d strokes over %d holes, over the %d allowance." \
+				% [total_strokes, played, allowance])
 		return
 	hole += 1
 	level = hole
@@ -702,7 +704,7 @@ func draw_game(c: Control) -> void:
 	c.draw_polygon(PackedVector2Array([cup + Vector2(0, -104),
 		cup + Vector2(58, -90 + wave), cup + Vector2(0, -74)]),
 		PackedColorArray([accent()]))
-	dtext(c, str(hole), cup + Vector2(24, -90), 26, Color.WHITE)
+	dtext(c, str(hole), cup + Vector2(24, -90), 26, Color(0.25, 0.12, 0.04))
 	# aim guide + power bar; reach uses the friction under the ball now
 	if aiming and ball_v.length() <= 4.0 and not sunk and splash_t <= 0.0:
 		var pull := aim_from - aim_to
@@ -944,7 +946,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		hpp_cup + Vector2(0, -88),
 		hpp_cup + Vector2(50, -76 + hpp_wave),
 		hpp_cup + Vector2(0, -62)]), PackedColorArray([accent()]))
-	dtext(c, "9", hpp_cup + Vector2(20, -76), 24, Color.WHITE)
+	dtext(c, "9", hpp_cup + Vector2(20, -76), 26, Color(0.25, 0.12, 0.04))
 	c.draw_circle(hpp_ball + Vector2(3, 5), 14, Color(0, 0, 0, 0.25))
 	c.draw_circle(hpp_ball, 14, Color.WHITE)
 	c.draw_circle(hpp_ball + Vector2(-5, -5), 4.6,

@@ -19,6 +19,7 @@ var frog_cell: int = -1        # empty cell blocked by the frog, -1 = none
 var slides_until_frog: int = 9
 var frog_interval: int = 9
 var frogs_freed: int = 0
+var frog_bonus_paid: int = 0  # Patch 11: high-water mark, undo-proof
 var moves: int = 0
 var move_limit: int = 80
 var par: int = 26
@@ -129,7 +130,7 @@ func reset_game() -> void:
 		rows = 5
 	cell_count = cols * rows
 	_layout()
-	frog_interval = maxi(6, 9 - level)
+	frog_interval = maxi(7, 10 - level)  # Patch 11: was floor 6
 	var target_len: int = 24 + mini(level, 8) * 3
 	var best: Dictionary = {}
 	var best_rank: int = -1
@@ -144,11 +145,15 @@ func reset_game() -> void:
 	board = best["board"]
 	solution = best["solution"]
 	par = solution.size()
-	move_limit = par + 55 + level * 5
+	# Patch 11: frog detours roughly triple the solution length at
+	# high levels (near-optimal bot ran out of moves at L10/L25);
+	# allowance grows to a cap instead of level * 5.
+	move_limit = par + 55 + mini(level, 12) * 10
 	moves = 0
 	frog_cell = -1
 	slides_until_frog = frog_interval
 	frogs_freed = 0
+	frog_bonus_paid = 0
 	history.clear()
 	home_bonus_paid.clear()
 	anim.clear()
@@ -247,8 +252,14 @@ func _slide(from: int, to: int, is_undo: bool = false) -> bool:
 			frog_cell = -1
 			frogs_freed += 1
 			slides_until_frog = frog_interval
-			add_score(90)
-			popup(frog_pos, "+90 Frog free!", accent2())
+			# Patch 11: bonus only past the high-water mark, so
+			# free/undo/free cannot farm +85 a cycle.
+			if frogs_freed > frog_bonus_paid:
+				frog_bonus_paid = frogs_freed
+				add_score(90)
+				popup(frog_pos, "+90 Frog free!", accent2())
+			else:
+				popup(frog_pos, "Frog free!", accent2())
 			burst(frog_pos, Color(0.55, 0.95, 0.60), 24, 290.0)
 			burst(_cell_pos(to), Color(0.98, 0.62, 0.78), 14, 220.0)
 			sfx("collect", 1.15)
@@ -490,7 +501,7 @@ func _draw_tile(c: Control, pos: Vector2, tile: int, slot: int) -> void:
 	if _is_lily(tile):
 		var r: float = cs * 0.43
 		c.draw_circle(pos + Vector2(0, 5), r, Color(0, 0, 0, 0.30))
-		c.draw_circle(pos, r, Color(0.22, 0.68, 0.34))
+		c.draw_circle(pos, r, Color(0.13, 0.50, 0.25))
 		c.draw_arc(pos, r, 0, TAU, 40, Color(0.12, 0.46, 0.22), 4.0, true)
 		# wedge notch cut out of the pad
 		var notch_a: float = -0.7 + float(tile % 5) * 0.35
@@ -584,8 +595,13 @@ func draw_game(c: Control) -> void:
 		frog_text = "A frog is eyeing an empty space…"
 	else:
 		frog_text = "Frog hops in %d slides" % slides_until_frog
-	dtext(c, "%s  •  Moves %d/%d" % [frog_text, moves, move_limit],
-		Vector2(720.0 / 2.0, bar.position.y + 59.0), 25,
+	var frog_line := "%s  •  Moves %d/%d" % [frog_text, moves, move_limit]
+	var frog_fs := 26
+	while frog_fs > 24 and font_reg.get_string_size(frog_line,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, frog_fs).x > 662.0:
+		frog_fs -= 1
+	dtext(c, frog_line,
+		Vector2(720.0 / 2.0, bar.position.y + 59.0), frog_fs,
 		Color(1.0, 0.82, 0.45) if frog_cell >= 0 else ink(), false)
 	# Pond water behind the board.
 	var pond := board_rect.grow(30.0)
@@ -683,21 +699,21 @@ func draw_game(c: Control) -> void:
 		Color(0.14, 0.44, 0.34) if can_undo else Color(0.16, 0.30, 0.27),
 		Color(1, 1, 1, 0.55), 2)
 	dtext(c, "↩ Undo", undo_rect.get_center(), 34,
-		Color(1, 1, 1, 1.0 if can_undo else 0.55))
+		Color(1, 1, 1, 1.0 if can_undo else 0.75))
 	var can_hint: bool = hints_left > 0
 	rrect(c, hint_rect, 24,
 		Color(0.52, 0.40, 0.14) if can_hint else Color(0.16, 0.30, 0.27),
 		Color(1, 1, 1, 0.55), 2)
 	dtext(c, "Hint ×%d" % hints_left, hint_rect.get_center(), 34,
-		Color(1, 1, 1, 1.0 if can_hint else 0.55))
+		Color(1, 1, 1, 1.0 if can_hint else 0.75))
 	dtext(c, "Gold ring = home  •  Lily beside frog frees it",
-		Vector2(720.0 / 2.0, 1038.0), 25, Color(0.82, 0.97, 0.86), false)
+		Vector2(720.0 / 2.0, 1038.0), 26, Color(0.82, 0.97, 0.86), false)
 	if move_limit - moves <= 8 and state == ST_PLAYING:
 		dtext(c, "%d moves left!" % (move_limit - moves),
 			Vector2(720.0 / 2.0, 1074.0), 28, Color(1.0, 0.62, 0.55))
 	else:
 		dtext(c, "Par %d  •  Frogs freed %d" % [par, frogs_freed],
-			Vector2(720.0 / 2.0, 1074.0), 25, accent(), false)
+			Vector2(720.0 / 2.0, 1074.0), 26, accent(), false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 # ------------------------------------------------------------ bot

@@ -298,7 +298,7 @@ func _draw_drum(c: Control, i: int) -> void:
 	if bad > 0.03:
 		_ellipse(c, p + Vector2(0, -r * 0.16), r, r * 0.60, Color(1.0, 0.2, 0.2, bad * 0.45))
 		dtext(c, "✕", sc, 54, Color(1, 1, 1, bad))
-	dtext(c, str(pad_names[i]), p + Vector2(0, r * 1.02), 25, Color(1, 1, 1, 0.85), false)
+	dtext(c, str(pad_names[i]), p + Vector2(0, r * 1.02), 27, Color.WHITE, false)
 
 func draw_game(c: Control) -> void:
 	var w := W()
@@ -359,8 +359,8 @@ func draw_game(c: Control) -> void:
 		_draw_drum(c, i)
 	# banner + pattern progress dots (below the HUD strip)
 	if msg != "" and msg_t > 0.0:
-		rrect(c, Rect2(w / 2 - 330, 104, 660, 58), 24, Color(0, 0, 0, 0.45))
-		dtext(c, msg, Vector2(w / 2, 133), 32, ink())
+		rrect(c, Rect2(w / 2 - 490, 104, 980, 58), 24, Color(0, 0, 0, 0.45))
+		dtext(c, msg, Vector2(w / 2, 133), 27, ink())
 	var n := pattern.size()
 	for i in n:
 		var dx := w / 2 + (float(i) - float(n - 1) / 2.0) * 46.0
@@ -374,7 +374,7 @@ func draw_game(c: Control) -> void:
 			colr = accent2()
 			c.draw_arc(Vector2(dx, 192), 17.0 + sin(time_alive * 8.0) * 3.0, 0, TAU, 28, accent2(), 4.0, true)
 		c.draw_circle(Vector2(dx, 192), 12.0, colr)
-	dtext(c, "Pattern %d / %d beats" % [n, target_len], Vector2(w / 2, h - 26), 25, Color(1, 1, 1, 0.8), false)
+	dtext(c, "Pattern %d / %d beats" % [n, target_len], Vector2(w / 2, h - 26), 27, Color.WHITE, false)
 
 func selftest_step(_i: int) -> void:
 	# answer on the beat: tap the expected drum as its due moment arrives

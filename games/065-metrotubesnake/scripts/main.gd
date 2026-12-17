@@ -319,7 +319,7 @@ func draw_game(c: Control) -> void:
 	# sign pole + badge
 	c.draw_line(sctr + Vector2(cell * 0.78, -cell * 0.40), sctr + Vector2(cell * 0.78, -cell * 1.05),
 		Color(0.85, 0.88, 0.92), 5.0, true)
-	c.draw_circle(sctr + Vector2(cell * 0.78, -cell * 1.22), cell * 0.42, accent2())
+	c.draw_circle(sctr + Vector2(cell * 0.78, -cell * 1.22), cell * 0.42, accent2().darkened(0.15))
 	c.draw_arc(sctr + Vector2(cell * 0.78, -cell * 1.22), cell * 0.42, 0, TAU, 28, Color.WHITE, 3.0, true)
 	dtext(c, "M", sctr + Vector2(cell * 0.78, -cell * 1.22), 30, Color.WHITE)
 	var badge := Vector2(sctr.x - cell * 0.78, sctr.y - cell * 0.95)
@@ -340,7 +340,7 @@ func draw_game(c: Control) -> void:
 			c.draw_circle(pp + Vector2(0, -cell * 0.20), cell * 0.13, Color(1.0, 0.85, 0.68))
 			rrect(c, Rect2(pp + Vector2(-cell * 0.13, -cell * 0.08), Vector2(cell * 0.26, cell * 0.38)),
 				7, gcol)
-		dtext(c, "+%d" % n, gctr + Vector2(0, -cell * 0.72), 24, Color.WHITE)
+		dtext(c, "+%d" % n, gctr + Vector2(0, -cell * 0.72), 26, Color.WHITE)
 	# train, tail to engine
 	for i in range(train.size() - 1, -1, -1):
 		var ctr := _center(train[i])
@@ -496,7 +496,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 		Color(0.92, 0.94, 0.97), Color(0.35, 0.95, 0.55), 3)
 	c.draw_line(center + Vector2(112, 88), center + Vector2(112, -6),
 		Color(0.85, 0.88, 0.92), 6.0, true)
-	c.draw_circle(center + Vector2(112, -34), 30.0, accent2())
+	c.draw_circle(center + Vector2(112, -34), 30.0, accent2().darkened(0.15))
 	c.draw_arc(center + Vector2(112, -34), 30.0, 0, TAU, 32, Color.WHITE, 4.0, true)
 	dtext(c, "M", center + Vector2(112, -34), 38, Color.WHITE)
 	rrect(c, Rect2(center + Vector2(30, -64), Vector2(62, 40)), 13,

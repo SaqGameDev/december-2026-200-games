@@ -578,7 +578,12 @@ func draw_game(c: Control) -> void:
 	# path trail pill
 	rrect(c, Rect2(36, 500, w - 72, 64), 24, Color(0, 0, 0, 0.45))
 	var trail := " → ".join(path)
-	var fs: int = 30 if trail.length() <= 26 else (25 if trail.length() <= 36 else 21)
+	if path.size() > 5:
+		trail = "… → " + " → ".join(path.slice(path.size() - 4))
+	var fs := 30
+	while fs > 26 and font_bold.get_string_size(trail,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 620.0:
+		fs -= 1
 	dtext(c, trail, Vector2(w * 0.5, 532), fs, ink())
 	# dusk timer bar
 	rrect(c, Rect2(36, 584, w - 72, 34), 17, Color(0, 0, 0, 0.45))
@@ -586,12 +591,16 @@ func draw_game(c: Control) -> void:
 	if tf > 0.01:
 		rrect(c, Rect2(36, 584, (w - 72.0) * tf, 34), 17,
 			Color(1.0, 0.45, 0.38) if time_left < 30.0 else accent2())
-	dtext(c, "dusk in %ds" % int(ceil(time_left)), Vector2(w * 0.5, 601), 25,
+	rrect(c, Rect2(w * 0.5 - 104, 586, 208, 30), 15, Color(0, 0, 0, 0.62))
+	dtext(c, "dusk in %ds" % int(ceil(time_left)), Vector2(w * 0.5, 601), 26,
 		Color(1, 1, 1))
 	# message pill
 	if msg != "" and msg_t > 0.0:
 		rrect(c, Rect2(36, 634, w - 72, 58), 24, Color(0, 0, 0, 0.52))
-		var mfs: int = 29 if msg.length() <= 38 else 24
+		var mfs := 29
+		while mfs > 24 and font_bold.get_string_size(msg,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, mfs).x > 624.0:
+			mfs -= 1
 		dtext(c, msg, Vector2(w * 0.5, 663), mfs, ink())
 	# buttons
 	var labels: Array = ["↩ UNDO", "✦ HINT %d" % hints_left, "CLIMB ▲"]
@@ -707,7 +716,7 @@ func draw_motif_art(c: Control, center: Vector2, _bob: float) -> void:
 			rrect(c, wlc_r, 8, wlc_fill,
 				Color(0.45, 0.32, 0.20), 2)
 			dtext(c, str(wlc_words[wlc_i])[wlc_j],
-				wlc_r.get_center() + Vector2(0, 1), 24,
+				wlc_r.get_center() + Vector2(0, 1), 26,
 				Color(0.24, 0.16, 0.30))
 	# summit flag
 	c.draw_line(center + Vector2(0, -118),

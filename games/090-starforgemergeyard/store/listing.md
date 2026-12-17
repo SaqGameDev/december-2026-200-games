@@ -13,12 +13,12 @@ Merge scrap into ship parts and launch before meteors jam the yard!
 ## Full description
 Starforge Merge Yard is a merge puzzle in a space-forge shipyard. Drag a part onto another part of the same tier — or tap one, then tap its partner — to build the next tier up: scrap becomes plate, plate becomes gear, then engine, then hull. Merge two hulls and the finished ship launches, freeing its cells. Launch the goal number of ships to clear each level.
 
-Every move brings fresh scrap deliveries to the yard, so space is always tight. Drag parts onto empty cells to rearrange, or onto a different tier to swap places, but every move still brings more scrap. And watch the sky: a red target marks where a meteor will strike next move, so shift anything precious out of the way — the rock that slams in blocks its cell for several moves before crumbling into usable scrap. If the yard fills with no merges left, it jams solid and the level is lost. Later levels demand more launches, fuller yards and faster meteors.
+Deliveries keep the yard tight: merging brings two fresh parts (mostly scrap, sometimes plate or gear), while dragging a part onto an empty cell to rearrange, or onto a different tier to swap places, brings one. And watch the sky: a red target marks where a meteor will strike next move, so shift anything precious out of the way — the rock that slams in blocks its cell for several moves before crumbling into usable scrap. If the yard fills with no merges left, it jams solid and the level is lost. Later levels demand more launches, fuller yards and faster meteors.
 
 • Five part tiers from scrap to hull, merged by dragging
 • Completed ships launch and free up yard space
 • Telegraphed meteors block cells with crumbling rock
-• Fresh scrap deliveries after every single move
+• Two deliveries per merge, one per rearrange or swap
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

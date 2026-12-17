@@ -335,7 +335,7 @@ func _draw_apple(c: Control, center: Vector2, r: float, colr: Color, letter: Str
 	if ring:
 		c.draw_arc(center, r * 1.06, 0, TAU, 40, accent2(), 7.0, true)
 	if letter != "":
-		dtext(c, letter, center + Vector2(0, r * 0.10), int(r * 0.95), Color.WHITE)
+		dtext(c, letter, center + Vector2(0, r * 0.10), int(r * 0.95), Color(0.12, 0.08, 0.02))
 
 func draw_game(c: Control) -> void:
 	var w := W()
@@ -387,7 +387,7 @@ func draw_game(c: Control) -> void:
 		rrect(c, Rect2(w - 196, 122, 140.0 * frac, 26), 13,
 			Color(1.0, 0.42, 0.38) if time_left < 15.0 else accent2())
 	if multiplier > 1:
-		rrect(c, Rect2(w / 2 - 150, 172, 300, 50), 22, Color(0, 0, 0, 0.45))
+		rrect(c, Rect2(w / 2 - 150, 172, 300, 50), 22, Color(0, 0, 0, 0.62))
 		dtext(c, "Next word x2!", Vector2(w / 2, 197), 32, accent2())
 	# letter apples
 	var kind_cols: Array[Color] = [accent(), Color(0.55, 0.85, 0.30), Color(1.0, 0.78, 0.25)]
@@ -419,22 +419,23 @@ func draw_game(c: Control) -> void:
 			var cx := w / 2 - total_w / 2 + chip / 2 + float(i) * (chip + 6.0)
 			_draw_apple(c, Vector2(cx, tray.get_center().y), chip * 0.52, accent(), word.substr(i, 1), false)
 		var ok := word.length() >= 3 and _is_word(word) and not (word in used_words)
+		rrect(c, Rect2(w / 2 - 104, tray.position.y - 44, 208, 40), 20, Color(0, 0, 0, 0.58))
 		dtext(c, "✓ ready!" if ok else "%d letters" % word.length(),
-			Vector2(w / 2, tray.position.y - 24), 28, Color(0.45, 1.0, 0.62) if ok else Color(1, 1, 1, 0.85))
+			Vector2(w / 2, tray.position.y - 24), 28, Color(0.45, 1.0, 0.62) if ok else Color.WHITE)
 	# buttons
 	var cr := _clear_rect()
-	rrect(c, cr, 24, Color(0.45, 0.50, 0.62), Color(1, 1, 1, 0.5), 2)
+	rrect(c, cr, 24, Color(0.34, 0.38, 0.47), Color(1, 1, 1, 0.5), 2)
 	dtext(c, "Clear", cr.get_center(), 34, Color.WHITE)
 	var sr := _shuffle_rect()
-	rrect(c, sr, 24, Color(0.30, 0.62, 0.38), Color(1, 1, 1, 0.5), 2)
+	rrect(c, sr, 24, Color(0.20, 0.48, 0.28), Color(1, 1, 1, 0.5), 2)
 	dtext(c, "⇄ Shuffle", sr.get_center(), 32, Color.WHITE)
 	var br := _submit_rect()
 	var ready := word.length() >= 3
-	rrect(c, br, 24, accent() if ready else accent().darkened(0.35), Color(1, 1, 1, 0.6), 2)
+	rrect(c, br, 24, accent().darkened(0.18) if ready else accent().darkened(0.35), Color(1, 1, 1, 0.6), 2)
 	dtext(c, "Harvest!", br.get_center(), 36, Color.WHITE)
 	if msg != "" and msg_t > 0.0:
-		rrect(c, Rect2(36, h * 0.845 - 27, w - 72, 54), 24, Color(0, 0, 0, 0.38))
-		dtext(c, msg, Vector2(w / 2, h * 0.845), 31, Color.WHITE)
+		rrect(c, Rect2(12, h * 0.845 - 27, w - 24, 54), 24, Color(0, 0, 0, 0.50))
+		dtext(c, msg, Vector2(w / 2, h * 0.845), 26, Color.WHITE)
 	# basket of harvested fruit on the grass
 	var basket := Vector2(w * 0.5, h * 0.938)
 	var bw2 := 190.0
@@ -449,7 +450,8 @@ func draw_game(c: Control) -> void:
 		var fx := basket.x + (float(i) - float(shown - 1) / 2.0) * 34.0
 		_draw_apple(c, Vector2(fx, basket.y - 44), 24.0, kind_cols[i % 3], "", false)
 	if best_word != "":
-		dtext(c, "Best: %s" % best_word, Vector2(w * 0.5, h - 18.0), 24, Color(1, 1, 1, 0.95))
+		rrect(c, Rect2(w * 0.5 - 172, h - 40, 344, 38), 19, Color(0, 0, 0, 0.62))
+		dtext(c, "Best: %s" % best_word, Vector2(w * 0.5, h - 21.0), 26, Color.WHITE)
 
 func selftest_step(i: int) -> void:
 	if i % 2 != 0:

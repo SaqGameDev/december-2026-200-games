@@ -615,8 +615,8 @@ func draw_game(c: Control) -> void:
 	var sand_in := SAND_EVERY - (moves_made % SAND_EVERY)
 	dtext(c, "Sand in %d" % sand_in, Vector2(W() - 118, 172), 27,
 		Color(1.0, 0.72, 0.45) if sand_in == 1 else Color(1, 1, 1, 0.85))
-	dtext(c, "Buried %d" % _buried_count(), Vector2(W() - 118, 220), 25,
-		Color(1, 1, 1, 0.70))
+	dtext(c, "Buried %d" % _buried_count(), Vector2(W() - 118, 220), 27,
+		Color.WHITE)
 	# the board: shaded pit walls around sandy tiles
 	rrect(c, Rect2(origin - Vector2(14, 14),
 		Vector2(cell * COLS + 28, cell * ROWS + 28)), 28,
@@ -654,8 +654,8 @@ func draw_game(c: Control) -> void:
 		hint = "Sand rises after this move!"
 	elif moves_left <= 5:
 		hint = "Few moves - dig the glow!"
-	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 166), 25,
-		Color(1, 1, 1, 0.85), false)
+	dtext(c, hint, Vector2(W() / 2, origin.y + cell * ROWS + 166), 27,
+		Color.WHITE, false)
 
 func selftest_step(i: int) -> void:
 	if i % 18 != 0 or phase != "idle":

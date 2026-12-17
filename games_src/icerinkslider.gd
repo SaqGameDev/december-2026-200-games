@@ -695,7 +695,7 @@ func draw_game(c: Control) -> void:
 		_draw_symbol(c, Vector2(chip_x - 44.0, chip_y), b, 9.0,
 			_block_color(b).lightened(0.25))
 		dtext(c, BLOCK_NAMES[b] + (" ✓" if home else ""),
-			Vector2(chip_x + 22.0, chip_y), 25,
+			Vector2(chip_x + 22.0, chip_y), 27,
 			_block_color(b).lightened(0.45) if home else ink())
 	# Rink boards and ice.
 	var frame := Rect2(origin - Vector2(16, 16),

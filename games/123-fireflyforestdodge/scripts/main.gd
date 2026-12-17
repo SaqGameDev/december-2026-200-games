@@ -82,8 +82,10 @@ func reset_game() -> void:
 	last_mark = 0
 	warn_t = 0.0
 	# opening mushrooms teach the loop early
-	shrooms.append({"p": Vector2(W() + 180.0, H() * 0.42), "seed": 1.7, "taken": false})
-	shrooms.append({"p": Vector2(W() + 640.0, H() * 0.66), "seed": 4.2, "taken": false})
+	# Patch 11: opening mushrooms sit well off the centre line so
+	# an idle firefly cannot collect one by doing nothing.
+	shrooms.append({"p": Vector2(W() + 180.0, H() * 0.30), "seed": 1.7, "taken": false})
+	shrooms.append({"p": Vector2(W() + 640.0, H() * 0.74), "seed": 4.2, "taken": false})
 
 func press(pos: Vector2) -> void:
 	if finished:
@@ -111,6 +113,10 @@ func spawn_obstacle() -> void:
 	elif roll > 0.55:
 		kind = 1
 	var y: float = rng.randf_range(150.0, H() - 90.0)
+	# Patch 11: some hazards drift in near the firefly's own height,
+	# so sitting still in the middle is not a safe idle strategy.
+	if rng.randf() < 0.35:
+		y = clampf(fly.y + rng.randf_range(-60.0, 60.0), 150.0, H() - 90.0)
 	var r: float = 44.0
 	if kind == 1:
 		r = 58.0
@@ -140,7 +146,10 @@ func tick_game(delta: float) -> void:
 		last_mark = mark
 		add_score(10)
 	# light always shrinks; webs drain it faster
-	var drain: float = 3.1 + float(mini(level, 8)) * 0.28
+	# Patch 11: was 3.1 + 0.28/level — an idle firefly won L1
+	# (100 light outlasted the 18s run). Now idle light dies just
+	# short of the tree; mushroom detours are required from L1.
+	var drain: float = 5.0 + float(mini(level, 8)) * 0.30
 	if web_t > 0.0:
 		drain += 4.0
 	light -= drain * dt

@@ -13,7 +13,7 @@ Draw constellations before dawn. Wrong stars fade the line.
 ## Full description
 Star Constellation Path is a quiet night-sky puzzle. A star chart shows a constellation and the order to draw it in, numbered 1, 2, 3 and so on. Tap the matching stars in the sky in that order — or press and drag through them — to connect the glowing line. The next star glimmers faintly to guide you.
 
-Decoy stars crowd the sky, and touching a wrong star makes the line fade: your last segment unravels and the sky's clarity dims. Lose all five clarity and the stars vanish. Complete three constellations before dawn breaks, drawn from eight named charts including the Lantern, the Heron and the Crown. Stuck on a star? The hint button makes it shine, for 30 points.
+Decoy stars crowd the sky, and touching a wrong star makes the line fade: your last segment unravels and the sky's clarity dims. Lose all five clarity and the stars vanish; completing a constellation restores one clarity. Complete three constellations before dawn breaks, drawn from eight named charts including the Lantern, the Heron and the Crown. Stuck on a star? The hint button makes it shine, for 30 points.
 
 • Follow the numbered chart, star by star
 • Decoy stars fade your line when touched

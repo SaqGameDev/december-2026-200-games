@@ -836,7 +836,7 @@ func draw_gate(c: Control, gate: Dictionary) -> void:
 
 func draw_sign(c: Control, base: Vector2, text: String, col: Color) -> void:
     c.draw_line(base, base + Vector2(0, -64), Color(0.42, 0.30, 0.18), 7.0, true)
-    var pill := Rect2(base.x - 88, base.y - 116, 176, 52)
+    var pill := Rect2(base.x - 108, base.y - 116, 216, 52)
     rrect(c, pill, 26, Color(0.08, 0.24, 0.38, 0.92), col, 4)
     dtext(c, text, pill.get_center(), 27, Color.WHITE)
 
@@ -935,11 +935,11 @@ func draw_ball(c: Control) -> void:
 func draw_size_meter(c: Control) -> void:
     # size readout under the score: where you are between tiny
     # and huge, and what the next gate wants from you
-    var pill := Rect2(22.0, 98.0, 392.0, 62.0)
+    var pill := Rect2(22.0, 98.0, 456.0, 62.0)
     rrect(c, pill, 31, Color(0.08, 0.24, 0.38, 0.88),
         Color(1, 1, 1, 0.55), 2)
     dtext(c, "SIZE", Vector2(70.0, 129.0), 27, Color.WHITE)
-    var bar := Rect2(112.0, 116.0, 168.0, 26.0)
+    var bar := Rect2(112.0, 116.0, 128.0, 26.0)
     rrect(c, bar, 13, Color(1, 1, 1, 0.22))
     var frac: float = (ball_r - R_MIN) / (R_MAX - R_MIN)
     rrect(c, Rect2(bar.position, Vector2(maxf(26.0, bar.size.x * frac),
@@ -951,20 +951,20 @@ func draw_size_meter(c: Control) -> void:
             want = "ARCH: SMALL"
         else:
             want = "WALL: BIG"
-    dtext(c, want, Vector2(348.0, 129.0), 24, Color(1.0, 0.88, 0.55))
+    dtext(c, want, Vector2(356.0, 129.0), 26, Color(1.0, 0.88, 0.55))
 
 func draw_controls(c: Control) -> void:
     var lr: Rect2 = left_rect()
     var rr: Rect2 = right_rect()
     var sr: Rect2 = shed_rect()
     var jr: Rect2 = jump_rect()
-    rrect(c, lr, 24, accent().darkened(0.12) if roll_left else panel_col(),
+    rrect(c, lr, 24, accent().darkened(0.30) if roll_left else panel_col(),
         Color(1, 1, 1, 0.65), 3)
-    rrect(c, rr, 24, accent().darkened(0.12) if roll_right else panel_col(),
+    rrect(c, rr, 24, accent().darkened(0.30) if roll_right else panel_col(),
         Color(1, 1, 1, 0.65), 3)
-    rrect(c, sr, 24, accent2().darkened(0.12) if shed_cd > 0.30
+    rrect(c, sr, 24, accent2().darkened(0.25) if shed_cd > 0.30
         else panel_col(), Color(1, 1, 1, 0.65), 3)
-    rrect(c, jr, 28, accent2().darkened(0.12) if jump_held else panel_col(),
+    rrect(c, jr, 28, accent2().darkened(0.25) if jump_held else panel_col(),
         Color(1, 1, 1, 0.75), 3)
     dtext(c, "◀", lr.get_center(), 52, Color.WHITE)
     dtext(c, "▶", rr.get_center(), 52, Color.WHITE)

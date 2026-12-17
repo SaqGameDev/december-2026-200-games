@@ -508,7 +508,8 @@ func draw_game(c: Control) -> void:
 		c.draw_line(Vector2(x, drop_line_y), Vector2(minf(x + 26.0, W() - 20.0), drop_line_y),
 			Color(1.0, 0.45, 0.40, 0.75), 4.0, true)
 		x += 44.0
-	dtext(c, "DANGER", Vector2(W() - 86.0, drop_line_y - 22.0), 24, Color(1.0, 0.55, 0.50))
+	rrect(c, Rect2(W() - 156.0, drop_line_y - 41.0, 140, 38), 19, Color(0, 0, 0, 0.72))
+	dtext(c, "DANGER", Vector2(W() - 86.0, drop_line_y - 22.0), 26, Color(1.0, 0.68, 0.60))
 	# bubbles: silhouettes above, glowing colours below
 	for k in grid.keys():
 		_draw_bubble(c, _center(k), int(grid[k]), cell * 0.47, lit.has(k))
@@ -559,12 +560,12 @@ func draw_game(c: Control) -> void:
 	rrect(c, Rect2(next_pos + Vector2(-44, -44), Vector2(88, 100)), 22,
 		Color(0.75, 0.90, 1.0, 0.16), Color(1, 1, 1, 0.45), 2)
 	_draw_bubble(c, next_pos + Vector2(0, 8), next_b, cell * 0.36, true)
-	dtext(c, "Next", next_pos + Vector2(0, -66), 26, Color(1, 1, 1, 0.88), false)
+	dtext(c, "Next", next_pos + Vector2(0, -66), 26, Color(1, 1, 1), false)
 	var left_pos := Vector2(sh.x - 196.0, sh.y + 44.0)
-	dtext(c, "Shots", left_pos + Vector2(0, -40), 26, Color(1, 1, 1, 0.88), false)
+	dtext(c, "Shots", left_pos + Vector2(0, -40), 26, Color(1, 1, 1), false)
 	dtext(c, str(maxi(0, shots_limit - shots)), left_pos + Vector2(0, 4), 52,
 		Color(1.0, 0.62, 0.55) if shots_limit - shots <= 5 else ink())
-	dtext(c, "left", left_pos + Vector2(0, 46), 24, Color(1, 1, 1, 0.75), false)
+	dtext(c, "left", left_pos + Vector2(0, 46), 26, Color(1, 1, 1), false)
 
 func selftest_step(i: int) -> void:
 	# Bot: every 9 steps, evaluate reachable landing cells by the true

@@ -14,6 +14,7 @@ const NAMES := ["The Lantern", "The Kite", "The Heron", "The Anchor",
 var stars: Array = []        # true stars in chart order {p, r, phase}
 var decoys: Array = []       # decoy stars {p, r, phase}
 var progress: int = 0        # stars connected; next chart star = progress
+var scored_upto: int = 0     # Patch 11: stars already paid for (clear/unravel cannot re-farm +60)
 var clarity: int = 5
 var done_count: int = 0
 var goal_count: int = 3
@@ -35,7 +36,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Star Constellation\nPath",
 		"subtitle": "Draw the constellations before dawn.",
-		"howto": "The chart at the top shows a constellation and the order to draw it in, numbered 1, 2, 3 and so on. Tap the matching stars in the night sky in that order — or press and drag through them — to connect the glowing line. The next star glimmers faintly.\n\nDecoy stars crowd the sky. Touch a wrong star and the line fades: your last segment unravels and the sky's clarity dims. Lose all five clarity and the stars vanish.\n\nComplete three constellations before dawn. Stuck? The HINT button makes the next star shine, for 30 points.",
+		"howto": "The chart at the top shows a constellation and the order to draw it in, numbered 1, 2, 3 and so on. Tap the matching stars in the night sky in that order — or press and drag through them — to connect the glowing line. The next star glimmers faintly.\n\nDecoy stars crowd the sky. Touch a wrong star and the line fades: your last segment unravels and the sky's clarity dims. Lose all five clarity and the stars vanish; finishing a constellation restores one clarity.\n\nComplete three constellations before dawn. Stuck? The HINT button makes the next star shine, for 30 points.",
 		"hint": "Tap stars in chart order",
 		"motif": "starpath",
 		"has_levels": true,
@@ -142,6 +143,7 @@ func _generate() -> void:
 			decoys.append({"p": p2, "r": r.randf_range(12.0, 17.0),
 				"phase": r.randf() * TAU})
 	progress = 0
+	scored_upto = 0
 	hint_t = 0.0
 	last_attempt = -999
 
@@ -202,7 +204,9 @@ func _attempt(code: int) -> void:
 		var p: Vector2 = stars[code]["p"]
 		progress += 1
 		hint_t = 0.0
-		add_score(60, p + Vector2(0, -54), accent())
+		if code >= scored_upto:
+			scored_upto = code + 1
+			add_score(60, p + Vector2(0, -54), accent())
 		burst(p, accent(), 14, 220.0)
 		sfx("collect", 0.9 + float(progress) * 0.07)
 		buzz(14)

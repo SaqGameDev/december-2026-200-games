@@ -13,12 +13,12 @@ Slide hour tiles round the clock rim — 12 wraps back to 1!
 ## Full description
 Clock Tower Slider is a sliding-tile puzzle on the face of a tower clock. The twelve numbered hour tiles sit on the outer rim and slide around it into the one empty slot — and the rim wraps, so a tile can loop from 12 back to 1, or from 1 back to 12. There is no edge to stop it.
 
-Spokes cut across the dial. Early towers give you a centre hub to swing tiles through; later towers add inner rings of extra numbered tiles, first six, then twelve, so the whole face becomes one looping mechanism. Every tile belongs on its matching ghost number: a gold frame means it is home, a warm glow means it sits right next to home. Every slide ticks the minute hand forward, gears turn behind the dial, and each clock is scrambled with legal slides, so it can always be solved. Undo is free, hints light the next tile to slide, and beating par earns a bonus.
+Spokes cut across the dial. Early towers give you a centre hub to swing tiles through; later towers add inner rings of extra numbered tiles, first six, then twelve, so the whole face becomes one looping mechanism. Every tile belongs on its matching ghost number: a gold frame means it is home, a warm glow means it sits right next to home. Every slide ticks the minute hand forward, gears turn behind the dial, and each clock is scrambled with legal slides, so it can always be solved. Undo refunds a move for 5 score, a hint lights the next tile to slide for 25, and beating par earns a bonus.
 
 • Rim tiles wrap from 12 back to 1 — no edges
 • Hub, then inner rings of 6 and 12 extra tiles
 • Gold frame for home, warm glow for next-to-home
-• Move limits, par bonuses, free undo and hints
+• Move limits, par bonuses, undo and hints
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

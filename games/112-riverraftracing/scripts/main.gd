@@ -142,7 +142,7 @@ func gen_course() -> void:
 			gates.append({"d": gate_d, "cx": gx, "half": 92.0, "done": false})
 		gate_d += rng.randf_range(1400.0, 1800.0)
 	var row_d: float = 1200.0
-	var density: float = clampf(0.30 + float(level) * 0.026, 0.30, 0.54)
+	var density: float = clampf(0.30 + float(level) * 0.026, 0.30, 0.46)  # Patch 11: bot 2/6 wins at cap
 	while row_d < course_end:
 		var free_lane: int = rng.randi() % 4
 		for lane in 5:
@@ -159,7 +159,7 @@ func gen_course() -> void:
 				"r": 40.0 if kind == 1 else 34.0,
 				"passed": false, "seed": rng.randf() * 100.0})
 		row_d += rng.randf_range(570.0, 710.0) \
-			- float(mini(level, 10)) * 11.0
+			- float(mini(level, 10)) * 6.0  # Patch 11: wider rock rows
 
 func pool_blocks(d: float, x: float, margin: float) -> bool:
 	for pl in pools:

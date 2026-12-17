@@ -404,30 +404,30 @@ func draw_game(c: Control) -> void:
 	# gust meter with forecast ribbon, top centre
 	var mx := w / 2.0 - 238.0
 	rrect(c, Rect2(mx, 78, 476, 52), 26, Color(0.10, 0.18, 0.26, 0.72))
-	dtext(c, "UPDRAFT", Vector2(mx + 72, 104), 25, Color(1, 1, 1, 0.95))
-	rrect(c, Rect2(mx + 138, 92, 196, 24), 12, Color(1, 1, 1, 0.22))
+	dtext(c, "UPDRAFT", Vector2(mx + 74, 104), 26, Color(1, 1, 1))
+	rrect(c, Rect2(mx + 146, 92, 188, 24), 12, Color(1, 1, 1, 0.22))
 	var gcol := Color(0.35, 0.85, 0.55).lerp(Color(0.98, 0.82, 0.30), gust * 2.0) \
 		if gust < 0.5 else Color(0.98, 0.82, 0.30).lerp(Color(0.95, 0.40, 0.25), gust * 2.0 - 1.0)
-	rrect(c, Rect2(mx + 140, 94, 192.0 * gust, 20), 10, gcol)
+	rrect(c, Rect2(mx + 148, 94, 184.0 * gust, 20), 10, gcol)
 	for i in 10:
 		var fg := gust_at(clock + 0.28 * float(i + 1))
 		var bx := mx + 348.0 + float(i) * 11.5
 		rrect(c, Rect2(bx, 116.0 - fg * 26.0, 8, 6.0 + fg * 20.0), 3,
 			Color(1, 1, 1, 0.45 + fg * 0.5))
 	if gust > 0.70 and arrow.is_empty() and resolve_t <= 0.0:
-		rrect(c, Rect2(w / 2 - 92, 138, 184, 42), 21, accent())
+		rrect(c, Rect2(w / 2 - 92, 138, 184, 42), 21, accent().darkened(0.30))
 		dtext(c, "Aim low!", Vector2(w / 2, 159), 27, Color.WHITE)
 	elif gust < 0.30 and arrow.is_empty() and resolve_t <= 0.0:
-		rrect(c, Rect2(w / 2 - 128, 138, 256, 42), 21, accent2())
-		dtext(c, "Calm — shoot flat", Vector2(w / 2, 159), 24, Color.WHITE)
+		rrect(c, Rect2(w / 2 - 144, 138, 288, 42), 21, accent2())
+		dtext(c, "Calm — shoot flat", Vector2(w / 2, 159), 26, Color.WHITE)
 	if msg_t > 0.0 and msg != "":
 		rrect(c, Rect2(w / 2 - 310, h - 196, 620, 54), 27, Color(0, 0, 0, 0.5))
 		dtext(c, msg, Vector2(w / 2, h - 169), 33, Color(1, 0.96, 0.86))
 	# arrows remaining + score target, bottom left over the rock
 	for i in arrows_left:
 		_draw_arrow(c, Vector2(44.0 + float(i) * 30.0, h - 86.0), -0.5, accent2())
-	rrect(c, Rect2(28, h - 152, 196, 40), 20, Color(0, 0, 0, 0.45))
-	dtext(c, "Target %d" % _need(), Vector2(126, h - 132), 25, Color(1, 0.95, 0.82))
+	rrect(c, Rect2(28, h - 152, 196, 40), 20, Color(0, 0, 0, 0.58))
+	dtext(c, "Target %d" % _need(), Vector2(126, h - 132), 26, Color(1, 0.95, 0.82))
 
 # ---------------------------------------------------------------- bot
 func _simulate(dirv: Vector2, power: float) -> float:

@@ -134,7 +134,7 @@ var warned_stone: int = -1
 func game_config() -> Dictionary:
 	return {
 		"title": "River Stone Hopper", "subtitle": "Stones sink. Frogs bounce.",
-		"howto": "Cross each river to the far-bank flag, stone by stone.\n\nHold the arrow buttons to run, tap JUMP to leap (hold JUMP for a higher leap). You can also tap the upper screen to jump.\n\nEvery stone starts sinking the moment you land on it — the ring above it shows how long you have, and cracked stones sink twice as fast. The current also drags the stone you stand on downstream, so keep moving: there is no safe place to stop and plan. Stones with a frog are bounce pads — land on the frog and it launches you across the wide gaps. Catch dragonflies for points. Falling in the river costs a heart; you have three, and driftwood logs are checkpoints.",
+		"howto": "Cross each river to the far-bank flag, stone by stone.\n\nHold the arrow buttons to run, tap JUMP to leap (hold JUMP for a higher leap). You can also tap the upper screen to jump.\n\nMost stones start sinking the moment you land on them — the ring above shows how long you have, and cracked stones sink twice as fast. The current also drags a sinking stone downstream, so keep moving. Banks and driftwood logs stay put: logs are checkpoints where you can rest. Stones with a frog are bounce pads — land on the frog and it launches you across the wide gaps. Catch dragonflies for points. Falling in the river costs a heart; you have three.",
 		"hint": "Stones sink — keep hopping!", "motif": "riverstone", "has_levels": true,
 		"bg_top": Color(0.42, 0.74, 0.94), "bg_bot": Color(0.78, 0.92, 0.96),
 		"accent": Color(0.96, 0.52, 0.16), "accent2": Color(0.16, 0.62, 0.42),
@@ -168,8 +168,9 @@ func sink_time(kind: int) -> float:
 	return base
 
 func current_speed() -> float:
+	# Patch 11: cap the repeat-lap term (was unbounded past L25)
 	return 20.0 + float(river_index()) * 8.0 \
-		+ float(maxi(0, level - LEVELS.size())) * 5.0
+		+ float(mini(maxi(0, level - LEVELS.size()), 17)) * 5.0
 
 func stone_top(st: Dictionary) -> float:
 	return float(st["y"]) + sink_offset(st)

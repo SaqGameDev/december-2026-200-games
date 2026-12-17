@@ -99,10 +99,13 @@ func reset_game() -> void:
 			queue.append(item)
 	cards.clear()
 	# pre-fill the window so the journey is already rolling
-	for i in 8:
+	# Patch 11: was 8 cards from x=190 — the leftmost card left the
+	# window before its glimpse even ended, a near-guaranteed heart
+	# loss in the first seconds. Start further right.
+	for i in 7:
 		if queue.is_empty():
 			break
-		_spawn_card(190.0 + float(i) * SPACING,
+		_spawn_card(320.0 + float(i) * SPACING,
 			glimpse_dur + float(i) * 0.14)
 	dist_since_spawn = 52.0
 
@@ -167,8 +170,11 @@ func press(pos: Vector2) -> void:
 		first_pick = id
 		first_t = 3.2
 		return
-	if int(first["kind"]) == int(hit["kind"]) \
-			and int(first["pair"]) == int(hit["pair"]):
+	# Patch 11: match on picture alone. Kinds repeat across deal
+	# blocks, so identical-looking cards from different pairs are
+	# common on screen; requiring the dealt pair made them read as
+	# a wrong pair. Any two cards showing the same picture match.
+	if int(first["kind"]) == int(hit["kind"]):
 		first["state"] = "matched"
 		first["t"] = 0.45
 		hit["state"] = "matched"
