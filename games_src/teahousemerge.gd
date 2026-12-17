@@ -71,7 +71,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Tea House Merge",
 		"subtitle": "Brew in sequence. Serve in time.",
-		"howto": "Guests take seats through your shift, each ordering a tea. Tap the pantry tray to put ingredient tiles on the counter, then drag one tile onto another — or tap a tile, then tap its partner — to merge them.\n\nTea brews in sequence: leaves + water makes a brew. Add mint or honey while it steeps, wait for the steam ring to fill, then merge in a cup and tap the finished tea to serve. Out-of-order merges are refused, never burnt — but a brew left steeping too long turns bitter and earns half.\n\nEvery guest's patience meter is draining, and the most impatient guest is ringed in red. Start their tea first, keep brews steeping ahead of orders, and serve the goal before closing time. Three guests leaving unserved closes the tea house!",
+		"howto": "Guests take seats through your shift, each ordering a tea. Tap the pantry tray to put ingredient tiles on the counter, then drag one tile onto another — or tap a tile, then tap its partner — to merge them.\n\nTea brews in sequence: leaves + water makes a brew. Add mint or honey while it steeps, wait for the steam ring to fill, then merge in a cup and tap the finished tea to serve. Out-of-order merges are refused, never burnt — but a brew left steeping too long turns bitter and earns half. The Sink rinses away a tile you no longer need.\n\nEvery guest's patience meter is draining, and the most impatient guest is ringed in red. Start their tea first, keep brews steeping ahead of orders, and serve the goal before closing time. Three guests leaving unserved closes the tea house!",
 		"hint": "Leaves + water, steep, then cup",
 		"motif": "teahouse",
 		"has_levels": true,
@@ -380,10 +380,10 @@ func _drop_on(from: Vector2i, to: Vector2i) -> void:
 		sfx("success", 1.05)
 		_say("Tap the tea to serve it")
 	elif result == BREW:
-		add_score(15, _center(to), Color(0.80, 1.0, 0.75))
+		# Patch 12: no merge score — brew/flavour/sink farmed +15s
 		_say("Brewing - flavour it or let it steep")
 	else:
-		add_score(15, _center(to), Color(0.80, 1.0, 0.75))
+		# Patch 12: no merge score — brew/flavour/sink farmed +15s
 		_say("%s - steeping" % str(kind_names[result]))
 
 func _serve(cpos: Vector2i) -> void:
@@ -942,7 +942,13 @@ func _bot_flavourable_brew(brew_kind: int) -> Vector2i:
 			return _find_kind(BREW)
 		BREW_MH:
 			var p := _find_kind(BREW_MINT)
-			return p if p.x >= 0 else _find_kind(BREW_HONEY)
+			if p.x >= 0:
+				return p
+			p = _find_kind(BREW_HONEY)
+			# Patch 12: fall back to a plain brew (first flavour
+			# step) — without it the bot filled the counter with
+			# 15 plain brews for mint-honey guests and stalled.
+			return p if p.x >= 0 else _find_kind(BREW)
 		_:
 			return Vector2i(-1, -1)
 

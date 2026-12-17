@@ -22,7 +22,6 @@ var burnt: Dictionary = {}        # Vector2i -> true
 var revealed: Dictionary = {}     # Vector2i -> true (checked golden)
 var flagged: Dictionary = {}      # Vector2i -> true
 var burnt_seen: Dictionary = {}   # Vector2i -> true (struck burnt)
-var flag_scored: Dictionary = {}  # Vector2i -> true (flag bonus paid)
 var started: bool = false         # first check done (safe opening)
 var mode_flag: bool = false
 var finished: bool = false
@@ -69,7 +68,6 @@ func reset_game() -> void:
 	revealed.clear()
 	flagged.clear()
 	burnt_seen.clear()
-	flag_scored.clear()
 	started = false
 	mode_flag = false
 	finished = false
@@ -154,7 +152,8 @@ func _make_first_safe(p: Vector2i) -> void:
 	while moved > 0 and guard < 400:
 		guard += 1
 		var cand := Vector2i(rng.randi() % cols, rng.randi() % rows)
-		if burnt.has(cand) or zone.has(cand):
+		if burnt.has(cand) or zone.has(cand) or revealed.has(cand) \
+				or flagged.has(cand):
 			continue
 		burnt[cand] = true
 		moved -= 1
@@ -221,9 +220,9 @@ func _toggle_flag(p: Vector2i) -> void:
 		flagged[p] = true
 		sfx("select", 1.15)
 		burst(_center(p), accent2(), 7, 150.0)
-		if burnt.has(p) and not flag_scored.has(p):
-			flag_scored[p] = true
-			add_score(5)
+		# Patch 12: no immediate flag score — the HUD score rising
+		# only on correct flags leaked which rolls were burnt.
+		# Correct flags pay at tray clear, as the how-to states.
 	buzz(14)
 	_update_hud()
 
@@ -279,8 +278,10 @@ func _taste() -> void:
 	if pool.is_empty():
 		return
 	tastes -= 1
-	started = true
+	# Patch 12: tasting first must not cancel the always-safe first
+	# check (started stays false until a real check is made).
 	score = maxi(0, score - 30)
+	_update_hud()
 	var pick: Vector2i = pool[rng.randi() % pool.size()]
 	var opened: int = _reveal(pick)
 	burst(_center(pick), Color(0.55, 1.0, 0.70), 18, 260.0)

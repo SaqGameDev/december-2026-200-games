@@ -13,7 +13,7 @@ Bowl past the chicken. Mind the milk churns!
 ## Full description
 Farmyard Bowling League is league bowling down a packed-earth farm lane. There are no gutters — hay bales line the lane, so a stray ball bounces back into play, slower and off line. The pins are heavy milk churns: hit the pocket with pace and they clank over onto each other, while a gentle ball leaves the corners standing.
 
-A chicken wanders the lane on many throws. She crosses, pauses to peck, and turns back. Clip her and your pumpkin ball deflects while she flutters off squawking; slip past close for a dodge bonus. The dotted preview shows where she will be when your ball reaches her, so time the throw or bend it around her with hook. Six league frames, two balls each: strike +40, spare +25, and a target score that rises every level as the chicken gets quicker.
+A chicken wanders the lane on many throws. She crosses, pauses to peck, and turns back. Clip her and your pumpkin ball deflects while she flutters off squawking; slip past close for a dodge bonus. The dotted preview shows where she will be when your ball reaches her, so time the throw or bend it around her with hook. Six league frames, up to two balls each: strike +40, spare +25, and a target score that rises over the first levels as the chicken gets quicker.
 
 • Hay-bale bumpers instead of gutters
 • Heavy milk-churn pins that topple in chains

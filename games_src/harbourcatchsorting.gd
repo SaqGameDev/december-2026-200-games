@@ -48,7 +48,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Harbour Catch Sorting",
 		"subtitle": "Sort the catch. Mind the size line.",
-		"howto": "The boats are in! Fish land on the measuring board one by one. Tap the crate that matches the fish — cod, mackerel, plaice and friends — or drag the fish there.\n\nBut check the ruler first: the red line is the minimum legal size for that species. A fish whose tail falls short of the line is undersized and MUST be thrown back to sea. Keeping an undersized fish earns a strike and a fine; throwing back a legal fish wastes good catch. Three strikes and the harbour inspector shuts your stall.\n\nSort the whole quota before the market opens, and do not let a fish flop off the board. Stuck on a close call? HINT lights the right destination for 30 points.",
+		"howto": "The boats are in! Fish land on the measuring board one by one. Tap the crate that matches the fish — cod, mackerel, plaice and friends — or drag the fish there.\n\nBut check the ruler first: the red line is the minimum legal size for that species. A fish whose tail falls short of the line is undersized and MUST be thrown back to sea. Keeping an undersized fish earns a strike and a fine; throwing back a legal fish wastes good catch. Three strikes and the harbour inspector shuts your stall.\n\nSort the whole quota correctly before the market opens: only a legal fish crated or an undersized fish thrown back counts. A wasted, wrongly kept or escaped fish is replaced and does not count, so do not let a fish flop off the board. Stuck on a close call? HINT lights the right destination for 30 points.",
 		"hint": "Undersized fish go back to sea",
 		"motif": "harbourcatch",
 		"has_levels": true,
@@ -125,15 +125,18 @@ func reset_game() -> void:
 	# margin either side of the legal line shrinks as levels rise, so
 	# close calls get harder to judge by eye against the ruler.
 	queue.clear()
+	for k in quota:
+		queue.append(_make_fish())
+
+func _make_fish() -> Dictionary:
 	var margin_lo := maxf(0.6, 2.4 - float(level) * 0.28)
 	var margin_hi := maxf(3.2, 9.0 - float(level) * 0.75)
-	for k in quota:
-		var sp := rng.randi_range(0, species_count - 1)
-		var undersized := rng.randf() < 0.40
-		var margin := rng.randf_range(margin_lo, margin_hi)
-		var length := float(SP_MIN[sp]) + (-margin if undersized else margin)
-		length = clampf(length, 15.0, 48.0)
-		queue.append({"sp": sp, "len": length})
+	var sp := rng.randi_range(0, species_count - 1)
+	var undersized := rng.randf() < 0.40
+	var margin := rng.randf_range(margin_lo, margin_hi)
+	var length := float(SP_MIN[sp]) + (-margin if undersized else margin)
+	length = clampf(length, 15.0, 48.0)
+	return {"sp": sp, "len": length}
 
 func _current() -> Dictionary:
 	return queue[0] if not queue.is_empty() else {}
@@ -195,7 +198,14 @@ func _sort_to(dest: int) -> void:
 		buzz(40)
 		return
 	queue.pop_front()
-	processed += 1
+	# Patch 12: only a correct decision counts toward the quota.
+	# Throwing every fish to sea (or an escape) used to fill the
+	# quota and win; a wrong call is replaced by a fresh fish.
+	var correct := (dest >= 0 and legal) or (dest < 0 and not legal)
+	if correct:
+		processed += 1
+	else:
+		queue.append(_make_fish())
 	patience = patience_total
 	var from := Vector2(STOP_X + float(fish["len"]) * PX_PER_CM * 0.5, 330)
 	if dest >= 0:
@@ -303,7 +313,7 @@ func tick_game(delta: float) -> void:
 		if patience <= 0.0:
 			# the fish flops off the board and escapes
 			var fish: Dictionary = queue.pop_front()
-			processed += 1
+			queue.append(_make_fish())  # escaped: replaced, not counted
 			combo = 0
 			patience = patience_total
 			popup(Vector2(720.0 / 2.0, 252), "ESCAPED!",

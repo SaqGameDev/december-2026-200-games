@@ -1,7 +1,7 @@
 # Subway Map Slider — Google Play listing draft
 
 - Package: `com.msp.subwaymapslider`
-- Price: **$2.99** (paid, one-time; tier by content depth — Deeper campaign with many handcrafted levels.)
+- Price: **$2.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Puzzle
 - Tags: sliding puzzle, subway, metro map, trains, offline
 - Orientation: portrait

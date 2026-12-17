@@ -13,7 +13,7 @@ Pick apples. Press cider. Time the seasons.
 ## Full description
 Orchard Harvest Idle is a cosy orchard clicker. Tap the trees to pick apples, then choose: sell them raw for coins right away, or let cider presses convert them into cider worth more per apple — pressing takes time, so every harvest is a timing decision.
 
-The year runs summer, autumn, winter and spring, and the seasons move yield and prices. Autumn is a glut: trees drip with apples but raw fruit sells for almost nothing, so press it. Winter picking is thin, yet stored cider sells at a scarce-season premium. Spring blossom yields little at middling prices.
+The year runs summer, autumn, winter and spring, and the seasons move yield and prices. Autumn is a glut: trees drip with apples but raw fruit sells for almost nothing, so press it. Winter picking is thin, yet stored cider sells at a scarce-season premium. Spring blossom yields little at middling prices. Reach the year's coin goal before spring ends; later years set bigger goals and start with a head start.
 
 • Tap-picking, planted rows and cider presses
 • Sell raw now or press for winter premium

@@ -1,7 +1,7 @@
 # Noodle Stall Timing — Google Play listing draft
 
 - Package: `com.msp.noodlestalltiming`
-- Price: **$1.99** (paid, one-time; tier by content depth — Dozens of levels and unlockable stages.)
+- Price: **$1.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Arcade
 - Tags: cooking, noodles, timing, stall, offline
 - Orientation: portrait
@@ -11,12 +11,12 @@
 Boil to firmness. Stir the broth.
 
 ## Full description
-Noodle Stall Timing is a night-market cooking game about two clocks at once: noodles boiling to the exact firmness on each ticket, and three broth pots that must be stirred in rotation before they scorch.
+Noodle Stall Timing is a night-market cooking game about two clocks at once: noodles boiling to the exact firmness on each ticket, and three broth pots that must be stirred before they scorch.
 
-Customers order SOFT, FIRM or EXTRA noodles in CLEAR, SPICY or MISO broth. Tap an empty basket to drop noodles in, then tap it again while the needle sits in the firmness window a ticket asks for — dead centre earns the biggest tip, and leaving them in turns them to mush. Meanwhile every broth pot loses freshness: tap a pot to stir it, working round all three, because serving from a scorched pot gets the bowl sent back with a strike. Serve the target before closing time; three strikes end the night, and higher levels boil faster and scorch sooner.
+Customers order SOFT, FIRM or EXTRA noodles in CLEAR, SPICY or MISO broth. Tap an empty basket to drop noodles in, then tap it again while the needle sits in the firmness window a ticket asks for — dead centre earns the biggest tip, and leaving them in turns them to mush. Meanwhile every broth pot loses freshness: tap a pot to stir it, because serving from a scorched pot gets the bowl sent back with a strike. Customers who wait too long walk away, which is a strike too. Serve the target before closing time; three strikes end the night, and higher levels boil faster and scorch sooner.
 
 • Exact-firmness boiling windows on every ticket
-• Three broth pots to stir in rotation
+• Three broth pots to stir before they scorch
 • Scorched broth and walk-away customers as strikes
 • Lantern-lit stall, steamer baskets and ladles
 • No ads, no in-app purchases, no tracking — fully offline

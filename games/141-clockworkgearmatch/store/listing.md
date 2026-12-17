@@ -1,7 +1,7 @@
 # Clockwork Gear Match — Google Play listing draft
 
 - Package: `com.msp.clockworkgearmatch`
-- Price: **$2.99** (paid, one-time; tier by content depth — Deeper campaign with many handcrafted levels.)
+- Price: **$2.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Puzzle
 - Tags: match3, clockwork, gears, puzzle, offline
 - Orientation: portrait
@@ -13,7 +13,7 @@ Every match turns the gears. Wind the mainspring to win.
 ## Full description
 Clockwork Gear Match is a match-3 puzzle inside a clock movement. Swap neighbouring brass, patina, ruby, violet, jade and rose gears to line up three or more of a kind — every match winds the mainspring, and you must reach the wind goal before your moves run out.
 
-The board itself is three meshing gear rings, and after every successful match one ring rotates one step — outer, then inner, then core, in turn. The outer and core rings turn clockwise, the inner ring counter-clockwise, exactly like real gears. The lit ring and its chevrons telegraph the next turn, and matches the rotation lines up wind the spring double — so plan for the layout after the turn, not the one in front of you. Every fifth move the escapement flips and all rings reverse. Later levels demand a tighter spring wind.
+The board itself is three meshing gear rings, and after every successful match one ring rotates one step — outer, then inner, then core, in turn. The outer and core rings turn clockwise, the inner ring counter-clockwise, exactly like real gears. The lit ring and its chevrons telegraph the next turn, and matches the rotation lines up wind the spring double — so plan for the layout after the turn, not the one in front of you. Every fifth move the escapement flips and all rings reverse. Later levels ask a fuller spring wind, with more moves to wind it.
 
 • Match-3 on three rotating gear rings
 • Rotation cascades wind the spring double

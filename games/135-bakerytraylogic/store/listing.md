@@ -1,7 +1,7 @@
 # Bakery Tray Logic — Google Play listing draft
 
 - Package: `com.msp.bakerytraylogic`
-- Price: **$0.99** (paid, one-time; tier by content depth — Quick-session score chase, no campaign.)
+- Price: **$0.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Puzzle
 - Tags: logic, bakery, rolls, deduction, offline
 - Orientation: portrait
@@ -13,7 +13,7 @@ Find the burnt rolls. Heat clues point the way.
 ## Full description
 Bakery Tray Logic is a deduction puzzle on a baking tray. A few rolls are burnt. Tap a roll to check it: a golden roll shows a heat number counting the burnt rolls among its eight neighbours, and a zero opens the whole cool patch around it. Checking a burnt roll is a strike — three strikes ruin the tray. Your first check is always safe.
 
-Flag the rolls you deduce are burnt, with FLAG mode or a long-press; correct flags earn a bonus. Tap a revealed number whose flagged neighbours already match it to check all its other neighbours at once — fast, but one wrong flag means a strike. A few TASTE tests reveal a safe roll when a guess looms.
+Flag the rolls you deduce are burnt, with FLAG mode or a long-press; correct flags earn a bonus. Tap a revealed number whose flagged neighbours already match it to check all its other neighbours at once — fast, but one wrong flag means a strike. A few TASTE tests reveal a safe roll when a guess looms. Clear every golden roll to win the tray.
 
 • Heat-clue deduction on a tray of rolls
 • Flag mode, long-press flags and chord-checking

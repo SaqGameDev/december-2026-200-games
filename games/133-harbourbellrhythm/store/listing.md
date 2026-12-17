@@ -13,7 +13,7 @@ Echo the buoy bells. Guide ships through the fog.
 ## Full description
 Harbour Bell Rhythm is a call-and-response rhythm game set in a fog-bound harbour. The buoy bells ring a pattern through the mist, and you echo it bell for bell to guide each ship safely to the dock.
 
-Watch the bells flash and listen to their pitches — every buoy has its own tone, colour and topmark. Tap the buoys back in the same order, keeping the bell tempo for PERFECT points. Each correct echo sails the ship one leg closer to harbour; a wrong bell, or waiting too long, makes her drift and costs a strike. The fog thickens with every leg and dims the flashes, so later patterns must be followed by ear. Dock every ship to clear the level; higher levels add a fifth buoy, longer patterns and a faster tempo.
+Watch the bells flash and listen to their pitches — every buoy has its own tone, colour and topmark. Tap the buoys back in the same order, keeping the bell tempo for PERFECT points. Each correct echo sails the ship one leg closer to harbour; a wrong bell, or waiting too long, makes her drift and costs a strike. The fog thickens with every leg and dims the flashes, so later patterns are harder to follow by eye and reward listening by ear. Dock every ship to clear the level; higher levels add a fifth buoy, longer patterns and a faster tempo.
 
 • Echo bell patterns to navigate each ship in
 • Fog that thickens and hides the flashes

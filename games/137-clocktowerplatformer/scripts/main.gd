@@ -44,13 +44,14 @@ var finished: bool = false
 var invuln_t: float = 0.0
 var run_phase: float = 0.0
 var popup_side: int = 1
+var tick_scored: Dictionary = {}  # ledge idx -> true (ON THE TICK paid)
 var bot_target: int = 1
 var bell_swing: float = 0.0
 
 func game_config() -> Dictionary:
 	return {
 		"title": "Clock Tower Platformer", "subtitle": "Ride the gears. Ring the bell.",
-		"howto": "Climb inside the clock tower and ring the great bell at the top.\n\nHold the arrow buttons to run, tap JUMP to leap (hold JUMP for a higher leap). You can also tap the upper screen to jump.\n\nThe platforms are the clockwork itself. Tooth-pads ride around turning gears and carry you with them, and pendulum platforms swing on the tick — ride the swing, then jump as it carries you toward the next ledge. The whole tower lurches on every tick: launch a jump exactly on the tick for a boosted ON THE TICK leap and bonus points. Lantern landings are checkpoints; falling past one costs a heart, and you have three. Grab brass cogs on the way up. Higher towers tick faster and their gears turn quicker.",
+		"howto": "Climb inside the clock tower and ring the great bell at the top.\n\nHold the arrow buttons to run, tap JUMP to leap (hold JUMP for a higher leap). You can also tap the upper screen to jump.\n\nThe platforms are the clockwork itself. Tooth-pads ride around turning gears and carry you with them, and pendulum platforms swing on the tick — ride the swing, then jump as it carries you toward the next ledge. The whole tower lurches on every tick: launch a jump exactly on the tick for a boosted ON THE TICK leap and bonus points. Lantern landings are checkpoints; a long fall far below your last lantern costs a heart, and you have three. Grab brass cogs on the way up. Higher towers tick faster and their gears turn quicker.",
 		"hint": "Jump on the tick for a boost!", "motif": "clocktowerclimb", "has_levels": true,
 		"bg_top": Color(0.10, 0.09, 0.22), "bg_bot": Color(0.20, 0.13, 0.24),
 		"accent": Color(0.98, 0.74, 0.28), "accent2": Color(0.42, 0.86, 0.82),
@@ -101,6 +102,7 @@ func reset_game() -> void:
 	vy = 0.0
 	face_dir = 1
 	popup_side = 1
+	tick_scored.clear()
 	bot_target = 1
 	highest_idx = 0
 	respawn_idx = 0
@@ -168,7 +170,10 @@ func plat_pos(p: Dictionary) -> Vector2:
 	if kind == 2:
 		# pendulum pad: extremes land exactly on the tick
 		var len_p: float = 270.0
-		var theta: float = 0.52 * sin(PI * tick_phase() + float(p["phase"]))
+		# Patch 12: swing eased 0.52 -> 0.42 — at cap tick speed the pad
+		# crossed at ~600px/s and the bot won only 13/25 seeded towers
+		# (22/25 after); extremes still swing +/-110px.
+		var theta: float = 0.42 * sin(PI * tick_phase() + float(p["phase"]))
 		return Vector2(float(p["cx"]) + sin(theta) * len_p,
 			float(p["cy"]) - len_p + cos(theta) * len_p)
 	return Vector2(float(p["x"]), float(p["y"]))
@@ -236,8 +241,13 @@ func do_jump() -> void:
 		popup_side = -popup_side
 		popup(Vector2(px + float(popup_side) * 86.0, py - cam_y - 196.0),
 			"ON THE TICK!", accent())
-		add_score(25, Vector2(px - float(popup_side) * 86.0,
-			py - cam_y - 132.0), accent())
+		# Patch 12: bonus pays once per ledge — bouncing in place on
+		# the tick farmed +25 forever (no timer in this game). The
+		# boosted leap itself still applies every time.
+		if not tick_scored.has(ground_idx):
+			tick_scored[ground_idx] = true
+			add_score(25, Vector2(px - float(popup_side) * 86.0,
+				py - cam_y - 132.0), accent())
 		burst(Vector2(px, py - cam_y - 6.0), accent(), 16, 240.0)
 		sfx("success", 1.35)
 		buzz(18)

@@ -66,10 +66,10 @@ func reset_game() -> void:
 	dir_queue.clear()
 	colour = 0
 	eaten = 0
-	goal = 6 + mini(level, 12) * 2  # cap 30: 56 stars/45s beyond supply (Pass 10)
+	goal = 6 + mini(level, 10) * 2  # cap 26 (Patch 12: 30/45s dawn-timed-out bot 6/8 at cap)
 	step_interval = maxf(0.075, 0.120 - level * 0.006)
 	step_timer = 0.0
-	time_total = maxf(45.0, 95.0 - level * 5.0)
+	time_total = maxf(50.0, 95.0 - level * 5.0)
 	time_left = time_total
 	dawn_warned = false
 	chain = 0
@@ -105,6 +105,25 @@ func _spawn_star(ci: int) -> void:
 		if clash:
 			continue
 		stars.append({"p": p, "col": ci})
+		return
+	# Patch 12 fallback: never leave a colour short of three stars
+	# (the strict spacing/distance rules can all fail late-game).
+	for tries in 400:
+		var p2 := Vector2i(rng.randi_range(0, COLS - 1),
+			rng.randi_range(0, ROWS - 1))
+		if p2 in snake:
+			continue
+		var row_band2 := _band_of_row(p2.y)
+		if row_band2 >= 0 and row_band2 != ci:
+			continue
+		var clash2 := false
+		for st in stars:
+			if (st["p"] as Vector2i) == p2:
+				clash2 = true
+				break
+		if clash2:
+			continue
+		stars.append({"p": p2, "col": ci})
 		return
 
 func _center(p: Vector2i) -> Vector2:

@@ -49,7 +49,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Subway Map\nSlider",
 		"subtitle": "Reconnect all three lines.",
-		"howto": "Tap a station tile next to an empty slot to slide it in. Every tile carries coloured line segments — crimson, harbour blue and park green. Tiles with a double ring are interchanges, where two lines cross on one tile.\n\nThere is no picture to copy and station order does not matter. You win the moment each of the three lines runs continuously between its two lettered terminals, by any route you can build. The stretch of a line already linked to a terminal glows, so you can see how far each line reaches.\n\nBigger maps and a second empty slot arrive on later levels. Undo is free, Hint lights the next slide, and beating par earns a bonus. Finish before your moves run out!",
+		"howto": "Tap a station tile next to an empty slot to slide it in. Every tile carries coloured line segments — crimson, harbour blue and park green. Tiles with a double ring are interchanges, where two lines cross on one tile.\n\nThere is no picture to copy and station order does not matter. You win the moment each of the three lines runs continuously between its two lettered terminals, by any route you can build. The stretch of a line already linked to a terminal glows, so you can see how far each line reaches.\n\nBigger maps and a second empty slot arrive on later levels. Undo is unlimited at 5 points a use and refunds the move. Hint (three per map, 25 points) lights the next slide, and beating par earns a bonus. Finish before your moves run out!",
 		"hint": "Slide tiles — link each line",
 		"motif": "subwaymap",
 		"has_levels": true,
@@ -617,8 +617,8 @@ func _after_slide() -> void:
 	if linked > best_linked:
 		add_score(10 * (linked - best_linked))
 		best_linked = linked
-	else:
-		add_score(5)
+	# Patch 12: no flat +5 per slide — slide/undo cycled it forever
+	# (undo refunds the move and its own slide re-paid the +5).
 	if moves >= move_limit:
 		game_over(false, "Out of moves — %d of 3 lines connected. Follow the glow from each terminal!" % done_now)
 

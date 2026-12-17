@@ -13,7 +13,7 @@ Finish the rhyming verse. Streaks speed the timer.
 ## Full description
 Rhyme Time Quiz is a poetry word game about finishing couplets. Every verse is missing its last word — tap the one word that rhymes with the end of the first line.
 
-The wrong words all fit the sense of the line, so meaning alone will not save you: only one of them rhymes. A wrong pick, or letting the verse timer run out, costs a strike, and three strikes close the book. Finish the target number of verses to clear the level. A streak makes the verses faster — less time, but more points — and every fifth verse of a streak is a double-point bonus verse. Higher levels ask for more verses with less time, from a bank of more than seventy couplets.
+The wrong words are chosen to fit the sense of the line, so meaning alone will not save you: only one of them rhymes. A wrong pick, or letting the verse timer run out, costs a strike, and three strikes close the book. Finish the target number of verses to clear the level. A streak makes the verses faster — less time, but more points — and every fifth verse of a streak is a double-point bonus verse. Higher levels ask for more verses with less time, from a bank of more than seventy couplets.
 
 • Finish real rhyming couplets, verse by verse
 • Distractors that fit the sense but not the sound

@@ -1423,18 +1423,18 @@ CATALOGUE = [
         'theme': 'Mangroves',
         'orientation': 'landscape',
         'price': 1.99,
-        'price_reason': 'Level progression with themed stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 130,
         'name': 'Noodle Stall Timing',
         'xyz': 'noodlestalltiming',
         'system': 'cookingtiming',
-        'twist': 'Boiling noodles to exact firmness for each customer while broth pots need stirring in rotation.',
+        'twist': 'Boiling noodles to exact firmness for each customer while broth pots need stirring before they scorch.',
         'theme': 'Noodle stall',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 131,
@@ -1456,7 +1456,7 @@ CATALOGUE = [
         'theme': 'Fruit market',
         'orientation': 'landscape',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 133,
@@ -1467,7 +1467,7 @@ CATALOGUE = [
         'theme': 'Foggy harbour',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 134,
@@ -1478,7 +1478,7 @@ CATALOGUE = [
         'theme': 'Poetry rhymes',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Pick-up-and-play rounds, minimal content depth.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 135,
@@ -1489,7 +1489,7 @@ CATALOGUE = [
         'theme': 'Bakery tray',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 136,
@@ -1500,7 +1500,7 @@ CATALOGUE = [
         'theme': 'Apple orchard',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 137,
@@ -1511,7 +1511,7 @@ CATALOGUE = [
         'theme': 'Clock tower',
         'orientation': 'portrait',
         'price': 2.99,
-        'price_reason': 'Deep progression systems and long campaign.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 138,
@@ -1522,7 +1522,7 @@ CATALOGUE = [
         'theme': 'Desert buggy',
         'orientation': 'landscape',
         'price': 1.99,
-        'price_reason': 'Level progression with themed stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 139,
@@ -1533,7 +1533,7 @@ CATALOGUE = [
         'theme': 'Harbour catch',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 140,
@@ -1544,7 +1544,7 @@ CATALOGUE = [
         'theme': 'Canal locks',
         'orientation': 'landscape',
         'price': 2.99,
-        'price_reason': 'Deep progression systems and long campaign.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 141,
@@ -1555,7 +1555,7 @@ CATALOGUE = [
         'theme': 'Clockwork',
         'orientation': 'portrait',
         'price': 2.99,
-        'price_reason': 'Deeper campaign with many handcrafted levels.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 142,
@@ -1566,7 +1566,7 @@ CATALOGUE = [
         'theme': 'Tea house',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 143,
@@ -1577,7 +1577,7 @@ CATALOGUE = [
         'theme': 'Arctic sky',
         'orientation': 'landscape',
         'price': 0.99,
-        'price_reason': 'Pick-up-and-play rounds, minimal content depth.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 144,
@@ -1588,7 +1588,7 @@ CATALOGUE = [
         'theme': 'Subway tunnel',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Quick-session score chase, no campaign.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 145,
@@ -1599,7 +1599,7 @@ CATALOGUE = [
         'theme': 'Space launch',
         'orientation': 'portrait',
         'price': 1.99,
-        'price_reason': 'Dozens of levels and unlockable stages.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 146,
@@ -1610,7 +1610,7 @@ CATALOGUE = [
         'theme': 'Lantern garden',
         'orientation': 'portrait',
         'price': 0.99,
-        'price_reason': 'Pick-up-and-play rounds, minimal content depth.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 147,
@@ -1621,7 +1621,7 @@ CATALOGUE = [
         'theme': 'Subway map',
         'orientation': 'portrait',
         'price': 2.99,
-        'price_reason': 'Deeper campaign with many handcrafted levels.',
+        'price_reason': 'Structured levels with rising difficulty.',
     },
     {
         'n': 148,

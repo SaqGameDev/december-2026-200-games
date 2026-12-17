@@ -1,7 +1,7 @@
 # Aurora Serpent Sky — Google Play listing draft
 
 - Package: `com.msp.auroraserpentsky`
-- Price: **$0.99** (paid, one-time; tier by content depth — Pick-up-and-play rounds, minimal content depth.)
+- Price: **$0.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Arcade
 - Tags: snake, aurora, colour matching, arcade, offline
 - Orientation: landscape

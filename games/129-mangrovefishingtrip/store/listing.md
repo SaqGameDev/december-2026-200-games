@@ -1,7 +1,7 @@
 # Mangrove Fishing Trip — Google Play listing draft
 
 - Package: `com.msp.mangrovefishingtrip`
-- Price: **$1.99** (paid, one-time; tier by content depth — Level progression with themed stages.)
+- Price: **$1.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Simulation
 - Tags: fishing, mangrove, casting, rare fish, offline
 - Orientation: landscape

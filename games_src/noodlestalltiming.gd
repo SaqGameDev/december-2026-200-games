@@ -32,7 +32,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Noodle Stall\nTiming",
 		"subtitle": "Exact firmness. Broth in rotation.",
-		"howto": "Customers order noodles boiled to an exact firmness — SOFT, FIRM or EXTRA — in a named broth: CLEAR, SPICY or MISO.\n\nTAP an empty basket to drop noodles in. They cook along the firmness meter under the basket; TAP the basket again while the needle sits in the window a ticket asks for. Dead centre earns the biggest tip. Leave them too long and they turn to mush — tap to throw them out.\n\nThe three broth pots lose freshness every second. TAP a pot to stir it, working round all three in rotation. Serve from a scorched pot and the bowl comes straight back with a strike.\n\nServe the target before closing time. Three strikes end the night.",
+		"howto": "Customers order noodles boiled to an exact firmness — SOFT, FIRM or EXTRA — in a named broth: CLEAR, SPICY or MISO.\n\nTAP an empty basket to drop noodles in. They cook along the firmness meter under the basket; TAP the basket again while the needle sits in the window a ticket asks for. Dead centre earns the biggest tip. Leave them too long and they turn to mush — tap to throw them out.\n\nThe three broth pots lose freshness every second. TAP a pot to stir it, working round all three in rotation. Serve from a scorched pot and the bowl comes straight back with a strike.\n\nCustomers who wait too long walk away — that is a strike too. Serve the target before closing time. Three strikes end the night.",
 		"hint": "Boil exact, stir broth in turn",
 		"motif": "noodlestall",
 		"has_levels": true,

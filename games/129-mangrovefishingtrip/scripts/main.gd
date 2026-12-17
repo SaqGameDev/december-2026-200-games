@@ -279,6 +279,13 @@ func tick_game(delta: float) -> void:
 			else:
 				reel_prog -= delta * 0.025
 				tension -= delta * 0.48
+			# Patch 12: a hooked fish eventually slips free — without
+			# this, never holding stalls the phase (and the tide
+			# game-over, which exempts PH_REEL) forever.
+			if phase_t > 14.0:
+				sfx("fail", 0.9)
+				_resolve("It slipped the hook — reel sooner!")
+				return
 			reel_prog = clampf(reel_prog, 0.0, 1.0)
 			tension = clampf(tension, 0.0, 1.05)
 			if tension >= 1.0:
@@ -297,7 +304,7 @@ func tick_game(delta: float) -> void:
 		PH_RESOLVE:
 			if phase_t > 0.95:
 				if pending_end == 1:
-					add_score(int(tide_time) + casts_left * 10)
+					add_score(maxi(0, int(tide_time)) + casts_left * 10)
 					game_over(true, "Quota landed among the mangroves!")
 				elif pending_end == -1:
 					game_over(false, "Out of casts — %d of %d fish"

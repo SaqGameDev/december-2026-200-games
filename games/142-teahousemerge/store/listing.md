@@ -1,7 +1,7 @@
 # Tea House Merge — Google Play listing draft
 
 - Package: `com.msp.teahousemerge`
-- Price: **$1.99** (paid, one-time; tier by content depth — Dozens of levels and unlockable stages.)
+- Price: **$1.99** (paid, one-time; tier by content depth — Structured levels with rising difficulty.)
 - Category: Games > Puzzle
 - Tags: merge, tea house, puzzle, guests, offline
 - Orientation: portrait
@@ -19,6 +19,7 @@ Tea brews in sequence: leaves + water makes a brew, mint or honey flavours it wh
 • Guests arrive with patience meters
 • Steeping timer — bitter if you wait too long
 • Most impatient guest ringed in red
+• Sink rinses away tiles you no longer need
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.
