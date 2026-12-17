@@ -54,7 +54,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Tea Ceremony Timing",
 		"subtitle": "Pour at the right heat. Steep in peace.",
-		"howto": "Each guest asks for one tea, brewed in two timings. First the kettle temperature sweeps up and down — tap POUR while the needle sits inside the guest's temperature band. Too hot scalds the leaves and caps the cup; too cool leaves it flat.\n\nThen the cup steeps and deepens in colour — tap SERVE inside the steep window. Early is weak, late is bitter. The guest rates every cup, and the rating moves the room's CALM meter: serene cups bank calm, harsh cups drain it.\n\nSpend 25 calm on BREATHE to freeze every patience meter for a few seconds. If calm hits zero, patience drains twice as fast until you earn it back. Serve the target number of guests before closing; three guests walking out ends the ceremony.",
+		"howto": "Each guest asks for one tea, brewed in two timings. First the kettle temperature sweeps up and down — tap POUR while the needle sits inside the guest's temperature band. Too hot scalds the leaves and caps the cup; too cool leaves it flat.\n\nThen the cup steeps and deepens in colour — tap SERVE inside the steep window. Early is weak, late is bitter. The guest rates every cup, and the rating moves the room's CALM meter: serene cups bank calm, harsh cups drain it.\n\nSpend 25 calm on BREATHE to freeze every patience meter for a few seconds. If calm hits zero, patience drains twice as fast until you earn it back. Guests only accept a pleasant cup or better — flat and harsh cups are sent back to brew again, and do not count. Serve the target number of guests before closing; three guests walking out ends the ceremony.",
 		"hint": "Tap pour, then tap to serve",
 		"motif": "teaceremony",
 		"has_levels": true,
@@ -204,12 +204,20 @@ func _serve() -> void:
 	else:
 		combo = 0
 	calm = clampf(calm + calm_delta, 0.0, 100.0)
-	served += 1
+	# Patch 14: only a pleasant-or-better cup counts. Before,
+	# every cup counted, so double-tapping pour/serve won in
+	# ~1.3s with harsh cups. A sent-back cup earns no score
+	# and the guest stays to be brewed for again.
+	var accepted := rating >= 65
+	if accepted:
+		served += 1
 	var pts := 40 + rating + int(float(g["pat"]) * 0.8) \
 		+ mini(combo - 1, 5) * 10
 	# Popups centre-clamped, 64px apart, dark on the cream card.
-	add_score(pts, Vector2(360, 268), Color(0.16, 0.38, 0.24))
-	popup(Vector2(360, 332), "%s cup! %d" % [label, rating],
+	if accepted:
+		add_score(pts, Vector2(360, 268), Color(0.16, 0.38, 0.24))
+	popup(Vector2(360, 332), "%s cup! %d%s" % [label, rating,
+		"" if accepted else " — sent back"],
 		Color(0.50, 0.32, 0.08) if rating >= 65
 		else Color(0.55, 0.22, 0.16))
 	burst(Vector2(360, 620), accent() if rating >= 65 else accent2(),
@@ -219,19 +227,22 @@ func _serve() -> void:
 	buzz(45 if rating >= 65 else 70)
 	if rating < 45:
 		do_shake(5.0)
-	guests.pop_front()
-	guests.append(_make_guest(_random_tea()))
+	if accepted:
+		guests.pop_front()
+		guests.append(_make_guest(_random_tea()))
 	stage = STAGE_HEAT
 	steep_t = 0.0
 	_update_hud()
-	if served >= target_served:
+	if accepted and served >= target_served:
 		ended = true
 		add_score(int(time_left) * 2 + int(calm))
 		game_over(true,
 			"The room is serene — %d cups served." % served)
-	else:
+	elif accepted:
 		_set_msg("%s — calm %s%d" % [label,
 			"+" if calm_delta >= 0.0 else "", int(calm_delta)])
+	else:
+		_set_msg("%s — sent back, brew it again" % label)
 
 func _guest_leaves() -> void:
 	guests.pop_front()

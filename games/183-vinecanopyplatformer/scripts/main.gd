@@ -59,7 +59,7 @@ func game_config() -> Dictionary:
     return {
         "title": "Vine Canopy Platformer",
         "subtitle": "Swing. Lengthen. Cut!",
-        "howto": "Cross the jungle canopy branch by branch and reach the nest at the far end. Collect mangoes on the way.\n\nRun with the arrow buttons. When a vine hangs in reach the GRAB button lights up — tap it, tap the upper screen, or hop close to the vine tip to grab on. While swinging, the arrows pump the swing, the up and down buttons (or dragging up and down) shorten or lengthen the vine: short vines spin fast, long vines swing wide and low.\n\nTap CUT mid-swing to slice the vine and launch with your swing speed plus a bonus — cut while rising past the bottom of the arc to fly furthest. Tap GRAB again to let go gently instead. Falling to the jungle floor costs a heart; flagged branches are checkpoints. You have three hearts.",
+        "howto": "Cross the jungle canopy branch by branch and reach the nest at the far end. Collect mangoes on the way.\n\nRun with the arrow buttons. When a vine hangs in reach the GRAB button lights up — tap it or tap the upper screen to grab on; flying close to a vine tip grabs it automatically. While swinging, the arrows pump the swing, the up and down buttons (or dragging up and down) shorten or lengthen the vine: short vines spin fast, long vines swing wide and low.\n\nTap CUT mid-swing to slice the vine and launch with your swing speed plus a bonus — cut while rising past the bottom of the arc to fly furthest. Tap GRAB again to let go gently instead. Falling to the jungle floor costs a heart; flagged branches are checkpoints. You have three hearts.",
         "hint": "Grab a vine. Cut to fly!",
         "motif": "vinecanopy", "has_levels": true,
         "bg_top": Color(0.043, 0.239, 0.180),
@@ -165,7 +165,7 @@ func reset_game() -> void:
             var ax: float = x + bw + gap * 0.5
             var ay: float = 178.0 - float(lv) * 3.0 + h1 * 26.0
             vines.append({"ax": ax, "ay": ay, "len0": 300.0,
-                "cut_t": 0.0, "phase": h1 * TAU})
+                "cut_t": 0.0, "phase": h1 * TAU, "scored": false})
             # mangoes strung along the swing arc and the flight out
             fruits.append({"x": ax - gap * 0.30, "y": ay + 268.0,
                 "taken": false, "gold": false, "phase": h2 * TAU})
@@ -308,12 +308,13 @@ func do_grab() -> void:
     if idx >= 0:
         attach(idx)
     elif mode == MODE_GROUND:
-        # no vine in reach: hop instead
-        mode = MODE_AIR
-        vy = -800.0
-        sfx("bounce", 1.05)
-        burst(Vector2(px - cam, py + PLAYER_R),
-            Color(0.55, 0.85, 0.45, 0.8), 8, 130.0)
+        # no vine in reach: no hop — the gaps are vine crossings,
+        # and a running hop with air steering sailed over them
+        if msg_cd <= 0.0:
+            msg_cd = 0.9
+            popup(next_popup_pos(), "NO VINE IN RANGE",
+                Color(1.0, 0.85, 0.45))
+            sfx("tap", 0.75)
     elif msg_cd <= 0.0:
         msg_cd = 0.9
         popup(next_popup_pos(), "NO VINE IN RANGE",
@@ -343,12 +344,17 @@ func do_cut() -> void:
     falling.append({"x": px, "y": py, "vx": vx * 0.35,
         "vy": vy * 0.3, "ang": theta, "len": vine_len * 0.8})
     v["cut_t"] = 3.2
-    cuts += 1
+    # only the first cut of each vine scores/counts, so regrown
+    # vines cannot be farmed for cut points and win bonus
+    var first_cut: bool = not bool(v.get("scored", false))
+    v["scored"] = true
+    if first_cut:
+        cuts += 1
     mode = MODE_AIR
     anchor_idx = -1
     grab_cd = 0.75
     popup(next_popup_pos(), "VINE CUT!", Color(1.0, 0.62, 0.35))
-    if speed > 170.0:
+    if first_cut and speed > 170.0:
         var pts: int = mini(45, 10 + int(speed / 30.0))
         add_score(pts, next_popup_pos(), accent())
     burst(Vector2(px - cam, py - 20.0),

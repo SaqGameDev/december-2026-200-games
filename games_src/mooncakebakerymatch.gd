@@ -78,7 +78,7 @@ func _make_order() -> Dictionary:
 	recipe[int(pool[0])] = 5 + rng.randi_range(0, 1) + bonus
 	recipe[int(pool[1])] = 3 + rng.randi_range(0, 1)
 	recipe[int(pool[2])] = 3
-	var patience := maxi(8, 12 - level)
+	var patience := maxi(11, 13 - level)
 	return {
 		"customer": customers[rng.randi_range(0, customers.size() - 1)],
 		"primary": int(pool[0]),

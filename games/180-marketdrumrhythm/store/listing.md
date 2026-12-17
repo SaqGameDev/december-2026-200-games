@@ -13,7 +13,7 @@ Drums on the beat, claps off it. Catch both note types.
 ## Full description
 Market Drum Rhythm is a street-market rhythm game with two note types. The drummers set the beat: big drum notes ride the top lane and land on the beat, and you catch them by tapping the drum. The crowd answers between the beats: smaller clap notes ride the lower lane off the beat, and you catch those by tapping the clapping hands.
 
-Taps are graded PERFECT, GOOD or MISS. Tapping the wrong instrument as a note lands misses that note, and tapping a hair early breaks your combo. Misses drain the crowd joy meter while perfect notes win it back — if the joy runs out, the market drifts away. Catch at least two thirds of a song to clear it; later songs play faster, the drummers rest beats for the crowd to fill, and claps start landing late, off the grid.
+Taps are graded PERFECT, GOOD or MISS. Tapping the wrong instrument as a note lands misses that note, and tapping a hair early breaks your combo. Misses drain the crowd joy meter while perfect notes win it back — if the joy runs out, the market drifts away. Catch at least two thirds of a song to clear it; songs quicken over the early levels, the drummers rest beats for the crowd to fill, and claps start landing late, off the grid.
 
 • Two note types, two instruments to tap
 • Drum beats answered by off-beat crowd claps

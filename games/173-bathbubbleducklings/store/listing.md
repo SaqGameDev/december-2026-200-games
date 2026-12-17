@@ -13,9 +13,9 @@ Pop bubbles. Free the ducklings inside.
 ## Full description
 Bath Bubble Ducklings is a bubble shooter in a bubble bath. Aim and shoot soap bubbles, match three or more of a colour to pop them, and watch cut-off bubbles splash down for bonus points.
 
-Some bubbles hold a trapped duckling — you can see it inside. Pop that bubble and the duckling paddles straight across its row, popping every bubble it bumps into. If it frees another duckling, that one paddles off too, so one good pop can clear a whole row. Free the duckling quota before your shots run out, and do not let the creeping foam spill over the tub line.
+Some bubbles hold a trapped duckling — you can see it inside. Pop that bubble and the duckling paddles straight across its row, popping every bubble it bumps into. If it frees another duckling, that one paddles off too, so one good pop can clear the way ahead of it. Ducklings in bubbles that splash down are freed too. Free the duckling quota before your shots run out, and do not let the creeping foam spill over the tub line.
 
-• Ducklings that paddle across and clear their row
+• Ducklings that paddle across and clear the way ahead
 • Chain rescues when one duckling frees another
 • Swap the next bubble and plan around the foam
 • Later levels add a fifth colour and bigger quotas

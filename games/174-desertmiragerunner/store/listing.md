@@ -18,7 +18,7 @@ Many obstacles are mirages. Learn the tell: a mirage is pale, wavy and see-throu
 • Mirages that dissolve as you approach
 • A fair, readable tell: only real obstacles cast shadows
 • Jump and duck controls with on-screen buttons
-• Longer, faster runs with more mirages per level
+• Longer, faster runs with more mirages on later levels
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

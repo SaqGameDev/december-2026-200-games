@@ -87,7 +87,7 @@ func alert_pos() -> Vector2:
     return Vector2(W() * 0.5, 238.0)
 
 func grip_factor() -> float:
-    return 0.38 if in_patch else 1.0
+    return 0.55 if in_patch else 1.0
 
 func stop_distance() -> float:
     # honest braking distance at the weak brake decel, in metres
@@ -102,7 +102,7 @@ func reset_game() -> void:
     rx = 360.0
     rvx = 0.0
     var lv: int = mini(level, 10)
-    cruise = 665.0 + float(lv) * 24.0
+    cruise = 665.0 + float(lv) * 16.0
     speed = cruise * 0.58
     held_left = false
     held_right = false
@@ -167,7 +167,7 @@ func gen_course() -> void:
     while row_d < course_end:
         var h3: float = hash01(float(lv * 61 + ri * 41 + 2))
         var n_ob: int = 1
-        if h3 > 0.55 and row_d > 2600.0:
+        if h3 > 0.78 and row_d > 2600.0:
             n_ob = 2
         for k in n_ob:
             var h4: float = hash01(float(lv * 83 + ri * 67
@@ -188,7 +188,7 @@ func gen_course() -> void:
             obstacles.append({"d": row_d + h4 * 90.0, "x": ox,
                 "kind": kind, "r": 46.0 if kind == 1 else 40.0,
                 "passed": false, "seed": h4 * 100.0})
-        row_d += 700.0 + h3 * 190.0 - float(lv) * 9.0
+        row_d += 790.0 + h3 * 190.0 - float(lv) * 5.0
         ri += 1
 
 # ---------------------------------------------------------------- input
@@ -280,19 +280,23 @@ func tick_game(delta: float) -> void:
         rvx = minf(rvx, -60.0)
     # forward speed: the downhill builds it, the brake barely
     # dents it, the snowbank is the real brake
-    var slope_push: float = 46.0 + float(mini(level, 10)) * 3.0
+    var slope_push: float = 46.0 + float(mini(level, 10)) * 2.0
     if held_brake:
-        speed -= BRAKE_DECEL * delta
-        if speed < 265.0:
-            speed = 265.0
+        # the downhill fights the weak brake: holding it all the
+        # way down still leaves most of the cruise speed on, so
+        # the whole course cannot be crawled at walking pace
+        speed -= maxf(40.0, BRAKE_DECEL - slope_push) * delta
+        var brake_floor: float = cruise * 0.78
+        if speed < brake_floor:
+            speed = brake_floor
     elif in_bank:
         speed = move_toward(speed, 360.0, 620.0 * delta)
     else:
         speed += slope_push * delta
-        var cap: float = cruise + 235.0
+        var cap: float = cruise + 150.0
         if speed > cap:
             speed = move_toward(speed, cap, 90.0 * delta)
-    speed = clampf(speed, 240.0, 1010.0)
+    speed = clampf(speed, 240.0, 860.0)
     dist += speed * delta
     wheel_phase += delta * speed * 0.030
     if dist - score_mark >= 500.0:
@@ -368,7 +372,7 @@ func step_obstacles() -> void:
         if rel < -200.0 or rel > 260.0:
             continue
         var dx: float = absf(rx - float(ob["x"]))
-        var hit_r: float = float(ob["r"]) + 38.0
+        var hit_r: float = float(ob["r"]) + 28.0
         if absf(rel) < 62.0 and dx < hit_r:
             if invuln_t <= 0.0:
                 crash(ob)

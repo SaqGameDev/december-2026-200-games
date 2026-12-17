@@ -76,8 +76,11 @@ func reset_game() -> void:
 	watered = 0
 	# Patch 10: cap goal — day floors at 55s (L8), step at 0.10s;
 	# L25 asked 84 beds (hose would fill 65% of the board).
-	goal = mini(9 + level * 3, 30)
-	step_interval = maxf(0.100, 0.165 - level * 0.008)
+	# Patch 14: cap 30 -> 24 and step floor 0.100 -> 0.110
+	# (BFS bot won only 4/12 at cap, dying by collision at
+	# 10 cells/s with a 60+ hose, never by sundown).
+	goal = mini(9 + level * 3, 24)
+	step_interval = maxf(0.110, 0.165 - level * 0.008)
 	step_timer = 0.0
 	time_total = maxf(55.0, 95.0 - level * 5.0)
 	time_left = time_total

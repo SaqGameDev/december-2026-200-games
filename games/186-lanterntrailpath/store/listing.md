@@ -13,7 +13,7 @@ Draw light between lanterns. Beat each burn-out timer.
 ## Full description
 Lantern Trail Path is a dusk-garden drawing game. Every lantern is burning down on its own timer, staggered so they gutter out one by one. Press on a lantern and drag one continuous trail of light through every lantern, in any order, before each flame dies — shrinking flames, timer rings and seconds show how long each lantern has left.
 
-The trail burns lamp oil as it grows, so wandering wastes it. Ponds block the trail outright, and wind swirls gust every few seconds, erasing any trail left inside them; reconnect the gap from a trail end, undo the last stretch, or clear and redraw while the timers keep running. A lantern that burns out costs a heart and stays dark until your trail relights it. Connect them all and the light runs the whole trail.
+The trail burns lamp oil as it grows, so wandering wastes it. Ponds block the trail outright, and wind swirls gust every few seconds, erasing any trail left inside them; reconnect the gap from a trail end, undo the last stretch, clear and redraw, or spend a hint to mark the lantern that dies first — while the timers keep running. A lantern that burns out costs a heart and stays dark until your trail relights it. Connect them all and the light runs the whole trail.
 
 • One continuous trail through every lantern
 • Staggered burn-out timers on every flame

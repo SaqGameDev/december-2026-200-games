@@ -317,9 +317,9 @@ func _toggle_flag(id: int) -> void:
 	sfx("select", 1.15)
 	buzz(14)
 	burst(_pos(id), accent(), 8, 160.0)
-	if poison.has(id) and not flag_scored.has(id):
-		flag_scored[id] = true
-		add_score(25, _score_slot(), Color(1.0, 0.85, 0.45))
+	# no immediate score for a correct flag: flagging is a free,
+	# reversible mark, so paying +25 here would let players probe
+	# every mushroom and read the poison straight off the score
 	_update_hud()
 	_check_win()
 

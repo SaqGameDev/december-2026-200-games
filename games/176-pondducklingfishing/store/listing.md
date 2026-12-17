@@ -13,7 +13,7 @@ Ducklings chase your bobber. Toss bread to distract them and fish.
 ## Full description
 Pond Duckling Fishing is a gentle fishing game on a village pond, with one feathery problem: the ducklings adore your bobber. While it is in the water they paddle straight for it, peck at it, scare the fish and can tangle your line.
 
-Your bread is limited. Toss a slice and the ducklings rush off to eat it instead — and fish bite fast, and bigger, while the ducklings are busy. Spend bread before you cast, or while the bobber is already out and the ducklings are closing in. Save it all and the last casts are a duckling siege; spend it early and there is none left when you need it. Drag to aim, release to cast, tap when the bobber plunges, and tap the water to reel in safely before a tangle.
+Your bread is limited. Toss a slice and the ducklings rush off to eat it instead — and fish bite fast, and bigger, while the ducklings are busy. Spend bread before you cast, or while the bobber is already out and the ducklings are closing in. Save it all and the last casts are a duckling siege; spend it early and there is none left when you need it. Drag to aim, release to cast, tap when the bobber plunges, and tap the water to reel in safely before a tangle. Fill the fish quota before your casts or the light run out.
 
 • Ducklings that chase, peck and tangle
 • Limited bread as a real decision

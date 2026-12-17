@@ -13,7 +13,7 @@ Swing the vines, cut to fly. Reach the nest, grab mangoes.
 ## Full description
 Vine Canopy Platformer swings you branch to branch across a jungle canopy to the nest at the far end. Run along a branch, grab a hanging vine, and ride the swing — a real pendulum you pump with the arrows. Slide down the vine to lengthen it and swing wide, climb up to shorten it and spin faster.
 
-The cut is the move: slice the vine mid-swing and your swing speed plus a launch bonus throws you across the gap. Cut while rising for the longest flight, or let go gently when a branch is close. Mangoes and golden mangoes line the swing arcs, flagged branches are checkpoints, and falling to the jungle floor costs one of three hearts. Later canopies stretch the gaps and raise the vines.
+The cut is the move: slice the vine mid-swing and your swing speed plus a launch bonus throws you across the gap. Cut while rising for the longest flight, or let go gently when a branch is close. Mangoes and golden mangoes line the swing arcs, flagged branches are checkpoints, and falling to the jungle floor costs one of three hearts. Canopies stretch the gaps and raise the vines over the first ten levels.
 
 • Real pendulum swinging with vine-length control
 • Cut a vine mid-swing to launch across gaps

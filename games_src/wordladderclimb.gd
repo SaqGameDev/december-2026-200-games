@@ -238,6 +238,7 @@ var fb_t: float = 0.0
 var msg: String = ""
 var msg_t: float = 0.0
 var altitude: int = 0
+var scored_words: Dictionary = {}
 var bot_wait: int = 40
 var bot_stage: int = 0
 var last_sec: int = -1
@@ -249,7 +250,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Word Ladder Climb",
 		"subtitle": "One letter at a time. Reach the summit word.",
-		"howto": "Climb from the start word to the summit word by changing exactly ONE letter on every rung. Tap a letter tile, tap a keyboard letter to change it, then press CLIMB. Every rung must be a real word in the climber's dictionary, and you cannot repeat a word on the same climb.\n\nBeat par for bonus points, use UNDO to step back down, and spend your three HINTs wisely — a hint shows the next rung of a known route. Finish the target number of climbs before dusk falls. Higher levels use four-letter words, longer ladders and less time.",
+		"howto": "Climb from the start word to the summit word by changing exactly ONE letter on every rung. Tap a letter tile, tap a keyboard letter to change it, then press CLIMB. Every rung must be a real word in the climber's dictionary, and you cannot repeat a word on the same climb.\n\nBeat par for bonus points, use UNDO to step back down, and spend your three HINTs wisely — a hint shows the next rung of a known route. A rejected rung costs 3 seconds. Finish the target number of climbs before dusk falls. Higher levels bring four-letter words and less time.",
 		"hint": "Change one letter, then CLIMB",
 		"motif": "wordladder",
 		"has_levels": true,
@@ -308,6 +309,7 @@ func _next_climb() -> void:
 	pending_word = current_word
 	path = [start_word]
 	moves = 0
+	scored_words = {start_word: true}
 	par = solution.size() - 1
 	selected_slot = 0
 	phase = "play"
@@ -403,8 +405,12 @@ func _submit() -> void:
 	pending_word = w
 	path.append(w)
 	moves += 1
-	altitude += 120
-	add_score(40)
+	# each rung scores once per climb: undoing and re-climbing
+	# the same word cannot farm points or altitude
+	if not scored_words.has(w):
+		scored_words[w] = true
+		altitude += 120
+		add_score(40)
 	popup(Vector2(W() * 0.5, 470), "+40  %s" % w, accent2())
 	sfx("collect", 1.0 + float(mini(moves, 6)) * 0.05)
 	buzz(16)

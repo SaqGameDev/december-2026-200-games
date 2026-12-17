@@ -13,7 +13,7 @@ One letter at a time. Climb CAT to DOG before dusk.
 ## Full description
 Word Ladder Climb turns a mountain into a word puzzle. Each climb starts at a foot word like CAT and ends at a summit word like DOG, and every rung of the ladder may change exactly one letter: CAT, COT, COG, DOG. Tap a letter tile, tap a keyboard letter, and press CLIMB — but every rung must be a real word in the climber dictionary, and no word may repeat on the same climb.
 
-Beat par for bonus points, step back down with UNDO when a route dead-ends, and spend your three hints on the rung you cannot see. A climber rides the ladder as you gain altitude, your word trail is always on screen, and dusk is falling: finish the target number of climbs before the timer runs out. Higher levels move to four-letter words, longer ladders and tighter dusk.
+Beat par for bonus points, step back down with UNDO when a route dead-ends, and spend your three hints on the rung you cannot see. A climber rides the ladder as you gain altitude, your word trail is always on screen, and dusk is falling: finish the target number of climbs before the timer runs out. Higher levels bring four-letter words and tighter dusk.
 
 • One-letter word ladders, CAT to DOG and beyond
 • Real dictionary checks, par bonuses, undo, hints

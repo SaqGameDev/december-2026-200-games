@@ -13,7 +13,7 @@ Serve pastry pairs in order. Early matches score, but earn no tip.
 ## Full description
 Bakery Memory Tray is a memory pairs game at a bakery counter. Pastries hide face-down on the tray: tap two cards to flip them, and matching pairs are served and stay face-up.
 
-The order ticket asks for one specific pastry pair at a time, with the next two orders queued behind it. Matching the pair on the ticket earns a tip on top of the base score, but the tip shrinks every time you flip a mismatched pair while that order waits. Matching a different pair still scores and clears those cards, but earns no tip — and when its turn in the queue arrives, that order is already gone. Remembering a pair is not enough: serving in order pays.
+The order ticket asks for one specific pastry pair at a time, with the next two orders queued behind it. Matching the pair on the ticket earns a tip on top of the base score, but the tip shrinks every time you flip a mismatched pair while that order waits. Matching a different pair still scores and clears those cards, but earns no tip — and when its turn in the queue arrives, that order is already gone. Remembering a pair is not enough: serving in order pays. Clear the whole tray before your moves run out.
 
 • Order queue with a shrinking tip
 • Early matches score, but earn no tip

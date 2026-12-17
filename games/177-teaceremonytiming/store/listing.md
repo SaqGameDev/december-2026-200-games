@@ -13,7 +13,7 @@ Pour at the right heat. Steep, serve, keep guests calm.
 ## Full description
 Tea Ceremony Timing brews one cup at a time for a queue of waiting guests. Each guest asks for a white, green, herbal or black tea, and every cup is two timings in sequence: first the kettle temperature sweeps up and down and you tap POUR inside the temperature band for that tea, then the cup steeps and deepens in colour while you wait to tap SERVE inside the steep window.
 
-Pour too hot and the leaves scald, capping how good the cup can ever be. Serve early and it is weak; leave it and it turns bitter. The guest rates every cup from harsh to serene, and that rating moves the room calmness meter: serene cups bank calm, harsh cups drain it, and an empty calm meter makes every patience bar drain twice as fast. Spend banked calm on a BREATHE pause to freeze all patience while you line up a difficult pour.
+Pour too hot and the leaves scald, capping how good the cup can ever be. Serve early and it is weak; leave it and it turns bitter. The guest rates every cup from harsh to serene, and that rating moves the room calmness meter: serene cups bank calm, harsh cups drain it, and an empty calm meter makes every patience bar drain twice as fast. Spend banked calm on a BREATHE pause to freeze all patience while you line up a difficult pour. Guests only accept a pleasant cup or better — flat and harsh cups are sent back to brew again. Serve the target number of guests before closing; three guests walking out ends the ceremony.
 
 • Two-stage timing: pour heat, then steep window
 • Four teas, each with its own band and steep time

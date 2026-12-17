@@ -45,6 +45,7 @@ var dragging: bool = false
 var drag_pos := Vector2.ZERO
 var box_flash: Array = [0.0, 0.0, 0.0, 0.0, 0.0]
 var hint_dest: int = -2
+var hints_left: int = 5
 var hint_t: float = 0.0
 var fly: Dictionary = {}
 var msg: String = ""
@@ -55,7 +56,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Toy Box Sorting",
 		"subtitle": "Sort by shape. Safety beats shape.",
-		"howto": "Toys ride in on the conveyor. Tap a shape box — or drag the front toy onto it — to sort the front toy by its shape: round balls, square blocks and star wands, with triangle kites joining from level 3.\n\nSafety beats shape. Any toy with a red BATTERY badge or a SMALL PARTS badge must go in the red safety bin, whatever shape it is. A wrong box jams the belt and earns a strike, and three strikes end tidy-up time.\n\nThe belt holds six toys. If a new toy arrives while it is full, the pile topples for a strike, so keep sorting. Clear the whole quota before the timer runs out. HINT marks the right box for 30 points.",
+		"howto": "Toys ride in on the conveyor. Tap a shape box — or drag the front toy onto it — to sort the front toy by its shape: round balls, square blocks and star wands, with triangle kites joining from level 3.\n\nSafety beats shape. Any toy with a red BATTERY badge or a SMALL PARTS badge must go in the red safety bin, whatever shape it is. A wrong box jams the belt and earns a strike, and three strikes end tidy-up time.\n\nThe belt holds six toys. If a new toy arrives while it is full, the pile topples for a strike, so keep sorting. Clear the whole quota before the timer runs out. You have five HINTs; each marks the right box for 30 points.",
 		"hint": "Batteries go to the safety bin",
 		"motif": "toybox",
 		"has_levels": true,
@@ -128,6 +129,7 @@ func reset_game() -> void:
 	dragging = false
 	hint_dest = -2
 	hint_t = 0.0
+	hints_left = 5
 	fly = {}
 	msg = ""
 	msg_t = 0.0
@@ -263,6 +265,11 @@ func _check_end() -> void:
 func _use_hint() -> void:
 	if queue.is_empty() or state != ST_PLAYING:
 		return
+	if hints_left <= 0:
+		_say("No hints left — trust the badges!")
+		sfx("fail", 0.9)
+		return
+	hints_left -= 1
 	hint_dest = _correct_dest(_current())
 	hint_t = 2.5
 	_say("Safety bin — badges beat shape." if hint_dest == SAFETY_DEST
@@ -540,7 +547,7 @@ func _draw_info(c: Control) -> void:
 		Color.WHITE)
 	var hr := _hint_rect()
 	rrect(c, hr, 16, Color(0.72, 0.52, 0.14), Color(1, 1, 1, 0.55), 3)
-	dtext(c, "HINT −30", hr.get_center(), 26, Color.WHITE)
+	dtext(c, "HINT −30 x%d" % hints_left, hr.get_center(), 24, Color.WHITE)
 
 func _draw_box(c: Control, i: int) -> void:
 	var rect := _box_rect(i)

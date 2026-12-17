@@ -19,7 +19,7 @@ Every turn is telegraphed: the teeth shake, ghost arrows mark the openings about
 • Telegraphs show which openings appear next
 • Waiting inside a gear is a real move
 • Three cogs unlock the exit door each level
-• More gears and a faster clock on later levels
+• More gears and a faster clock over the early levels
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

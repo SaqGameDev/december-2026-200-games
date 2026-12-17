@@ -296,7 +296,7 @@ func tick_game(delta: float) -> void:
 			if phase_t > 1.0:
 				if pending_end == 1:
 					ended = true
-					add_score(int(time_left) + casts_left * 12
+					add_score(maxi(0, int(time_left)) + casts_left * 12
 						+ bread_left * 25)
 					game_over(true,
 						"Quota landed, ducklings fed!")

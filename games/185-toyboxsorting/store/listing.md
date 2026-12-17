@@ -13,7 +13,7 @@ Sort toys by shape. Safety badges beat shape every time.
 ## Full description
 Toy Box Sorting is a tidy-up sorting game. Toys ride in on the conveyor and you sort the front toy into the box marked with its shape — round balls, square blocks and star wands, with triangle kites joining from level 3. Tap a box, or drag the toy onto it.
 
-Safety beats shape. Any toy carrying a red battery badge or a small-parts badge must go in the red safety bin, whatever shape it is. A wrong box jams the belt and earns a strike, three strikes end tidy-up time, and a new toy arriving on a full belt topples the pile for another. Clear the quota before the timer ends, build combos, and use the hint when a badge catches you out.
+Safety beats shape. Any toy carrying a red battery badge or a small-parts badge must go in the red safety bin, whatever shape it is. A wrong box jams the belt and earns a strike, three strikes end tidy-up time, and a new toy arriving on a full belt topples the pile for another. Clear the quota before the timer ends, build combos, and spend one of five hints when a badge catches you out.
 
 • Shape boxes for balls, blocks, stars and kites
 • Battery and small-parts toys need the safety bin

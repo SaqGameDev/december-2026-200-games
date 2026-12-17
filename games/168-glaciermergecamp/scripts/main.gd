@@ -52,7 +52,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Glacier Merge Camp",
 		"subtitle": "Merge the ice before it melts.",
-		"howto": "Drag an ice block onto another of the same tier — or tap one, then tap its partner — to merge them into the next tier up: snowball, ice cube, ice block, glacier chunk, iceberg, and finally the aurora crystal. Merge two crystals to light the aurora over camp. A fresh block of snow falls after every merge.\n\nEvery block carries a melt clock, shown as the bar beneath it. Each merge ticks every other block's clock down by one, and at zero a block melts one tier — snowballs vanish into puddles. Fresh merges start with a full clock, and bigger blocks thaw slower than small ones, so keep chaining to keep your progress frozen. Rearranging and swapping are free and never tick the clocks.\n\nMerging earns cold-snap charges: tap the Cold Snap button to refreeze every clock at once. Grow the goal number of aurora crystals before your merges run out!",
+		"howto": "Drag an ice block onto another of the same tier — or tap one, then tap its partner — to merge them into the next tier up: snowball, ice cube, ice block, glacier chunk, iceberg, and finally the aurora crystal. Merge two crystals to light the aurora over camp. A fresh block of snow falls after every merge.\n\nEvery block carries a melt clock, shown as the bar beneath it. Each merge ticks every other block's clock down by one, and at zero a block melts one tier — snowballs vanish into puddles. Fresh merges start with a full clock, and bigger blocks thaw slower than small ones, so keep chaining to keep your progress frozen. Rearranging and swapping are free and never tick the clocks.\n\nMerging earns cold-snap charges: tap the Cold Snap button to refreeze every clock at once. Light the goal number of auroras — merge two crystals for each — before your merges run out!",
 		"hint": "Merge before the thaw ticks",
 		"motif": "glaciermerge",
 		"has_levels": true,
@@ -90,7 +90,9 @@ func reset_game() -> void:
 	selected = Vector2i(-1, -1)
 	dragging = false
 	merges = 0
-	merges_left = 62 + mini(level, 4) * 8
+	# Patch 14: cap merges 94 -> 110 (bot won only 6/12 at cap,
+	# every loss stranded at 1/2 crystals with merges exhausted).
+	merges_left = 62 + mini(level, 6) * 8
 	crystals = 0
 	crystal_goal = mini(1 + (level - 1) / 2, 2)  # Patch 4: cap was 3
 	snaps = 1

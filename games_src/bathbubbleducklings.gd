@@ -48,7 +48,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Bath Bubble\nDucklings",
 		"subtitle": "Pop bubbles. Free the ducklings.",
-		"howto": "Drag to aim, release to shoot a soap bubble. Match 3 or more of a colour to pop them; bubbles cut off from the foam above splash down for bonus points. Tap the Next bubble to swap it.\n\nSome bubbles hold a trapped duckling — you can see it inside. Pop that bubble and the duckling paddles straight across its row, popping every bubble it bumps into. If it frees another duckling, that one paddles off too, so one good pop can clear a whole row.\n\nFree the duckling quota before your shots run out. Every few shots the foam creeps lower; if bubbles cross the tub line, bath time is over. Later levels add a fifth colour and need more ducklings.",
+		"howto": "Drag to aim, release to shoot a soap bubble. Match 3 or more of a colour to pop them; bubbles cut off from the foam above splash down for bonus points. Tap the Next bubble to swap it.\n\nSome bubbles hold a trapped duckling — you can see it inside. Pop that bubble and the duckling paddles straight across its row, popping every bubble it bumps into. If it frees another duckling, that one paddles off too, so one good pop can clear the way ahead of it. Ducklings in bubbles that splash down are freed too.\n\nFree the duckling quota before your shots run out. Every few shots the foam creeps lower; if bubbles cross the tub line, bath time is over. Later levels add a fifth colour and need more ducklings.",
 		"hint": "Pop bubbles, free the ducklings",
 		"motif": "bathducklings",
 		"has_levels": true,
@@ -109,7 +109,9 @@ func reset_game() -> void:
 	aiming = false
 	aim_angle = -PI / 2.0
 	types = 4 if level <= 3 else 5
-	quota = mini(16, 9 + level)
+	# Patch 14: cap 16 -> 18 alongside splash-down freeing
+	# (bot won 8/8 at cap in 4-10 of 32 shots after the fix).
+	quota = mini(18, 9 + level)
 	shots_limit = 26 + mini(level, 6)
 	var r := RandomNumberGenerator.new()
 	r.seed = 17303 + level * 104729 + seed_offset * 31337
@@ -409,9 +411,18 @@ func _drop_orphans() -> void:
 			"duck": duck_cells.has(k), "t": 0.0,
 			"v": Vector2(rng.randf_range(-40.0, 40.0), 30.0)})
 		grid.erase(k)
-		duck_cells.erase(k)
 		popped += 1
 		add_score(50)
+		# Patch 14: a duckling whose bubble splashes down is
+		# freed, not lost. Before, orphan drops silently ate
+		# the quota+3 supply (bot losses freed 10-11 of 19
+		# placed ducklings) and the quota became unreachable.
+		if duck_cells.has(k):
+			duck_cells.erase(k)
+			freed += 1
+			_say("Duckling splashed free! %d/%d" % [freed, quota],
+				Color(0.10, 0.32, 0.42), 858.0)
+			_update_hud()
 	if not drops.is_empty():
 		sfx("bounce", 0.9)
 
@@ -487,7 +498,7 @@ func _check_end() -> void:
 			game_over(false, "The foam spilled over the tub line — %d/%d ducklings freed." % [freed, quota])
 			return
 	if shots >= shots_limit and flying.is_empty() and paddlers.is_empty():
-		game_over(false, "Out of bubbles. Freed %d/%d — pop duck bubbles to clear whole rows!" % [freed, quota])
+		game_over(false, "Out of bubbles. Freed %d/%d — pop duck bubbles to clear their rows!" % [freed, quota])
 
 func hud_text() -> String:
 	return "Lv%d Ducks %d/%d" % [level, freed, quota]
@@ -713,7 +724,7 @@ func draw_game(c: Control) -> void:
 		dtext(c, "%d shots left!" % (shots_limit - shots),
 			Vector2(w / 2.0, 924.0), 27, Color(0.62, 0.14, 0.16))
 	else:
-		dtext(c, "Duck bubbles clear their whole row",
+		dtext(c, "Duck bubbles clear the way ahead",
 			Vector2(w / 2.0, 924.0), 26, Color(0.08, 0.34, 0.44), false)
 	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)  # Patch Pass 4 viewport
 

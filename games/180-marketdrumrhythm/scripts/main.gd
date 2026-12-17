@@ -182,7 +182,11 @@ func _resolve(state: int) -> void:
 			+ minf(float(streak), 10.0) * 0.03)
 		buzz(14 if perfect else 8)
 	note_idx += 1
-	if joy <= 0.0:
+	# a song already caught to two thirds clears even if the
+	# final miss empties the joy meter (Patch Pass 14)
+	var final_clear: bool = note_idx >= notes.size() \
+		and hits >= int(ceil(float(notes.size()) * 2.0 / 3.0))
+	if joy <= 0.0 and not final_clear:
 		finished = true
 		game_over(false, "The crowd drifted away mid-song. "
 			+ "Songs cleared: %d of %d, perfect notes: %d."

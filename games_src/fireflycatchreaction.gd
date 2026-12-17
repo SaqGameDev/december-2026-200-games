@@ -247,11 +247,20 @@ func press(pos: Vector2) -> void:
 	# nearest firefly within reach decides: lit = catch, dark = scare
 	var hit: int = -1
 	var best: float = 62.0
+	var lit_hit: int = -1
+	var lit_best: float = 62.0
 	for i in flies.size():
 		var d: float = pos.distance_to(flies[i]["p"])
 		if d < best:
 			best = d
 			hit = i
+		# a tap that reaches a lit firefly catches it, even if a
+		# dark one drifts a little nearer the fingertip
+		if scare_t <= 0.0 and d < lit_best and _is_lit(flies[i]):
+			lit_best = d
+			lit_hit = i
+	if lit_hit >= 0:
+		hit = lit_hit
 	if hit < 0:
 		ripples.append({"p": pos, "t": 0.0})
 		if ripples.size() > 8:

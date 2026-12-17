@@ -13,7 +13,7 @@ Tap fireflies only while lit. Dark taps scare the swarm.
 ## Full description
 Firefly Catch Reaction is a night-meadow reflex game. The swarm blinks in a pattern over the grass, and you tap a firefly only while it is lit to catch it in your jar. Catching at the brightest moment of the glow scores most, and unbroken catches build your combo.
 
-Tap a dark firefly and you scare the swarm: the combo breaks, every firefly scatters and goes dark, and the round clock burns down. Three scares cost a heart, while tapping empty grass is harmless. Each round blinks a new pattern — a wave sweeping the meadow, alternating pairs, a chase around the clearing, one sync pulse, or random twinkle — and later rounds blink faster with shorter glows.
+Tap a dark firefly and you scare the swarm: the combo breaks, every firefly scatters and goes dark, and the round clock burns down. Three scares cost a heart, while tapping empty grass is harmless. Each round blinks a new pattern — a wave sweeping the meadow, alternating pairs, a chase around the clearing, one sync pulse, or random twinkle — and the blink quickens over the early levels, with shorter glows.
 
 • Five blink patterns, a new one every round
 • Catch lit fireflies, never touch a dark one

@@ -298,7 +298,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Library Archive Defense",
 		"subtitle": "Lamps on. Silverfish out.",
-		"howto": "Silverfish crawl down the three shelf aisles toward the rare-books vault. Tap a card, then tap a reading desk or an aisle to build. Survive every wave.\n\nReading lamps shine a pool of light: pests inside it burn and slow down, but a lamp that burns too long overheats and cuts out. Tap a lamp and use Switch to rest it before it overheats. Bookmark traps laid on an aisle stick pests fast, and bookends block an aisle until chewed through.\n\nMoths fly over traps and bookends but are dazzled by lamplight. Carpet beetles shrug off half the light — trap and block them. Tap a lamp to upgrade or sell it.",
+		"howto": "Silverfish crawl down the three shelf aisles toward the rare-books vault. Tap a card, then tap a reading desk or an aisle to build. Survive every wave.\n\nReading lamps shine a pool of light: pests inside it burn and slow down, but a lamp that burns too long overheats and cuts out. Tap a lamp and use Switch to rest it before it overheats. Bookmark traps laid on an aisle stick pests fast, and bookends block an aisle until chewed through.\n\nMoths fly over traps and bookends but are dazzled by lamplight. Carpet beetles shrug off half the light — trap and block them. Overlapping pools do not burn brighter, so upgrade a lamp for a hotter pool rather than crowding desks. Tap a lamp to upgrade or sell it.",
 		"hint": "Build lamps, trap the aisles",
 		"motif": "libraryarchive",
 		"has_levels": true,

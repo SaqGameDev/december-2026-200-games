@@ -247,6 +247,12 @@ func reset_game() -> void:
 				break
 			if attempt >= 11 and best_par >= min_par - 1:
 				break
+	if best.is_empty():
+		# Patch 14: never crash on an empty generation round;
+		# fresh seeds and try again (unreached in audits).
+		seed_offset += 977
+		reset_game()
+		return
 	obstacles = best["obstacles"]
 	goals = best["goals"]
 	blocks = (best["blocks"] as Array).duplicate()

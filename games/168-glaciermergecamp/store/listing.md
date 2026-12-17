@@ -13,7 +13,7 @@ Merge ice before it melts. Grow an aurora crystal.
 ## Full description
 Glacier Merge Camp is a drag-merge puzzle on a glacier shelf. Drag two ice blocks of the same tier together to grow the next tier up: snowball, ice cube, ice block, glacier chunk, iceberg, and finally the aurora crystal. Merge two crystals to light the aurora over camp, and fresh snow falls after every merge.
 
-Every block carries its own melt clock, shown as the bar beneath it. Each merge ticks every other block down by one, and at zero a block melts one tier — snowballs vanish into puddles. Fresh merges start with a full clock, so chaining merges keeps your progress frozen, while rearranging and swapping are free. Merging earns cold-snap charges that refreeze every clock at once.
+Every block carries its own melt clock, shown as the bar beneath it. Each merge ticks every other block down by one, and at zero a block melts one tier — snowballs vanish into puddles. Fresh merges start with a full clock, so chaining merges keeps your progress frozen, while rearranging and swapping are free. Merging earns cold-snap charges that refreeze every clock at once. Light the goal number of auroras — merge two crystals for each — before your merges run out.
 
 • Drag-merge six tiers of ice
 • Per-block melt clocks ticking on every merge
