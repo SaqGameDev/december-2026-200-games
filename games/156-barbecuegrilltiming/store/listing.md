@@ -13,7 +13,7 @@ Flip both sides. Dodge flare-ups.
 ## Full description
 Barbecue Grill Timing puts burgers and corn on a six-slot grill, and every side cooks on its own. Tickets ask for a burger rare, medium or well, or corn light or golden — both sides must land in that window before you serve.
 
-Pick burger or corn, tap an empty slot to put food on, and tap food to flip it. Two bars under each item track side A and side B against the ticket window. Then fat drips onto the coals: sizzle and smoke warn you, and that one item flares up and chars fast. Flip it or drag it to a cool empty slot at once to kill the flare. Leave food too long and it burns.
+Pick burger or corn, tap an empty slot to put food on, and tap food to flip it. Two bars under each item track side A and side B against the ticket window. Then fat drips onto the coals: sizzle and smoke warn you, and that one item flares up and chars fast. Flip it or drag it to a cool empty slot at once to kill the flare. Leave food too long and it burns. Only cook what the tickets ask for, serve the target before closing, and mind the three strikes — burnt food and walk-aways end the night.
 
 • Burgers and corn, two sides each
 • Doneness tickets with patience timers

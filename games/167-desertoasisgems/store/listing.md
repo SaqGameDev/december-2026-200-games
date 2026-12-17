@@ -13,12 +13,12 @@ Dig gems from rising sand. Collect oasis gems to win.
 ## Full description
 Desert Oasis Gems is a match-3 puzzle where the desert itself is the opponent. Swap neighbouring gems to line up three or more of a kind, and hunt the glowing oasis gems hidden under the sand.
 
-The bottom row starts buried and the row above dusted, and after every third move the sand rises, adding a layer to the lowest exposed gem in every column. Dusted gems still play, but buried gems cannot swap or match. Matches next to buried sand dig it away and reveal the gem underneath, and matches of four or more dig diagonally too. Dig an oasis gem out, then match it before the sand buries it again to collect it.
+The lowest rows start buried and dusted, deeper from level 2, and after every third move the sand rises, adding a layer to the lowest exposed gem in every column. Dusted gems still play, but buried gems cannot swap or match. Matches next to buried sand dig it away and reveal the gem underneath, and matches of four or more dig diagonally too. Dig an oasis gem out, then match it before the sand buries it again to collect it.
 
 • Match-3 digging against rising sand
 • Buried gems, dusted warnings, diagonal digs
 • Glowing oasis gems to excavate and collect
-• Cascades, reshuffles and deeper drifts per level
+• Cascades, reshuffles and deeper starting drifts
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

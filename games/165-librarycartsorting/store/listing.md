@@ -13,7 +13,7 @@ Shelve books in spine order. Send damaged ones to repair.
 ## Full description
 Library Cart Sorting puts you on returns duty before closing time. Books keep landing on the cart, and each one belongs on its genre shelf — fiction, science, history, poetry, children, marked by colour, letter badge and icon — in the exact gap where its spine number keeps the shelf in rising order. Tap the gap or drag the book there; the wrong gap bounces back.
 
-Check every cover before you shelve it. Torn covers, water stains and loose pages mean the book is damaged and belongs on the repair trolley, whatever its genre — and the tells get subtler on higher levels. Shelving a damaged book earns a strike, three strikes end the shift, and a return arriving at a full cart topples the pile for another.
+Check every cover before you shelve it. Torn covers, water stains and loose pages mean the book is damaged and belongs on the repair trolley, whatever its genre — and the tells get subtler on higher levels. Shelving a damaged book, or sending a healthy one to repair, earns a strike, three strikes end the shift, and a return arriving at a full cart topples the pile for another.
 
 • Genre shelving where spine-number order matters
 • Damaged books to the repair trolley

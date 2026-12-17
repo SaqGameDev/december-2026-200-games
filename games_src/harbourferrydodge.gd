@@ -94,7 +94,7 @@ func reset_game() -> void:
 	last_mark = 0
 	wake_warned = false
 	# opening traffic so the harbour reads immediately
-	add_ship(Vector2(W() * 0.78, 252.0), 0)
+	add_ship(Vector2(W() * 0.78, ferry.y + 30.0), 0)
 	add_ship(Vector2(W() + 260.0, 492.0), 1)
 	add_buoy(Vector2(W() * 0.47, ferry.y + 86.0))
 	add_buoy(Vector2(W() * 0.70, 184.0))
@@ -142,6 +142,22 @@ func add_ship(p: Vector2, kind: int) -> void:
 		"seed": rng.randf() * 10.0, "passed": false, "kind": kind})
 
 func spawn_ship() -> void:
+	# Patch 13: idle ferry won L1 10/12 probe runs (traffic too
+	# sparse to threaten a parked lane). Some oncoming ships now
+	# take the ferry's current lane — visible at the edge ~2.5s
+	# before arrival, so an active player just steers clear, but
+	# sitting still no longer crosses the harbour for free.
+	if rng.randf() < 0.65:
+		var ty: float = clampf(ferry.y + rng.randf_range(-55.0, 55.0),
+			lane_top() + 58.0, lane_bot() - 58.0)
+		var wall: bool = false
+		for s_v in ships:
+			var sp: Vector2 = s_v["p"]
+			if sp.x > W() - 560.0 and absf(sp.y - ty) < 200.0:
+				wall = true
+		if not wall:
+			add_ship(Vector2(W() + 240.0, ty), 0)
+			return
 	var kind: int = 0 if rng.randf() < 0.55 else 1
 	for attempt in 9:
 		var y: float = rng.randf_range(lane_top() + 58.0, lane_bot() - 58.0)
@@ -207,8 +223,8 @@ func tick_game(delta: float) -> void:
 	ship_t -= dt
 	if ship_t <= 0.0:
 		spawn_ship()
-		var gap: float = clampf(4.3 - float(mini(level, 8)) * 0.20
-			- dist_m * 0.00035, 2.5, 4.3)
+		var gap: float = clampf(3.2 - float(mini(level, 8)) * 0.15
+			- dist_m * 0.00035, 2.1, 3.2)
 		ship_t = gap * rng.randf_range(0.85, 1.2)
 	buoy_t -= dt
 	if buoy_t <= 0.0:

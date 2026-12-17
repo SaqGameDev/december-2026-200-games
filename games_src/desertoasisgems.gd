@@ -43,7 +43,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Desert Oasis Gems",
 		"subtitle": "Dig the gems out of the sand.",
-		"howto": "Swap neighbouring gems to line up 3 or more of a kind. Glowing oasis gems are hidden under the sand — dig one out, then match it before the sand buries it again to collect it. Collect the goal number before your moves run out.\n\nThe desert fights back: the bottom row starts buried and the row above dusted, and after every third move the sand rises, adding a layer to the lowest exposed gem in every column. Dusted gems still play, but buried gems cannot swap or match — and if the sand reaches the top row, the oasis is lost.\n\nMatches next to buried sand dig it away and reveal the gem underneath, and matches of 4 or more dig diagonally too. Keep digging near the glowing spots, and never let a column climb unwatched!",
+		"howto": "Swap neighbouring gems to line up 3 or more of a kind. Glowing oasis gems are hidden under the sand — dig one out, then match it before the sand buries it again to collect it. Collect the goal number before your moves run out.\n\nThe desert fights back: the lowest rows start buried and dusted (deeper from level 2), and after every third move the sand rises, adding a layer to the lowest exposed gem in every column. Dusted gems still play, but buried gems cannot swap or match — and if the sand reaches the top row, the oasis is lost.\n\nMatches next to buried sand dig it away and reveal the gem underneath, and matches of 4 or more dig diagonally too. Keep digging near the glowing spots, and never let a column climb unwatched!",
 		"hint": "Match beside sand to dig",
 		"motif": "desertoasisgems",
 		"has_levels": true,
@@ -58,11 +58,14 @@ func _layout() -> void:
 
 func reset_game() -> void:
 	_layout()
-	types = 5 if level < 6 else 6
-	moves_left = 28 + mini(level, 4) * 2
+	# Patch 13: six types made cap levels near-unwinnable
+	# (greedy-bot probe 0/48 wins); five types, goal cap 5
+	# and more moves give bot wins 29-54% across levels.
+	types = 5
+	moves_left = 32 + mini(level, 4) * 2
 	moves_made = 0
 	collected = 0
-	goal = 3 + mini(level, 3)
+	goal = 3 + mini(level, 2)
 	selected = Vector2i(-1, -1)
 	phase = "idle"
 	phase_t = 0.0
@@ -680,7 +683,7 @@ func selftest_step(i: int) -> void:
 				if int(matched[key]) >= 4:
 					value += 45
 				if bool(oasis[p.y][p.x]):
-					value += 160
+					value += 1000  # collect revealed oasis first
 				for d in [Vector2i(1, 0), Vector2i(-1, 0),
 						Vector2i(0, 1), Vector2i(0, -1)]:
 					var dv: Vector2i = d

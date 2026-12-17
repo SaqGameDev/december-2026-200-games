@@ -219,7 +219,12 @@ func _resolve(state: int) -> void:
 		burst(sp, accent() if perfect else accent2(),
 			16 if perfect else 9, 240.0)
 	note_idx += 1
-	if lives <= 0:
+	# Patch 13: a final-note miss that still lights two thirds of
+	# the chart completes it (and restores a sky) instead of
+	# ending the night before the threshold is checked.
+	if note_idx >= notes.size() and hits >= int(ceil(float(notes.size()) * 2.0 / 3.0)):
+		lives = maxi(lives, 0)
+	elif lives <= 0:
 		finished = true
 		game_over(false, "Clouds covered the sky over %s. Constellations lit: %d of %d, perfect stars: %d." % [
 			str(_chart()[0]), done_count, target_count, perfects])

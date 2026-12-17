@@ -45,7 +45,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Barbecue Grill Timing",
 		"subtitle": "Flip burgers. Dodge the flare.",
-		"howto": "Burgers and corn share a six-slot grill, and every side cooks on its own. Tickets ask for a burger RARE, MEDIUM or WELL, or corn LIGHT or GOLDEN — both sides must land in that window.\n\nPick BURGER or CORN below, TAP an empty slot to put food on. TAP food to FLIP it. The two bars under each item show side A and side B; when both glow SERVE, tap to plate it for a matching ticket.\n\nFat drips onto the coals: sizzle and smoke warn you, then that one item FLARES UP and chars fast. Flip it or DRAG it to a cool empty slot at once to kill the flare. Leave food too long and it burns — tap burnt food to bin it.\n\nServe the target before closing. Three strikes — burnt servings, walk-aways — end the night.",
+		"howto": "Burgers and corn share a six-slot grill, and every side cooks on its own. Tickets ask for a burger RARE, MEDIUM or WELL, or corn LIGHT or GOLDEN — both sides must land in that window.\n\nPick BURGER or CORN below, TAP an empty slot to put food on. TAP food to FLIP it. The two bars under each item show side A and side B; when both glow SERVE, tap to plate it for a matching ticket.\n\nFat drips onto the coals: sizzle and smoke warn you, then that one item FLARES UP and chars fast. Flip it or DRAG it to a cool empty slot at once to kill the flare. Leave food too long and it burns — tap burnt food to bin it.\n\nOnly cook what the tickets ask for — extra food just burns. Serve the target before closing. Three strikes — burnt food, walk-aways — end the night.",
 		"hint": "Tap flip, drag to move food",
 		"motif": "barbecuegrill",
 		"has_levels": true,
@@ -219,12 +219,13 @@ func _tap_slot(i: int) -> void:
 		return
 	if _both_done_somehow(s) and float(s["flare"]) <= 0.0 \
 			and float(s["warn"]) <= 0.0:
-		# Cooked through but no ticket matches: warn, don't ruin it.
-		sfx("tap", 0.65)
+		# Patch 13: cooked through but no ticket matches — tap
+		# still flips (as taught) so the player can keep both
+		# sides short of burnt while waiting for a ticket,
+		# instead of watching it burn into a forced strike.
 		popup(Vector2(clampf(centre.x - 150.0, 170.0, 700.0),
 			centre.y - 118.0), "NO TICKET!", Color(1.0, 0.62, 0.50))
-		_set_msg("No ticket wants it cooked like that")
-		return
+		_set_msg("No ticket yet — flipped to hold it")
 	_flip(i)
 
 func _flip(i: int) -> void:

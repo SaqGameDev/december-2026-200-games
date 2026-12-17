@@ -13,7 +13,7 @@ Cross the ice by clue numbers. Flag thin ice and plank it.
 ## Full description
 Ice Field Logic strands you on the near shore of a frozen lake. Step floe to floe toward the far shore: every safe floe you stand on shows a clue number counting the thin floes among its eight neighbours, and you win by reaching the far shore, not by clearing the field.
 
-Flag the ice you deduce is thin and a correct flag lays a plank bridge you can safely step across — flagged cracks make safe paths. Step on unflagged thin ice and it cracks, costs one of your three hearts and throws you back, though the cracked floe can then be planked too. A few probe tests sound the ice beside you when a guess looms. Your first step is always safe and a safe route always exists.
+Flag the ice you deduce is thin and a correct flag lays a plank bridge you can safely step across — flagged cracks make safe paths, but flagging thick ice costs a heart, so flag only what the clues prove. Step on unflagged thin ice and it cracks, costs one of your three hearts and throws you back, though the cracked floe can then be planked too. A few probe tests sound the ice beside you when a guess looms. Your first step is always safe and a safe route always exists.
 
 • Shore-to-shore crossing, not board clearing
 • Clue numbers warn of thin ice

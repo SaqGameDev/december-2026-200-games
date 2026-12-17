@@ -324,7 +324,7 @@ func tick_game(delta: float) -> void:
 			if phase_t > 1.0:
 				if pending_end == 1:
 					ended = true
-					add_score(int(time_left) + casts_left * 12)
+					add_score(maxi(0, int(time_left)) + casts_left * 12)  # Patch 13: bite grace can push time_left negative
 					game_over(true, "Quota landed, pools undisturbed!")
 				elif pending_end == -1:
 					ended = true

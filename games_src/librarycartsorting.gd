@@ -51,6 +51,7 @@ var cart_bad: float = 0.0
 var hint_dest: int = -2       # -2 none, -1 trolley, >=0 genre shelf
 var hint_gap: int = -1
 var hint_t: float = 0.0
+var hints_left: int = 5
 var fly: Dictionary = {}      # {genre, num, dmg, from, to, t}
 var msg: String = ""
 var msg_t: float = 0.0
@@ -60,7 +61,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Library Cart Sorting",
 		"subtitle": "Shelve by genre. Mind the spine order.",
-		"howto": "Returns keep landing on the cart, and the library closes soon. Each book belongs on its genre shelf — match the colour and the letter badge — in the exact gap where its spine number keeps the shelf in rising order. Tap the gap, or drag the book there. A book in the wrong gap bounces back, so read the neighbours first.\n\nCheck every cover before you shelve it. Torn covers, water stains and loose pages mean the book is damaged: send those to the repair trolley instead, whatever their genre. Shelving a damaged book earns a strike, and three strikes end your shift. Sending a healthy book for repair just wastes it.\n\nThe cart holds seven books. If a new return arrives while it is full, the pile topples for a strike — keep shelving! HINT marks the right gap for 30 points.",
+		"howto": "Returns keep landing on the cart, and the library closes soon. Each book belongs on its genre shelf — match the colour and the letter badge — in the exact gap where its spine number keeps the shelf in rising order. Tap the gap, or drag the book there. A book in the wrong gap bounces back, so read the neighbours first.\n\nCheck every cover before you shelve it. Torn covers, water stains and loose pages mean the book is damaged: send those to the repair trolley instead, whatever their genre. Shelving a damaged book earns a strike, and three strikes end your shift. Sending a healthy book for repair earns a strike too.\n\nThe cart holds seven books. If a new return arrives while it is full, the pile topples for a strike — keep shelving! HINT marks the right gap for 30 points — five hints per shift.",
 		"hint": "Damaged books go to repair",
 		"motif": "librarycart",
 		"has_levels": true,
@@ -171,6 +172,7 @@ func reset_game() -> void:
 	hint_dest = -2
 	hint_gap = -1
 	hint_t = 0.0
+	hints_left = 5
 	fly = {}
 	msg = ""
 	msg_t = 0.0
@@ -340,10 +342,15 @@ func _send_to_repair() -> void:
 		sfx("merge", 1.0 + mini(combo, 10) * 0.03)
 		buzz(14)
 	else:
+		# Patch 13: a wasted healthy book counts as processed,
+		# so it must cost a strike — otherwise sending every
+		# book to repair wins the shift without sorting.
+		strikes += 1
 		combo = 0
+		cart_bad = 0.8
 		add_score(-20, _popup_pos(dest), Color(1.0, 0.72, 0.55))
 		popup(dest + Vector2(0, -64), "HEALTHY!", Color(1.0, 0.72, 0.55))
-		_say("That book was healthy — repair wasted.")
+		_say("That book was healthy — strike %d/3!" % strikes)
 		sfx("fail", 1.1)
 		buzz(45)
 	_check_end()
@@ -363,6 +370,11 @@ func _check_end() -> void:
 func _use_hint() -> void:
 	if cart.is_empty() or state != ST_PLAYING:
 		return
+	if hints_left <= 0:
+		_say("No hints left this shift.")
+		sfx("fail", 1.15)
+		return
+	hints_left -= 1
 	var book := _current()
 	if int(book["dmg"]) > 0:
 		hint_dest = -1
@@ -677,7 +689,7 @@ func _draw_info(c: Control) -> void:
 		Vector2(rect.position.x + 196, rect.get_center().y), 25, Color.WHITE)
 	var hr := _hint_rect()
 	rrect(c, hr, 16, Color(0.72, 0.52, 0.14), Color(1, 1, 1, 0.55), 3)
-	dtext(c, "HINT −30", hr.get_center(), 26, Color.WHITE)
+	dtext(c, "HINT −30 ×%d" % hints_left, hr.get_center(), 26, Color.WHITE)
 
 func _draw_shelf(c: Control, g: int) -> void:
 	var rect := _shelf_rect(g)

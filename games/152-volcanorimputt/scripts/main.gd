@@ -489,6 +489,7 @@ func _vent_fx(_delta: float) -> void:
 			burst(vp, Color(1.0, 0.62, 0.28), 3, 240.0)
 
 func _launch(v: Dictionary) -> void:
+	aiming = false  # Patch 13: a held drag must not putt mid-flight
 	strokes += 1
 	var vp: Vector2 = v["p"]
 	var g := _green()
@@ -769,9 +770,13 @@ func draw_game(c: Control) -> void:
 		dtext(c, _vent_text(), Vector2(W() / 2, 115), 32, Color.WHITE)
 	rrect(c, Rect2(34, H() - 72, 220, 52), 26, Color(0, 0, 0, 0.46))
 	dtext(c, "Strokes %d" % strokes, Vector2(144, H() - 45), 30, Color.WHITE)
-	rrect(c, Rect2(W() - 300, H() - 72, 266, 52), 26, Color(0, 0, 0, 0.46))
-	dtext(c, "Total %d" % (total_strokes + strokes),
-		Vector2(W() - 167, H() - 45), 30, Color.WHITE)
+	# Patch 13: show the par allowance, not just the running total
+	var allowance: int = total_par + 6
+	for h in range(hole + (1 if sunk else 0), 10):
+		allowance += 3 + (1 if h >= 6 else 0)
+	rrect(c, Rect2(W() - 360, H() - 72, 326, 52), 26, Color(0, 0, 0, 0.46))
+	dtext(c, "Total %d / %d" % [total_strokes + strokes, allowance],
+		Vector2(W() - 197, H() - 45), 30, Color.WHITE)
 
 func _draw_vent(c: Control, v: Dictionary) -> void:
 	var vp: Vector2 = v["p"]

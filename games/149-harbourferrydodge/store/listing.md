@@ -11,14 +11,14 @@
 Steer the ferry, mind your wake. Dodge the cargo ships.
 
 ## Full description
-Harbour Ferry Dodge is a dodger across a busy harbour. Drag to steer your passenger ferry between cargo ships to the far pier, or hold the arrow buttons. Steering further right throttles up for faster distance — and a stronger wake.
+Subway Map Slider is a sliding puzzle on a city metro map. Every station tile carries coloured line segments — crimson, harbour blue and park green — and tiles where two lines cross are interchange stations with a double ring. Slide tiles into the empty slot to rebuild the network.
 
-Your wake is the hazard you make yourself: the wash spreading from the hull pushes small buoys sideways and ahead, they bounce off quays, ships and each other into new positions, and hitting a buoy your wake moved still costs a hull heart. Moved buoys turn amber with a drift arrow, so you can read where your own wash sent them.
+There is no picture to copy and station order does not matter: you win the moment each of the three lines runs continuously between its two lettered terminals, by any route you can build. The stretch of a line already linked to a terminal glows, so you can see how far each line reaches. Every map is built solved, then scrambled with legal slides, so reconnecting all three lines is always possible. Bigger maps and a second empty slot arrive on later levels. Undo is unlimited at 5 points a use and refunds the move, Hint (three per map, 25 points) lights the next slide, and beating par earns a bonus — finish before your moves run out.
 
-• Wake physics shoves buoys into new hazards
-• Oncoming and overtaken cargo ships
-• Near-miss bonuses and lifebuoy repairs
-• Busier, faster crossings every level
+• Three lines to reconnect at once
+• Interchange tiles where lines cross
+• Any continuous route wins, order is free
+• Live glow shows each line's reach
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

@@ -13,7 +13,7 @@ Mind the lure shadow. Trout spook fast.
 ## Full description
 Mountain Stream Fishing is a casting game on a clear mountain stream. Trout hold in dark, shadowed pools — and your lure casts a moving shadow as it flies. Sweep that shadow across a pool and the trout scatter and hide for several seconds.
 
-Drag to aim and release to cast. White dots trace the lure, dark dots trace its shadow on the water, and a pool ringed in red will be spooked by that shadow. Land on the near edge of a calm pool, keep the shadow off every pool, then wait through two nibbles and tap on the real bite. Tap early and the pool scares. Brook, rainbow, brown and golden trout fill the quota, and clean casts build a bonus streak.
+Drag to aim and release to cast. White dots trace the lure, dark dots trace its shadow on the water, and a pool ringed in red will be spooked by that shadow. Land on the near edge of a calm pool, keep the shadow off every pool, then wait through two nibbles and tap on the real bite. Tap early and the pool scares. Brook, rainbow, brown and golden trout fill the quota, and clean casts build a bonus streak. Fill the quota before your casts or the light run out.
 
 • Shadow-casting mechanic: plan every arc
 • Five shadowed pools with visible trout

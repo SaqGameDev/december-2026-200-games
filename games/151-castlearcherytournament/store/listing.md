@@ -13,7 +13,7 @@ Outshoot your rival archer. Shields guard the gold.
 ## Full description
 Castle Archery Tournament is a head-to-head archery duel in the castle lists. Drag back from your bow, arc the arrow onto the ring target — gold centre scores 10, then 8, 6, 4 and 2 — and then watch your rival step onto the shooting mark, draw and answer with an arrow of his own into the same target.
 
-Six rounds each, highest total wins the match. Beat Squire Bram in the quarter-final, Lady Wren in the semi-final and Sir Aldric in the final, then defend the champion title against ever steadier rivals. A tied match goes to a shoot-off.
+Six rounds each, highest total wins the match. Beat Squire Bram in the quarter-final, Lady Wren in the semi-final and Sir Aldric in the final, then defend the champion title against the steadiest rivals yet. A tied match goes to a shoot-off.
 
 From the later rounds a great shield slides across the target face on chains. An arrow that meets it clangs away for nothing, whoever loosed it — time your shot for a clear face or aim for the rings it has left open. Steadier rivals wait for the shield to clear; you should too.
 

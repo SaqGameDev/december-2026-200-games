@@ -13,7 +13,7 @@ Bowl on a windy rooftop. Balls drop to the street.
 ## Full description
 Rooftop Bowling Club is tenpin bowling on a short rooftop lane at dusk, high above the street. A crosswind blows across the roof and curves your ball mid-roll. Flags along the lane stream with the wind, showing direction and strength at a glance, and a wind meter tracks the gust as it builds and eases.
 
-Tap to position the ball and swipe up to bowl: swipe length is power, sideways swipe adds hook. The dotted preview bends with the forecast wind, then fades at mid-lane where the gusts take over, so aim off for the wind or hook against it. There are no gutters, just the roof edge — a ball that leaves the lane drops past the lit windows to the street below. Splash, honk, no pins. Ten pins, two balls per frame, six frames, stronger wind every level.
+Tap to position the ball and swipe up to bowl: swipe length is power, sideways swipe adds hook. The dotted preview bends with the forecast wind, then fades at mid-lane where the gusts take over, so aim off for the wind or hook against it. There are no gutters, just the roof edge — a ball that leaves the lane drops past the lit windows to the street below. Splash, honk, no pins. Ten pins, up to two balls per frame, six frames, stronger wind in later levels. Beat the club target score to win.
 
 • Wind gusts telegraphed by rooftop flags
 • Off-lane balls drop to the street below

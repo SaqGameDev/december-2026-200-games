@@ -13,11 +13,11 @@ Match the ship's signal flag. Tap its twin before it repeats.
 ## Full description
 Signal Flag Reaction is a harbour flag-matching game. A ship hoists a signal flag — an original colour-and-pattern design — and you must tap the identical flag on your panel before the repeat timer runs out. Faster answers and long streaks score more.
 
-Let the timer expire and the signal repeats with your streak broken; let the same signal repeat twice and you lose a heart. Wrong taps burn time off the timer, so look before you tap: decoy flags share colours and patterns with the real one, and they look ever more alike as levels rise. From level 3 some signals hoist two flags that must be tapped in order, top flag first.
+Let the timer expire and the signal repeats with your streak broken; let the same signal repeat twice and you lose a heart. Wrong taps burn time off the timer, so look before you tap: decoy flags share colours and patterns with the real one, and they look ever more alike in the early levels. From level 3 some signals hoist two flags that must be tapped in order, top flag first.
 
 • Read the hoisted flag and find its twin fast
 • A repeat timer on every signal
-• Look-alike decoys that grow trickier each level
+• Look-alike decoys that grow trickier in the early levels
 • Two-flag signals to answer in order
 • No ads, no in-app purchases, no tracking — fully offline
 

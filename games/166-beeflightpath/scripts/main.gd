@@ -31,6 +31,7 @@ var drawing: bool = false
 var last_drag := Vector2.ZERO
 var hint_cell := Vector2i(-1, -1)
 var hint_t: float = 0.0
+var hints_left: int = 5
 var trap_t: float = 0.0
 var msg: String = ""
 var msg_t: float = 0.0
@@ -45,7 +46,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Bee Flight Path",
 		"subtitle": "One stroke. Every flower. No revisits.",
-		"howto": "The bee must visit every flower in the meadow in one unbroken flight. Drag from the hive — or tap — to step onto a neighbouring flower, then keep going: up, down, left or right, never revisiting a flower and never hopping over the grass. Visit them all before dusk and the bee flies home.\n\nEvery meadow is built around a route that works, so there is always a way through. Painted yourself into a corner? Drag back over your own dotted trail, or tap UNDO — but each undone step drinks a drop of nectar, and CLEAR costs three drops. Run out of nectar while trapped and the flight ends.\n\nFlowers wilt as dusk falls: the ring around each bloom shows its freshness, and a wilted flower pays almost no pollen. The golden flower pays a fat bonus. HINT marks a next step that keeps a full route alive, for 30 points.",
+		"howto": "The bee must visit every flower in the meadow in one unbroken flight. Drag from the hive — or tap — to step onto a neighbouring flower, then keep going: up, down, left or right, never revisiting a flower and never hopping over the grass. Visit them all before dusk and the bee flies home.\n\nEvery meadow is built around a route that works, so there is always a way through. Painted yourself into a corner? Drag back over your own dotted trail, or tap UNDO — but each undone step drinks a drop of nectar, and CLEAR costs three drops. Run out of nectar while trapped and the flight ends.\n\nFlowers wilt as dusk falls: the ring around each bloom shows its freshness, and a wilted flower pays almost no pollen. The golden flower pays a fat bonus. HINT marks a next step that keeps a full route alive, for 30 points — five hints per meadow.",
 		"hint": "Drag through every flower once",
 		"motif": "beeflight",
 		"has_levels": true,
@@ -107,6 +108,7 @@ func reset_game() -> void:
 	drawing = false
 	hint_cell = Vector2i(-1, -1)
 	hint_t = 0.0
+	hints_left = 5
 	trap_t = 0.0
 	msg = ""
 	msg_t = 0.0
@@ -416,11 +418,16 @@ func _clear_path() -> void:
 func _use_hint() -> void:
 	if state != ST_PLAYING or path.size() >= flowers.size():
 		return
+	if hints_left <= 0:
+		_say("No hints left in this meadow.")
+		sfx("fail", 1.15)
+		return
 	var nxt := _solve_next()
 	if nxt.x < 0:
 		_say("No route from here — undo a step.")
 		sfx("fail", 1.15)
 		return
+	hints_left -= 1
 	hint_cell = nxt
 	hint_t = 2.5
 	add_score(-30, Vector2(_button_rect(2).get_center().x, 936), accent2())
@@ -685,7 +692,7 @@ func draw_game(c: Control) -> void:
 	if trap_t > 0.0:
 		rrect(c, board, 24, Color(0.95, 0.25, 0.20, trap_t * 0.30))
 	# buttons
-	var labels := ["UNDO −1◆", "CLEAR −3◆", "HINT −30"]
+	var labels := ["UNDO −1◆", "CLEAR −3◆", "HINT −30 ×%d" % hints_left]
 	var cols_btn: Array[Color] = [Color(0.55, 0.38, 0.08),
 		Color(0.55, 0.30, 0.32), Color(0.16, 0.50, 0.42)]
 	for i in 3:

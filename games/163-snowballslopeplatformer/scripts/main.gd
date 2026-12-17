@@ -461,7 +461,7 @@ func check_gates(prev_px: float) -> void:
             # ice wall: smash it big and fast, or bounce off
             var need: float = float(gate["val"])
             if px + ball_r > gx - 27.0 and px - ball_r < gx + 27.0 \
-                    and py + ball_r > gy - 205.0:
+                    and py + ball_r > gy - 258.0:  # Patch 13: taller than the 229px max jump, no jumping over
                 if ball_r >= need and absf(vx) >= SMASH_SPEED:
                     gate["broken"] = true
                     walls_smashed += 1
@@ -817,7 +817,7 @@ func draw_gate(c: Control, gate: Dictionary) -> void:
         var need: float = float(gate["val"])
         var can: bool = ball_r >= need
         # stacked ice blocks with cracks
-        for row in 4:
+        for row in 5:
             for col_i in 2:
                 var bx: float = gx - 27.0 + float(col_i) * 27.0 \
                     + (13.0 if row % 2 == 1 else 0.0)
@@ -829,7 +829,7 @@ func draw_gate(c: Control, gate: Dictionary) -> void:
                     Vector2(bx + 26, by + 28), Color(1, 1, 1, 0.8), 3.0, true)
                 c.draw_line(Vector2(bx + 26, by + 28),
                     Vector2(bx + 20, by + 42), Color(1, 1, 1, 0.65), 3.0, true)
-        c.draw_polygon(ellipse_pts(Vector2(gx, gy - 202), 46.0, 13.0),
+        c.draw_polygon(ellipse_pts(Vector2(gx, gy - 252), 46.0, 13.0),
             PackedColorArray([Color(0.97, 0.99, 1.0)]))
         draw_sign(c, Vector2(gx - 178, gy), "BIG + FAST",
             Color(0.35, 0.85, 0.45) if can else Color(0.94, 0.36, 0.28))

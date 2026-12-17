@@ -53,7 +53,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Ice Field Logic",
 		"subtitle": "Cross the ice by its clue numbers!",
-		"howto": "Cross the frozen lake from the near shore to the far shore. Tap a neighbouring floe to step onto it. Safe ice shows a clue number counting the thin floes among its eight neighbours — use the clues to deduce your route. You win by reaching the far shore, not by clearing the field. Your first step is always safe, and a safe route always exists.\n\nSwitch to FLAG mode, or long-press a floe, to mark ice you believe is thin. A correct flag lays a plank bridge you can step across — flagged cracks make safe paths. Stepping on unflagged thin ice cracks it, costs one of your three hearts and throws you back; plank the cracked floe to cross it.\n\nPROBE tests sound the ice beside you without stepping, but probes are few. Wider, deeper fields with more thin ice wait as levels rise.",
+		"howto": "Cross the frozen lake from the near shore to the far shore. Tap a neighbouring floe to step onto it. Safe ice shows a clue number counting the thin floes among its eight neighbours — use the clues to deduce your route. You win by reaching the far shore, not by clearing the field. Your first step is always safe, and a safe route always exists.\n\nSwitch to FLAG mode, or long-press a floe, to mark ice you believe is thin. A correct flag lays a plank bridge you can step across — flagged cracks make safe paths. Flagging thick ice costs a heart, so flag only what the clues prove. Stepping on unflagged thin ice cracks it, costs one of your three hearts and throws you back; plank the cracked floe to cross it.\n\nPROBE tests sound the ice beside you without stepping, but probes are few. Wider, deeper fields with more thin ice wait as levels rise.",
 		"hint": "Clues count thin neighbours",
 		"motif": "icefield",
 		"has_levels": true,
@@ -179,7 +179,9 @@ func _make_first_safe(p: Vector2i) -> void:
 		guard += 1
 		var cand := Vector2i(rng.randi() % cols, rng.randi() % rows)
 		if thin.has(cand) or cand == p or cand.y == rows - 1 \
-				or safe_route.has(cand):
+				or safe_route.has(cand) or flagged.has(cand) \
+				or probed.has(cand) or visited.has(cand) \
+				or cracked.has(cand):
 			continue
 		thin[cand] = true
 		thin_total = thin.size()
@@ -205,7 +207,8 @@ func _step(p: Vector2i) -> void:
 		return
 	if not started:
 		started = true
-		_make_first_safe(p)
+		if not flagged.has(p):
+			_make_first_safe(p)
 	if thin.has(p) and not flagged.has(p):
 		# thin ice gives way: heart lost, thrown back, floe cracked
 		cracked[p] = true
@@ -283,11 +286,29 @@ func _toggle_flag(p: Vector2i) -> void:
 		sfx("tap", 0.8)
 	else:
 		flagged[p] = true
-		sfx("select", 1.15)
 		burst(_center(p), accent2(), 7, 150.0)
-		if thin.has(p) and not flag_scored.has(p):
-			flag_scored[p] = true
-			add_score(15)
+		# Patch 13: the plank (or its absence) reveals whether a
+		# flag was right, so a wrong flag must cost a heart —
+		# otherwise flag-and-look identifies every thin floe free.
+		# Correct flags pay only the crossing flag bonus.
+		if thin.has(p):
+			sfx("select", 1.15)
+		else:
+			hearts -= 1
+			do_shake(9.0)
+			buzz(80)
+			sfx("fail", 0.85)
+			popup(Vector2(clampf(_center(p).x, 170.0, W() - 170.0),
+				_center(p).y - cell_px * 0.62),
+				"Thick ice! Hearts %d/3" % hearts,
+				Color(1.0, 0.55, 0.45))
+			if hearts <= 0:
+				finished = true
+				_update_hud()
+				game_over(false,
+					"Wrong flags broke the crossing.\nYou reached row %d of %d." % [
+					rows - pos.y if pos.y >= 0 else 0, rows])
+				return
 	buzz(14)
 	_update_hud()
 

@@ -18,7 +18,7 @@ Rockfall towers are your strongest weapon, but every shot spends a boulder from 
 • Cable-car boulder supply you dispatch yourself
 • Three towers, upgrades and selling
 • Switchback pass with four raider types
-• Longer, harder sieges every level
+• Longer, harder sieges in later levels
 • No ads, no in-app purchases, no tracking — fully offline
 
 Pay once, play forever. Your progress saves on your device.

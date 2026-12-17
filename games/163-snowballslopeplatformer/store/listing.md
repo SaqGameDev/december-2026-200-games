@@ -13,7 +13,7 @@ Grow big, shed small. Smash the ice.
 ## Full description
 Snowball Slope Platformer rolls you down eight snowy slopes as a living snowball, and your size is the whole game. Rolling on snow packs on more snow and you grow; bare rocky patches scrape you smaller, ice is fast but adds nothing, and a SHED tap throws off a chunk to shrink on the spot.
 
-Every slope is built from gates that want opposite shapes. Low rock arches only let a small ball squeeze under, while ice walls only smash for a big ball travelling fast. Grow on the snow before a wall, shrink on the rock before an arch, jump the gaps, catch snowflakes, and reach the finish flag with your three hearts intact.
+Every slope is built from gates that want opposite shapes. Low rock arches only let a small ball squeeze under, while ice walls only smash for a big ball travelling fast. Grow on the snow before a wall, shrink on the rock before an arch, jump the gaps, catch snowflakes, and reach the finish flag before your three hearts run out.
 
 • Size is the mechanic: grow, shrink and shed
 • Ice walls that only a big, fast ball can smash
