@@ -67,7 +67,7 @@ func game_config() -> Dictionary:
     return {
         "title": "Harbour Crane Platformer",
         "subtitle": "Ride the hooks. Mind the drop.",
-        "howto": "Cross the harbour at dawn and reach the ship's gangway. Run with the arrow buttons and jump with the big button.\n\nThe cranes are working: stand on a hook platform and its trolley carries you along the jib; stand on a container and the crane hoists or lowers it on its cables. Ride each load, then time your jump to the next dock or stack before it swings back. Golden cargo tags are worth points, flagged lamps are checkpoints, and the harbour water costs one of three hearts. Later shifts run faster cranes and longer crossings.",
+        "howto": "Cross the harbour at dawn and reach the ship's gangway. Run with the arrow buttons and jump with the big button.\n\nThe cranes are working: stand on a hook platform and its trolley carries you along the jib; stand on a container and the crane hoists, lowers or ferries it sideways on its cables. Ride each load, then time your jump to the next dock or stack before it swings back. Golden cargo tags are worth points, flagged lamps are checkpoints, and the harbour water costs one of three hearts. The ship sails when the shift timer runs out. Later shifts run faster cranes and longer crossings.",
         "hint": "Ride hooks and containers!",
         "motif": "harbourcrane", "has_levels": true,
         "bg_top": Color(0.145, 0.227, 0.420),

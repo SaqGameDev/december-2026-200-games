@@ -17,7 +17,7 @@ After every swap, the aurora ribbon drifting across the board recolours exactly 
 
 • A previewed recolour you plan around, not chaos
 • Aurora-made matches charge the quota double
-• Six crystal shapes with cascades and combos
+• Five crystal shapes, six on later levels, with cascades
 • Starfield, snow ridge and ribbon aurora art
 • No ads, no in-app purchases, no tracking — fully offline
 

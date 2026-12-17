@@ -353,7 +353,7 @@ func _check_end() -> void:
 		var bonus: int = maxi(0, crate * 5 + patience * 120)
 		add_score(bonus, Vector2(base_w() / 2,
 			origin.y + cell * ROWS + 48), accent())
-		game_over(true, "A hoard worth %d, and the dragon never truly woke. %d patience to spare and %d treasures left in the sack."
+		game_over(true, "A hoard worth %d, and the dragon sleeps on. %d patience to spare and %d treasures left in the sack."
 			% [hoard_value(), patience, crate])
 	elif crate <= 0 and not _has_merge():
 		ended = true

@@ -15,7 +15,7 @@ Brickhaven Bounce is a brick-breaker set along a sunny harbour. Drag the paddle,
 
 Catch falling power-ups to widen your paddle, split the ball, slow the tide or gain a life. Sturdy bricks crack before they break, and harbour walls cycle through six patterns.
 
-• Six patterned harbour walls, rising in speed and sturdiness
+• Six patterned harbour walls, faster and sturdier over the first dozen levels
 • Four power-ups and multi-ball chaos
 • Precise paddle control with angled shots
 • No ads, no in-app purchases, no tracking — fully offline

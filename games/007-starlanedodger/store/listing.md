@@ -13,9 +13,9 @@ Weave through the asteroid lane and chase the energy cores.
 ## Full description
 Starlane Dodger is an endless arcade dodger. Drag to steer your ship through the asteroid lane — it follows your finger, banking as you weave.
 
-Skimming past an asteroid at the last moment earns a near-miss bonus. Collect energy cores for points, shield orbs to survive one crash, and magnet orbs to pull cores toward you. The lane gets faster the further you fly.
+Skimming past an asteroid at the last moment earns a near-miss bonus. Collect energy cores for points, shield orbs to survive one crash, and magnet orbs to pull cores toward you. The lane gets faster the further you fly, then tops out.
 
-• Endless speed-rising runs
+• Endless runs, speed rising to a cap
 • Near-miss bonuses, shields and magnets
 • Finger-following ship control
 • No ads, no in-app purchases, no tracking — fully offline

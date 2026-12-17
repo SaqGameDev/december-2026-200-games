@@ -13,7 +13,7 @@ Pop bubble clusters and rescue every trapped reef fish.
 ## Full description
 Coral Bubble Reef is a bubble shooter with a rescue mission. Drag to aim, release to shoot, and match three or more bubbles of a colour to pop them.
 
-Bubbles left hanging fall for bonus points. Free every fish trapped in the clear bubbles to clear the level — but every few shots the reef sinks a row, so don't let bubbles cross the danger line.
+Bubbles left hanging fall for bonus points. Free every fish trapped in the clear bubbles to clear the level — but every six shots the reef sinks a row, so don't let bubbles cross the danger line.
 
 • Rescue-the-fish level goals
 • Hanging-drop bonuses and sinking reef pressure

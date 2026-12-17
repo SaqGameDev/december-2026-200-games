@@ -16,6 +16,7 @@ var shots: int = 0
 var fish_saved: int = 0
 var fish_total: int = 0
 var drop_line_y: float = 0.0  # game over if bubbles pass this
+var sink_rows: int = 0        # rows the reef has sunk (visual/topology offset, Pass 15)
 var bubble_cols: Array[Color] = [Color(0.98, 0.42, 0.50), Color(0.35, 0.80, 0.98),
 	Color(0.45, 0.92, 0.55), Color(1.0, 0.82, 0.32), Color(0.78, 0.55, 1.0)]
 
@@ -23,7 +24,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Coral Bubble Reef",
 		"subtitle": "Pop bubbles. Rescue the reef fish.",
-		"howto": "Drag to aim, release to shoot a bubble. Match 3 or more of a colour to pop them.\n\nBubbles left hanging with nothing to hold them fall for bonus points.\n\nFree every trapped fish (in the clear bubbles) to clear the level — pop or drop the bubbles around them.\n\nEvery few shots the reef sinks one row. Don't let bubbles cross the danger line!",
+		"howto": "Drag to aim, release to shoot a bubble. Match 3 or more of a colour to pop them.\n\nBubbles left hanging with nothing to hold them fall for bonus points.\n\nFree every trapped fish (in the clear bubbles) to clear the level — pop or drop the bubbles around them.\n\nEvery six shots the reef sinks one row. Don't let bubbles cross the danger line!",
 		"hint": "Drag to aim, release to shoot",
 		"motif": "bubbles",
 		"has_levels": true,
@@ -42,12 +43,13 @@ func _shooter() -> Vector2:
 
 func _center(p: Vector2i) -> Vector2:
 	var off := cell * 0.5 if p.y % 2 == 1 else 0.0
-	return origin + Vector2((p.x + 0.5) * cell + off, (p.y + 0.5) * cell * 0.87)
+	return origin + Vector2((p.x + 0.5) * cell + off, (p.y + 0.5 + sink_rows) * cell * 0.87)
 
 func reset_game() -> void:
 	_layout()
 	grid.clear()
 	flying.clear()
+	sink_rows = 0
 	shots = 0
 	fish_saved = 0
 	var start_rows := mini(5 + level / 2, 8)
@@ -164,7 +166,7 @@ func tick_game(delta: float) -> void:
 			sfx("bounce", 1.2)
 		flying["p"] = p
 		flying["v"] = v
-		var hit := p.y <= origin.y + r
+		var hit := p.y <= origin.y + sink_rows * cell * 0.87 + r
 		if not hit:
 			for k in grid.keys():
 				if p.distance_to(_center(k)) < cell * 0.92:
@@ -196,9 +198,21 @@ func _land(p: Vector2) -> void:
 	sfx("hit", 1.3)
 	var cluster := _cluster(best, type)
 	if cluster.size() >= 3:
+		# Pass 15: popping bubbles around a fish frees it, as the how-to
+		# teaches (previously only dropping it rescued, which made cap
+		# levels near-unwinnable once the sink stopped disconnecting rows).
+		var freed: Array = []
+		for cpos in cluster:
+			for nb in _neighbours(cpos):
+				if int(grid[nb]) == 5 and nb not in freed:
+					freed.append(nb)
 		for cpos in cluster:
 			burst(_center(cpos), bubble_cols[type], 10, 240.0)
 			grid.erase(cpos)
+		for fpos in freed:
+			if grid.has(fpos):
+				_rescue_fish(fpos)
+				grid.erase(fpos)
 		add_score(cluster.size() * 40, _center(best), bubble_cols[type])
 		sfx("pop", 0.95 + cluster.size() * 0.04)
 		buzz(22)
@@ -234,18 +248,11 @@ func _rescue_fish(k: Vector2i) -> void:
 	sfx("success")
 
 func _sink() -> void:
-	var new_grid: Dictionary = {}
-	for k in grid.keys():
-		var p: Vector2i = k
-		# parity flip: shift x to keep visual position roughly
-		var nx := p.x
-		if p.y % 2 == 0:
-			nx = maxi(p.x - 1, 0)
-		var np := Vector2i(nx, p.y + 1)
-		if new_grid.has(np):
-			np.x = mini(np.x + 1, COLS - 1)
-		new_grid[np] = grid[k]
-	grid = new_grid
+	# Pass 15: offset the whole grid instead of remapping cells. The old
+	# parity remap could overwrite a bubble (even a fish, making the level
+	# unwinnable) when a landed bubble was processed after its row-mates,
+	# and it changed neighbour topology every sink.
+	sink_rows += 1
 	popup(Vector2(W() / 2, 150), "The reef sinks!", Color(1, 0.75, 0.6))
 	sfx("fail", 1.2)
 
@@ -321,7 +328,7 @@ func draw_game(c: Control) -> void:
 		var v := Vector2(cos(aim_angle), sin(aim_angle))
 		for i in range(1, 15):
 			var q := p + v * i * 44.0
-			if q.y < origin.y:
+			if q.y < origin.y + sink_rows * cell * 0.87:
 				break
 			c.draw_circle(q, 6.0 - i * 0.22, Color(1, 1, 1, 0.55 - i * 0.03))
 	# flying bubble

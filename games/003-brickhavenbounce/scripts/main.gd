@@ -21,7 +21,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Brickhaven Bounce",
 		"subtitle": "Break the harbour walls, brick by brick.",
-		"howto": "Drag to move the paddle. Smash\nevery brick to clear the harbour.\nDropping the ball costs one of 3\nlives.\n\nCatch falling power-ups: W wide\npaddle, M multi-ball, S slow tide,\n+ extra life.\n\nSturdy bricks take extra hits.\nAngle shots off the paddle edges\nfor corners. 30 harbours to clear.",
+		"howto": "Drag to move the paddle. Smash\nevery brick to clear the harbour.\nDropping the ball costs one of 3\nlives.\n\nCatch falling power-ups: W wide\npaddle, M multi-ball, S slow tide,\n+ extra life.\n\nSturdy bricks take extra hits.\nAngle shots off the paddle edges\nfor corners. Harbours cycle six\npatterns, faster and sturdier\nover the first dozen levels.",
 		"hint": "Drag to move the paddle",
 		"motif": "bricks",
 		"has_levels": true,
@@ -64,7 +64,7 @@ func _build_level() -> void:
 			if not include:
 				continue
 			var hp := 1
-			if level >= 3 and r.randf() < 0.16 + level * 0.008:
+			if level >= 3 and r.randf() < 0.16 + mini(level, 12) * 0.008:  # cap L12 (Pass 15: prob. rose past L100)
 				hp = 2
 			if level >= 8 and r.randf() < 0.07:
 				hp = 3
@@ -83,7 +83,7 @@ func _serve() -> void:
 	serve_wait = 0.55
 
 func _ball_speed() -> float:
-	return minf(560.0 + level * 22.0, 860.0) * (0.62 if slow_timer > 0.0 else 1.0)  # cap: 1110px/s at L25 (and rising past it) outran human paddle tracking (Pass 10)
+	return minf(560.0 + level * 22.0, 824.0) * (0.62 if slow_timer > 0.0 else 1.0)  # cap = L12 speed (Pass 15: was 860 at L14; Pass 10 capped 1110px/s at L25)
 
 func press(pos: Vector2) -> void:
 	paddle_x = clampf(pos.x, paddle_w / 2.0 + 8, W() - paddle_w / 2.0 - 8)
@@ -208,7 +208,7 @@ func _apply_power(kind: String, p: Vector2) -> void:
 			for b in balls:
 				for ang in [-0.5, 0.5]:
 					extra.append({"p": b["p"], "v": (b["v"] as Vector2).rotated(ang)})
-			balls.append_array(extra.slice(0, 4))
+			balls.append_array(extra.slice(0, maxi(0, 9 - balls.size())))  # cap 9 balls (Pass 15)
 
 func hud_text() -> String:
 	return "Level %d  •  ♥ %d" % [level, lives]

@@ -58,7 +58,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Desert Ruins Maze",
 		"subtitle": "Sand drifts open shortcuts.",
-		"howto": "Swipe, tap a direction, or use the arrow pad to guide the explorer through the ruined maze. Gather the 3 scarabs to unseal the gate, then reach it before the sun takes your 3 hearts.\n\nSand drifts pile against the stone walls. When the sand shifts, a heavy drift may collapse and knock a shortcut through the ruin — cross it for a bonus. But shifting sand also buries open passages shut and can swallow the exit beacon, hiding the gate until the wind uncovers it. A route always survives; it just may not be the one you planned.\n\nLater ruins are larger and the sand shifts more often.",
+		"howto": "Swipe, tap a direction, or use the arrow pad to guide the explorer through the ruined maze. Gather the 3 scarabs to unseal the gate, then reach it before the sun takes your 3 hearts — each scorching costs a heart and buys 45 more seconds.\n\nSand drifts pile against the stone walls. When the sand shifts, a heavy drift may collapse and knock a shortcut through the ruin — cross it for a bonus. But shifting sand also buries open passages shut and can swallow the exit beacon, hiding the gate until the wind uncovers it. A route always survives; it just may not be the one you planned.\n\nLater ruins are larger and the sand shifts more often.",
 		"hint": "Drifts collapse into shortcuts!",
 		"motif": "desertruinsmaze",
 		"has_levels": true,

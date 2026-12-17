@@ -15,7 +15,7 @@ Serpent Lanterns puts a classic snake game in a dark festival garden. Your light
 
 Swipe or tap to steer. Rocks, walls and your own tail end the run, and the darkness closes in whenever your light runs low.
 
-• Level goals with faster serpents and more rocks
+• Level goals — faster serpent, more rocks over the early levels
 • Fading-light tension on every run
 • Smooth swipe and tap steering
 • No ads, no in-app purchases, no tracking — fully offline

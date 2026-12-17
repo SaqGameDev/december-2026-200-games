@@ -13,9 +13,9 @@ Flip the cards, match the fruit and harvest every pair in time.
 ## Full description
 Memory Orchard is a flip-and-match pairs game across four seasons. You get a short preview peek when each level starts — memorise the fruit, then clear the whole orchard before time runs out.
 
-Consecutive matches build a streak multiplier, and the golden pair pays a big bonus. Boards grow as levels rise, from spring blossom to winter frost.
+Consecutive matches build a streak multiplier, and the golden pair pays a big bonus. Boards grow over the first ten levels, from spring blossom to winter frost.
 
-• Growing boards across four seasons
+• Boards that grow over the first ten levels, across four seasons
 • Streak multipliers and a golden pair
 • Preview peek that rewards sharp memory
 • No ads, no in-app purchases, no tracking — fully offline

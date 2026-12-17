@@ -15,7 +15,7 @@ Gemfall Atelier is a match-3 puzzle game with a jeweller's twist. Every level is
 
 Swap neighbouring gems to line up three or more. Match four or more to forge a star gem that clears a whole row and column when matched. Cascades multiply your score, so set up chain reactions for big orders.
 
-• Order-based levels that keep rising in difficulty
+• Order-based levels that rise in difficulty over the early levels
 • Star gems, cascades and score targets
 • Colour-and-shape gems that stay readable on small screens
 • No ads, no in-app purchases, no tracking — fully offline

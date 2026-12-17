@@ -44,7 +44,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Harbour Jetski Racing",
 		"subtitle": "Slalom buoys. Launch the wakes.",
-		"howto": "Race your jet ski down the harbour channel to the finish buoy before time runs out. Drag up or down (or hold the arrow pads) to steer, and hold BOOST for speed.\n\nThread each buoy gate in order — they alternate high and low, so keep swinging across the channel. Clipping a buoy or missing a gate breaks your combo.\n\nHarbour boats leave rolling wake ramps behind them. Hit a wake crest while boosting and you launch into the air, sailing clean over the rock breakwaters that block the racing line for a shortcut bonus. Without the launch you must detour through each breakwater's narrow gap. Three strikes sink the run.",
+		"howto": "Race your jet ski down the harbour channel to the finish buoy before time runs out. Drag up or down (or hold the arrow pads) to steer, and hold BOOST for speed.\n\nThread each buoy gate in order — they alternate high and low, so keep swinging across the channel. Clipping a buoy costs a hull heart and breaks your combo; missing a gate breaks it too. Threaded gates add time back.\n\nHarbour boats leave rolling wake ramps behind them. Hit a wake crest while boosting and you launch into the air, sailing clean over the rock breakwaters that block the racing line for a shortcut bonus. Without the launch you must detour through each breakwater's narrow gap. Three strikes sink the run.",
 		"hint": "Drag to steer. Boost wakes!",
 		"motif": "harbourjetski", "has_levels": true,
 		"bg_top": Color(0.04, 0.30, 0.46), "bg_bot": Color(0.02, 0.16, 0.30),

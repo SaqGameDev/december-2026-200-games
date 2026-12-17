@@ -199,7 +199,7 @@ func _round_save() -> void:
 	if not _round_active or wave_active or finished:
 		return
 	if wave == 0 and score == 0 and buoys.is_empty() \
-			and coins == 210 + level * 10 and hull == 12:
+			and coins == 210 + mini(level, 12) * 18 and hull == 12:
 		return
 	var buoys_s: Array = []
 	for b in buoys:
@@ -328,7 +328,7 @@ func tide_dir() -> Vector2:
 	return Vector2(cos(tide_angle), sin(tide_angle))
 
 func tide_strength() -> float:
-	return 8.5 + float(wave) * 0.8 + float(mini(level - 1, 9)) * 0.7
+	return 8.5 + float(wave) * 0.8 + float(mini(level - 1, 9)) * 0.4
 
 func buoy_at(pos: Vector2) -> int:
 	var best: int = -1
@@ -350,7 +350,7 @@ func reset_game() -> void:
 	if not _sv.is_empty():
 		level = int(_sv["level"])
 	_round_active = false
-	coins = 210 + level * 10
+	coins = 210 + mini(level, 12) * 18
 	hull = 12
 	wave = 0
 	waves_total = 8 + mini(level - 1, 2)
@@ -449,7 +449,7 @@ func try_anchor(i: int) -> void:
 		sfx("fail", 0.9)
 		return
 	coins -= ANCHOR_COST
-	b["anchored"] = 16.0
+	b["anchored"] = 20.0
 	b["home"] = b["pos"]
 	reanchored += 1
 	burst(b["pos"], accent2(), 14, 190.0)
@@ -476,7 +476,7 @@ func start_wave() -> void:
 	wave += 1
 	wave_active = true
 	spawn_queue.clear()
-	var count: int = 5 + wave * 2 + mini(level, 10)
+	var count: int = 5 + wave * 2 + mini(level, 5)
 	for i in count:
 		var kind: int = 0
 		var roll: float = rng.randf()
@@ -492,8 +492,8 @@ func start_wave() -> void:
 	sfx("select", 0.85)
 
 func spawn_boat(kind: int) -> void:
-	var hp_mul: float = (1.0 + float(wave - 1) * 0.30) \
-		* (1.0 + float(mini(level - 1, 9)) * 0.16)
+	var hp_mul: float = (1.0 + float(wave - 1) * 0.22) \
+		* (1.0 + float(mini(level - 1, 9)) * 0.03)
 	var hp: float = 36.0
 	var spd: float = 74.0
 	if kind == 1:
@@ -579,7 +579,7 @@ func _release_impl(pos: Vector2) -> void:
 	var b: Dictionary = buoys[sel]
 	b["pos"] = tow_pos
 	b["home"] = tow_pos
-	b["anchored"] = 14.0
+	b["anchored"] = 18.0
 	b["tow_cd"] = 5.0
 	reanchored += 1
 	burst(tow_pos, accent2(), 18, 230.0)

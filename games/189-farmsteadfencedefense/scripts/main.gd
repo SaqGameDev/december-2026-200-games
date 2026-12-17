@@ -192,7 +192,7 @@ func _round_save() -> void:
 	if not _round_active or wave_active or finished:
 		return
 	if wave == 0 and score == 0 and structs.is_empty() \
-			and wood == 170 + level * 10 and chickens == 10:
+			and wood == 170 + mini(level, 12) * 10 and chickens == 10:
 		return
 	var structs_s: Array = []
 	for p in structs.keys():
@@ -350,7 +350,7 @@ func reset_game() -> void:
 	if not _sv.is_empty():
 		level = int(_sv["level"])
 	_round_active = false
-	wood = 170 + level * 10
+	wood = 170 + mini(level, 12) * 10
 	chickens = 10
 	wave = 0
 	waves_total = 8 + mini(level - 1, 2)
@@ -560,7 +560,7 @@ func start_wave() -> void:
 	wave += 1
 	wave_active = true
 	spawn_queue.clear()
-	var count: int = 7 + wave * 2 + mini(level, 10)
+	var count: int = 7 + wave * 2 + mini(level, 8)
 	for i in count:
 		var kind: int = 0
 		var roll: float = rng.randf()
@@ -575,7 +575,7 @@ func start_wave() -> void:
 
 func spawn_fox(kind: int) -> void:
 	var hp_mul: float = (1.0 + float(wave - 1) * 0.26) \
-		* (1.0 + float(mini(level - 1, 9)) * 0.15)
+		* (1.0 + float(mini(level - 1, 9)) * 0.08)
 	var hp: float = 48.0
 	var spd: float = 58.0
 	if kind == 1:

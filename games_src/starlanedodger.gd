@@ -23,7 +23,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Starlane Dodger",
 		"subtitle": "Weave the asteroid lane. Chase the cores.",
-		"howto": "Drag to steer. Your ship flies just\nabove your finger.\n\nDodge asteroids. Skimming past\none earns a near-miss bonus.\n\nGold star: points. Blue ring: shield\nfor one crash. Pink magnet pulls\nstars in.\n\nSpeed keeps rising. One hit\nwithout a shield ends the run.",
+		"howto": "Drag to steer. Your ship flies just\nabove your finger.\n\nDodge asteroids. Skimming past\none earns a near-miss bonus.\n\nGold star: points. Blue ring: shield\nfor one crash. Pink magnet pulls\nstars in.\n\nSpeed rises, then tops out.\nOne hit without a shield\nends the run.",
 		"hint": "Drag to steer your ship",
 		"motif": "rocket",
 		"has_levels": false,
@@ -82,7 +82,12 @@ func tick_game(delta: float) -> void:
 	spawn_t -= delta
 	if spawn_t <= 0.0:
 		spawn_t = clampf(760.0 / speed, 0.55, 1.5) * rng.randf_range(0.75, 1.2)
-		rocks.append({"p": Vector2(rng.randf_range(50, W() - 50), -70.0),
+		# Pass 15: full-width spawns, some aimed near the ship, so parking
+		# in a corner no longer out-survives active play.
+		var rock_x := rng.randf_range(36, W() - 36)
+		if rng.randf() < 0.30:
+			rock_x = clampf(ship.x + rng.randf_range(-170.0, 170.0), 36.0, W() - 36.0)
+		rocks.append({"p": Vector2(rock_x, -70.0),
 			"r": rng.randf_range(30.0, 62.0), "vx": rng.randf_range(-55.0, 55.0),
 			"rot": rng.randf() * TAU, "vr": rng.randf_range(-1.4, 1.4),
 			"seed": rng.randf() * 100.0, "passed": false})
@@ -124,8 +129,7 @@ func tick_game(delta: float) -> void:
 			game_over(false, "Crashed after %dm. Cores: %d, near misses: %d." % [int(distance), cores_got, near_misses])
 			return
 		if not r["passed"] and p.y > ship.y + rr:
-			r["passed"] = true
-			add_score(10)
+			r["passed"] = true  # Pass 15: no passive pass score (corner-park farm)
 			if absf(p.x - ship.x) < rr + 86.0:
 				near_misses += 1
 				add_score(50, ship + Vector2(0, -74), accent())
@@ -165,9 +169,6 @@ func tick_game(delta: float) -> void:
 		elif p.y > H() + 60:
 			cores.remove_at(i)
 		i -= 1
-	# distance score trickle
-	if int(distance) % 25 == 0 and int(distance) > 0:
-		pass
 
 func hud_text() -> String:
 	return "%dm%s" % [int(distance), "  Shield" if shield else ""]

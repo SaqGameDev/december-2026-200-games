@@ -23,7 +23,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Towerbloom Stack",
 		"subtitle": "Stack high. Bloom brighter.",
-		"howto": "Tap anywhere to drop the sliding block.\n\nAny overhang is trimmed off, so your tower narrows with every sloppy drop. Land a perfect drop to regrow width, build your streak and bloom a flower.\n\nEvery 10 blocks the garden celebrates — and the wind picks up, nudging the sliding block.\n\nHow tall can your tower bloom?",
+		"howto": "Tap anywhere to drop the sliding block.\n\nAny overhang is trimmed off, so your tower narrows with every sloppy drop. Land a perfect drop to regrow width, build your streak and bloom a flower.\n\nEvery 10 blocks the garden celebrates. From 12 blocks up, wind gusts nudge the sliding block.\n\nHow tall can your tower bloom?",
 		"hint": "Tap to drop the block",
 		"motif": "stack",
 		"has_levels": false,

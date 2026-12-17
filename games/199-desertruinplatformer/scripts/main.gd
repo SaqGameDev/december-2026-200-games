@@ -48,7 +48,7 @@ func game_config() -> Dictionary:
     return {
         "title": "Desert Ruin Platformer",
         "subtitle": "Crumbling ruins, sand geysers.",
-        "howto": "Cross the desert ruins to the temple door, collecting golden scarabs on the way. Run with the arrow buttons and tap JUMP to leap.\n\nCrumbling slabs are numbered. Land on the first slab of a chain and the whole chain starts cracking in number order, each slab dropping in turn — keep moving and never wait on a cracking slab. Fallen slabs regrow after a few seconds.\n\nSand geysers rumble, then erupt. Stand in the column to be lifted to ledges no jump can reach, and steer with the arrows while you rise. Flagged obelisks are checkpoints. Falling into the chasm costs one of three hearts.",
+        "howto": "Cross the desert ruins to the temple door, collecting golden scarabs on the way. Run with the arrow buttons and tap JUMP to leap.\n\nCrumbling slabs are numbered. Land on any slab of a chain and the whole chain starts cracking in number order, each slab dropping in turn — keep moving and never wait on a cracking slab. Fallen slabs regrow after a few seconds.\n\nSand geysers rumble, then erupt. Stand in the column to be lifted to ledges no jump can reach, and steer with the arrows while you rise. Flagged obelisks are checkpoints. Falling into the chasm costs one of three hearts.",
         "hint": "Run, jump — slabs collapse!",
         "motif": "desertruin", "has_levels": true,
         "bg_top": Color(0.98, 0.62, 0.30),

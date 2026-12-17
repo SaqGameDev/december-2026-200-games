@@ -17,7 +17,7 @@ const CATS: Array = [
 		"Octopus", "Butterfly", "Dolphin", "Owl", "Fox"]],
 	["Fruits", Color(1.0, 0.55, 0.35),
 		["Apple", "Banana", "Mango", "Grape", "Peach", "Pear",
-		"Plum", "Melon", "Kiwi", "Lemon", "Cherry", "Papaya",
+		"Plum", "Melon", "Lychee", "Lemon", "Cherry", "Papaya",
 		"Fig", "Guava", "Apricot", "Pineapple"]],
 	["Vegetables", Color(0.55, 0.90, 0.40),
 		["Carrot", "Potato", "Onion", "Cabbage", "Spinach",
@@ -25,7 +25,7 @@ const CATS: Array = [
 		"Radish", "Turnip", "Leek", "Beetroot", "Cauliflower",
 		"Eggplant"]],
 	["Sports", Color(0.35, 0.70, 1.0),
-		["Football", "Tennis", "Cricket", "Boxing", "Swimming",
+		["Football", "Tennis", "Volleyball", "Boxing", "Swimming",
 		"Golf", "Hockey", "Rugby", "Judo", "Cycling", "Skiing",
 		"Archery", "Fencing", "Wrestling", "Badminton", "Karate"]],
 	["Jobs", Color(1.0, 0.80, 0.35),
@@ -45,7 +45,7 @@ const CATS: Array = [
 	["Countries", Color(0.40, 0.85, 0.85),
 		["Brazil", "Canada", "Egypt", "France", "India",
 		"Japan", "Kenya", "Mexico", "Norway", "Pakistan",
-		"Spain", "Turkey", "Chile", "Poland", "Vietnam",
+		"Spain", "Greece", "Peru", "Poland", "Vietnam",
 		"Morocco"]],
 	["Kitchen Items", Color(1.0, 0.65, 0.40),
 		["Kettle", "Toaster", "Fridge", "Oven", "Blender",
@@ -72,7 +72,7 @@ const CATS: Array = [
 	["Flowers", Color(1.0, 0.50, 0.75),
 		["Rose", "Tulip", "Daisy", "Sunflower", "Lily",
 		"Orchid", "Violet", "Jasmine", "Lavender", "Marigold",
-		"Daffodil", "Poppy", "Iris", "Carnation", "Hibiscus",
+		"Daffodil", "Poppy", "Azalea", "Carnation", "Hibiscus",
 		"Lotus"]],
 ]
 
@@ -455,12 +455,12 @@ func draw_game(c: Control) -> void:
 			Vector2(w / 2.0, 926), 26, Color(1, 1, 1, 0.85))
 	else:
 		var show: Array = used_list.slice(
-			maxi(0, used_list.size() - 12))
+			maxi(0, used_list.size() - 14))
 		var line1: String = ""
 		var line2: String = ""
 		for i in show.size():
 			var piece: String = str(show[i])
-			if i < 6:
+			if i < 7:
 				line1 = piece if line1 == "" else line1 + " · " + piece
 			else:
 				line2 = piece if line2 == "" else line2 + " · " + piece

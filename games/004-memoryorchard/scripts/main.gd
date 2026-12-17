@@ -29,7 +29,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Memory Orchard",
 		"subtitle": "Flip the cards. Harvest every pair.",
-		"howto": "Tap two cards to flip them. Matching fruit stays face up — clear the whole orchard before time runs out.\n\nYou get a short preview peek when each level starts: memorise fast!\n\nConsecutive matches build a streak multiplier. The golden pair is worth a big bonus.\n\nBoards grow and seasons change as levels rise.",
+		"howto": "Tap two cards to flip them. Matching fruit stays face up — clear the whole orchard before time runs out.\n\nYou get a short preview peek when each level starts: memorise fast!\n\nConsecutive matches build a streak multiplier. The golden pair is worth a big bonus.\n\nBoards grow over the first ten levels, and the seasons keep changing.",
 		"hint": "Tap cards to find matching fruit",
 		"motif": "cards",
 		"has_levels": true,

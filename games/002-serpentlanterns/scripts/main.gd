@@ -23,7 +23,7 @@ func game_config() -> Dictionary:
 	return {
 		"title": "Serpent Lanterns",
 		"subtitle": "Guide the serpent. Keep the light alive.",
-		"howto": "Swipe (or tap a side of the screen) to steer the serpent.\n\nThe garden is dark and your light is always fading. Eat lanterns to restore your light and grow longer.\n\nCollect the goal number of lanterns to finish the level. Rocks, walls and your own tail end the run.\n\nHigher levels: faster serpent, faster-fading light, more rocks.",
+		"howto": "Swipe, or tap in the direction you want to turn, to steer the serpent.\n\nThe garden is dark and your light is always fading. Eat lanterns to restore your light and grow longer.\n\nCollect the goal number of lanterns to finish the level. Rocks, walls and your own tail end the run.\n\nOver the early levels the serpent quickens, the light fades faster and more rocks appear.",
 		"hint": "Swipe to steer — chase the lanterns!",
 		"motif": "snake",
 		"has_levels": true,
@@ -43,7 +43,7 @@ func reset_game() -> void:
 	next_dir = dir
 	light = 1.0
 	lanterns_got = 0
-	goal = 10 + mini(level, 15)
+	goal = 10 + mini(level, 12)  # cap L12 (Pass 15: was L15)
 	step_interval = maxf(0.105, 0.215 - level * 0.011)
 	step_timer = 0.0
 	dead_flash = 0.0

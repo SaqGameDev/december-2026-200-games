@@ -13,7 +13,7 @@ Crumbling ruins, sand geysers. Cross to the temple door.
 ## Full description
 Desert Ruin Platformer sends an explorer across sun-baked ruins to the temple door, collecting golden scarabs and sun discs on the way. Run and jump between stone ledges over a shadowed chasm.
 
-Crumbling slabs are numbered in collapse order. Land on the first slab of a chain and the whole chain starts cracking, each slab dropping in sequence — keep moving, because waiting on a cracking slab drops you into the chasm. Fallen slabs regrow after a few seconds. Sand geysers rumble a warning, then erupt: stand in the column to be lifted to high ledges no jump can reach, steering as you rise. Flagged obelisks are checkpoints and you have three hearts. Later ruins widen the gaps and quicken the collapse.
+Crumbling slabs are numbered in collapse order. Land on any slab of a chain and the whole chain starts cracking, each slab dropping in sequence — keep moving, because waiting on a cracking slab drops you into the chasm. Fallen slabs regrow after a few seconds. Sand geysers rumble a warning, then erupt: stand in the column to be lifted to high ledges no jump can reach, steering as you rise. Flagged obelisks are checkpoints and you have three hearts. Later ruins widen the gaps and quicken the collapse.
 
 • Numbered slab chains collapse in sequence
 • Sand geysers lift you to high ledges
