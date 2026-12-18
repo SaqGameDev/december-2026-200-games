@@ -50,7 +50,7 @@ application/export_method_release=0
 application/bundle_identifier="com.msp.{xyz}"
 application/signature=""
 application/short_version="1.0.0"
-application/version="1.0.0"
+application/version="{build_version}"
 application/min_ios_version="15.0"
 application/targeted_device_family=2
 application/export_project_only=true
@@ -69,7 +69,7 @@ privacy/tracking_enabled=false
 """
 
 
-def stamp(cfg: Path, xyz: str) -> bool:
+def stamp(cfg: Path, xyz: str, build_version: str = "1.0.0") -> bool:
     text = cfg.read_text()
     # Drop any existing iOS preset sections.
     sections = re.split(r"(?m)^(?=\[preset\.\d+(?:\.options)?\])", text)
@@ -85,7 +85,7 @@ def stamp(cfg: Path, xyz: str) -> bool:
                 continue
         kept.append(s)
     new = "".join(kept).rstrip() + "\n" + PRESET.format(
-        i=max_i + 1, xyz=xyz, team=TEAM_ID)
+        i=max_i + 1, xyz=xyz, team=TEAM_ID, build_version=build_version)
     if new == text:
         return False
     cfg.write_text(new)
@@ -95,6 +95,7 @@ def stamp(cfg: Path, xyz: str) -> bool:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "repo"))
+    ap.add_argument("--build-version", default="1.0.0", help="CFBundleVersion; bump for re-uploads (Bakery Empire Idle must exceed 10)")
     ap.add_argument("games", nargs="*")
     a = ap.parse_args()
     games = sorted((Path(a.root) / "games").iterdir())
@@ -103,7 +104,7 @@ def main():
     changed = 0
     for g in games:
         xyz = g.name.split("-", 1)[1]
-        changed += stamp(g / "export_presets.cfg", xyz)
+        changed += stamp(g / "export_presets.cfg", xyz, a.build_version)
     print(f"iOS preset stamped: {changed}/{len(games)} games updated")
 
 

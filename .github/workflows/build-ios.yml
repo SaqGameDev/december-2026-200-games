@@ -20,6 +20,10 @@ on:
         description: "all | wave1..wave20 | comma-separated xyz slugs"
         required: true
         default: "wave1"
+      build_version:
+        description: "CFBundleVersion (bump for re-uploads; Bakery Empire Idle > 10)"
+        required: false
+        default: "1.0.0"
       upload:
         description: "artifact or testflight"
         required: true
@@ -85,7 +89,7 @@ jobs:
       - name: Stamp iOS preset + export Xcode project
         run: |
           set -euo pipefail
-          python3 tools/stamp_ios_presets.py --root . ${{ matrix.xyz }}
+          python3 tools/stamp_ios_presets.py --root . --build-version "${{ inputs.build_version }}" ${{ matrix.xyz }}
           game_dir="games/${{ matrix.dir }}"
           ~/godot/Godot.app/Contents/MacOS/Godot --headless --path "$game_dir" --import
           mkdir -p "build/${{ matrix.xyz }}"
